@@ -22,7 +22,8 @@ N = [8, 16, 32, 64, 128, 256, 512, 1024]
 OFF = {"OpenCDA": (N[:6], [162, 378, 918, 2155, 4913, 14038]),
        "one host": (N[:6], [63, 101, 201, 395, 834, 1704]),
        "several hosts": (N[3:], [307, 502, 817, 1516, 4512])}
-ON = {"OpenCDA": (N[:3], [1290, 2726, 5695]),
+# OpenCDA at 64 and 128 vehicles: results/matched_20261129 on the A10 host (Nov 29), 45 and 35 ticks
+ON = {"OpenCDA": (N[:5], [1290, 2726, 5695, 12192, 26890]),
       "one host": (N[:3], [435, 812, 1559]),
       "several hosts": (N[:5], [354, 657, 1190, 2131, 4749])}
 STYLE = {"OpenCDA": dict(color="#6e6e6e", marker="x", ls="-"), "one host": dict(color="#2a78d6", marker="o", ls="-"),
