@@ -1,0 +1,3 @@
+speed,n,arm,runs,valid,runs_with_collision,collided_vehicles,lead,followers,with_column,med_gap,med_time_gap,min_time_gap,lead_speed
+60,8,lead_onboard,3,3,3,3,3,0,0,20.030159759722338,0.9886309115578379,0.9612835547719434,15.626
+60,8,lead_gt,3,3,0,0,0,0,0,20.06080756101309,0.9972141099724645,0.9310495668862673,15.626
