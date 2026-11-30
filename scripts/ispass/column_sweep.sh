@@ -8,6 +8,9 @@
 # assistance. Arms, applied to every vehicle of the column:
 #   gt_vis   simulator ground truth clipped to the vehicle's LiDAR range and line of sight
 #   onboard  camera and LiDAR detection and tracking on the vehicle
+# Mixed arms, to separate the first vehicle's perception from the perception of the vehicles behind:
+#   lead_onboard  first vehicle on camera and LiDAR, every following vehicle on unrestricted ground truth
+#   lead_gt       first vehicle on unrestricted ground truth, every following vehicle on camera and LiDAR
 # N is the --ego-counts knob of test_runner; each cell has its own stamp, <STAMP>_<arm>_n<N>.
 #
 #   STAMP=ispass_col1 scripts/ispass/column_sweep.sh gate          # GATE_REPS runs per cell (default 1)
@@ -43,19 +46,25 @@ GAP_JITTER="${GAP_JITTER:-}"
 # SCEN: scenario of the cell (scp_column: straight crossing; ltp_column: left turn at the same junction,
 #       scripts/ispass/gen_left_turn_scenario.py). DRIVE_DIST: metres the vehicle drives before the scenario ends.
 SCEN="${SCEN:-scp_column}"; DRIVE_DIST="${DRIVE_DIST:-340}"
+# OCCLUDERS=1: the parked trucks at the corner hide the crossing car from the vehicle (default 0, car in view).
+# LOSS, LATENCY: packet loss in percent and delay in ms of the edge link. LOSS=100 (default) is no sharing. With LOSS=0
+#      the roadside units share their tracks with the vehicle after LATENCY ms. Use one STAMP per LATENCY.
+OCCLUDERS="${OCCLUDERS:-0}"; LOSS="${LOSS:-100}"; LATENCY="${LATENCY:-0}"
 rig_args() { [[ -n "${LIDAR_Z:-}" ]] && echo -n "--lidar-z $LIDAR_Z "; [[ -n "${REAR_CAM_X:-}" ]] && echo -n "--rear-camera-x $REAR_CAM_X "; [[ -n "$GAP_JITTER" ]] && echo -n "--spawn-gap-jitter $GAP_JITTER "; [[ -n "$FOV" ]] && echo -n "--camera-fov $FOV "; [[ -n "${CAM_RES:-}" ]] && echo -n "--camera-resolution $CAM_RES "; [[ -n "${LIDAR_DROPOFF:-}" ]] && echo -n "--lidar-dropoff $LIDAR_DROPOFF "; [[ -n "${TM:-}" ]] && echo -n "--tm-traffic $TM --tm-exclude ${TM_EXCLUDE:-tesla} "; [[ -n "${TM_KEEP_OUT:-}" ]] && echo -n "--tm-keep-out $TM_KEEP_OUT "; [[ -n "${DET_SIZE:-}" ]] && echo -n "--detector-input-size $DET_SIZE "; [[ "$GT_CAM" == 1 && "$1" != onboard && "$1" != gt_all ]] && echo -n "--gt-camera-coverage"; }
 # LEAD_JITTER=<s>: with SYNC_LAUNCH, the lead of each repetition is drawn within plus or minus this value (seeded).
 launch_env() { if [[ -n "$SYNC_LAUNCH" ]]; then echo "CROSS_TRIGGER_TTA=$SPEED:0 CROSS_SYNC_LAUNCH=$TTA:$SYNC_LAUNCH CROSS_SYNC_JITTER=${LEAD_JITTER:-0}"; else echo "CROSS_TRIGGER_TTA=$SPEED:$TTA"; fi; }
 arm_args() { case "$1" in
   gt_vis)  echo "--vehicle-state gt_visible" ;;
   gt_all)  echo "--vehicle-state gt_all" ;;      # every road user of the simulator: no range limit, no line-of-sight test
+  lead_onboard) echo "--vehicle-state gt_all --vehicle-state-from 2" ;;
+  lead_gt)      echo "--vehicle-state gt_all --vehicle-state-to 1" ;;
   onboard) echo "" ;; esac; }
 run_cell() {  # arm N reps
-  local cmd=(test_runner.py -t "$SCEN" --ego-counts "$2" --manager-types late_fusion --anchoring on --packet-loss 100 --latencies 0
+  local cmd=(test_runner.py -t "$SCEN" --ego-counts "$2" --manager-types late_fusion --anchoring on --packet-loss "$LOSS" --latencies "$LATENCY"
              --latency-distribution fixed --speeds $SPEED --repetitions "$3" --per-tick-age-log --self-id-radius 1
              --carla-port "$PORT" --stamp "${STAMP}_$1_n$2" $(arm_args "$1") $(rig_args "$1") --lidar-noise-std "$LIDAR_NOISE" --local-prediction-steps "$LOCAL_STEPS"
              --edge-kv prediction_steps=60 --behavior-kv curv_lat_accel=8 self_exclusion_m=1.0 $([[ -n "${FOLLOW_GAP:-}" ]] && echo "follow_gap_s=$FOLLOW_GAP") ${BEHAVIOR_EXTRA:-}
-             --scenario-env $(launch_env) HIDE_ENV_OBJECTS=$HIDE EGO_SPAWN_Y=$EGO_Y EGO_DRIVE_DISTANCE=$DRIVE_DIST SCENARIO_MAX_STEP=$MAX_STEP OCCLUDERS=0 $(variant_env))
+             --scenario-env $(launch_env) HIDE_ENV_OBJECTS=$HIDE EGO_SPAWN_Y=$EGO_Y EGO_DRIVE_DISTANCE=$DRIVE_DIST SCENARIO_MAX_STEP=$MAX_STEP OCCLUDERS=$OCCLUDERS $(variant_env))
   echo "$(date '+%F %T') arm=$1 N=$2 reps=$3"
   local t0=$(date +%s)
   "$PY" "${cmd[@]}" 2>&1 | grep -E "Sweep completed|abort|Error|Traceback|void" | tail -3

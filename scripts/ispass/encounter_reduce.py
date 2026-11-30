@@ -25,9 +25,9 @@ for spd in CELLS:
         gt = {t: (float(v[0]["conflict_gt_x"]), float(v[0]["conflict_gt_y"])) for t, v in rows.items() if v[0].get("conflict_gt_x")}
         launch = next((t for t in sorted(gt) if t-1 in gt and math.hypot(gt[t][0]-gt[t-1][0], gt[t][1]-gt[t-1][1]) > 0.02), None)
         on = a["tp_onset"]; nan = float("nan")
-        row = dict(speed=spd, arm=arm, rep=rep, collided=int(d["focal_collisions"] > 0), onset_s=on/1000, min_sep=a["min_sep"], lead=float(m.group(1)) if m else nan,
+        row = dict(speed=spd, arm=arm, rep=rep, collided=int(d.get("focal_collisions", 0) > 0), onset_s=on/1000, min_sep=a["min_sep"], lead=float(m.group(1)) if m else nan,
                    advanced_m=float(adv.group(1)) if adv else nan, launch_tick=launch, v_approach=float(rows[launch][0]["ego_speed_mps"]) if launch else nan,
-                   track_s=nan, track_gap_ticks=nan, in_range_s=nan, det_s=nan, det_d=nan, bearing=nan, missed=nan, bad=int("Traceback" in log or launch is None),
+                   track_s=nan, track_gap_ticks=nan, in_range_s=nan, det_s=nan, det_d=nan, bearing=nan, missed=nan, bad=int("Traceback" in log or launch is None or "error" in d),
                    pre_dip=0, vis_full=nan, vis_part=nan, vis_large=nan, vis_none=nan, vis_calls=0, hit_conflict=0, hit_other=0)
         # partner of the vehicle's first collision: the scripted conflict car (the only Tesla of the scene) or anything else
         _v = (d.get("vehicles") or {}).get(str(d.get("focal_vehicle_id")), {}); _s = _v.get("safety")

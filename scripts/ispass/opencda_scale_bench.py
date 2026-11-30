@@ -158,6 +158,25 @@ def main():
     t_start = time.time()
     cavs, sm = [], None
     proc = psutil.Process()
+    wall, world, veh = [], [], []
+    planner_exc, first_tb = 0, ""
+    percep_exc = 0
+    peak_rss = peak_carla = peak_gpu = 0
+    arrived, first_arrival = set(), None
+
+    def tick_stats():
+        # the tick record so far: written at the end of the run and also when the run fails part way
+        q = lambda x, p: round(float(np.percentile(x, p)), 1)
+        return dict(ticks=len(wall),
+                    tick_ms=dict(mean=round(float(np.mean(wall)), 1), p50=q(wall, 50), p95=q(wall, 95), p99=q(wall, 99)),
+                    world_ms=dict(mean=round(float(np.mean(world)), 1), p50=q(world, 50)),
+                    vehicles_ms=dict(mean=round(float(np.mean(veh)), 1), p50=q(veh, 50)),
+                    perception_exceptions=percep_exc, planner_exceptions=planner_exc, planner_exception_first=first_tb[-600:],
+                    arrived=len(arrived), first_arrival_tick=first_arrival,
+                    sim_s_per_wall_s=round(50.0 / float(np.mean(wall)), 3),
+                    peak_client_rss_gb=round(peak_rss, 2), peak_carla_rss_gb=round(peak_carla, 2), peak_gpu_mb=peak_gpu,
+                    ticks_s=round(float(np.sum(wall)) / 1e3, 1), wall_ms_ticks=[round(x) for x in wall])
+
     try:
         cav_world = CavWorld(percep)
         sm = sim_api.ScenarioManager(params, percep, a.version, town="Town06", cav_world=cav_world)
@@ -166,15 +185,11 @@ def main():
         res["spawned"] = len(cavs)
         res["camera"] = a.camera or "OpenCDA default (800x600, 100 degrees)"
         res["setup_s"] = round(time.time() - t_start, 1)
-        wall, world, veh = [], [], []
-        planner_exc, first_tb = 0, ""
-        percep_exc = 0
-        peak_rss = peak_carla = peak_gpu = 0
         for t in range(a.ticks + a.skip):
             t0 = time.perf_counter()
             sm.tick()
             t1 = time.perf_counter()
-            for c in cavs:
+            for k, c in enumerate(cavs):
                 try:
                     c.update_info()
                 except IndexError:
@@ -193,6 +208,14 @@ def main():
                         import traceback; first_tb = traceback.format_exc()
                     planner_exc += 1
                     control = carla.VehicleControl(brake=1.0)
+                except SystemExit:
+                    # OpenCDA's planner calls sys.exit(0) once a vehicle is within 10 m of its destination, which
+                    # ends the whole simulation. The vehicle brakes there and stays in the run with its sensors
+                    # and perception, so the load is kept; the count and the tick of the first arrival are reported.
+                    if first_arrival is None:
+                        first_arrival = t
+                    arrived.add(k)
+                    control = carla.VehicleControl(brake=1.0)
                 c.vehicle.apply_control(control)
             t2 = time.perf_counter()
             if t >= a.skip:
@@ -202,19 +225,14 @@ def main():
                 peak_carla = max(peak_carla, carla_rss_gb())
                 peak_gpu = max(peak_gpu, gpu_mem_mb())
                 print(f"tick {t} wall {(t2 - t0) * 1e3:.0f} ms", flush=True)
-        q = lambda x, p: round(float(np.percentile(x, p)), 1)
-        res.update(completed=True, ticks=len(wall),
-                   tick_ms=dict(mean=round(float(np.mean(wall)), 1), p50=q(wall, 50), p95=q(wall, 95), p99=q(wall, 99)),
-                   world_ms=dict(mean=round(float(np.mean(world)), 1), p50=q(world, 50)),
-                   vehicles_ms=dict(mean=round(float(np.mean(veh)), 1), p50=q(veh, 50)),
-                   perception_exceptions=percep_exc, planner_exceptions=planner_exc, planner_exception_first=first_tb[-600:],
-                   sim_s_per_wall_s=round(50.0 / float(np.mean(wall)), 3),
-                   peak_client_rss_gb=round(peak_rss, 2), peak_carla_rss_gb=round(peak_carla, 2), peak_gpu_mb=peak_gpu,
+        res.update(completed=True, **tick_stats(),
                    speeds_mps_end=round(float(np.mean([np.hypot(c.vehicle.get_velocity().x, c.vehicle.get_velocity().y)
                                                         for c in cavs])), 2))
     except BaseException as e:   # record the failure and still write the file
         res["error"] = f"{type(e).__name__}: {e}"[:500]
         res["spawned"] = len(cavs)
+        if wall:
+            res.update(tick_stats())
         import traceback; traceback.print_exc()
     finally:
         res["wall_total_s"] = round(time.time() - t_start, 1)
