@@ -9941,3 +9941,13 @@ No growth with column length in 10 scenes per cell. Crossing-car collisions only
   - Baseline with every vehicle at 640 by 480 (ispass_fr10s60, 30 runs): first vehicle brakes at 2.65 s, the second 0.85 s after the first, a following vehicle collides in 5 runs.
   - The arms record config_vehicle_state gt_all with config_vehicle_state_from 2 or config_vehicle_state_to 1. Reducer column_trace_reduce.py knows the two arms (sec5ext 77d90b9e, use --root for another checkout).
 - **Full set ispass_mix60 started 00:35 (sec5_run/logs/mix_full.log, script copy tmp/chains_nov29/mix_full_atlas.sh):** 30 runs per arm with the leads of the baseline set, 8 vehicles then 4. About 2.3 hours for 8 vehicles.
+
+### 2026-11-30 01:20 EST: occluded column set landed on cetus, occluded junction result in the paper
+
+- **Occluded column set ispass_occc60 (cetus, code 4c353f0b copy, scp_colu60, 56 km/h, 10 runs per cell, 120 runs, all valid, frames clean; mirror sec5_run/cetus_mirror).**
+  - Unrestricted ground truth: no collision at 1, 2, 4, 8 vehicles.
+  - Ground truth in sensor view: the first vehicle collides with the crossing car in 10, 9, 10, 10 runs (in one run at 2 vehicles the first vehicle is struck from behind first). A following vehicle runs into the vehicle ahead in 3, 3, 5 runs at 2, 4, 8 vehicles (3, 4, 7 following vehicles).
+  - Camera and LiDAR at 640 by 480: the first vehicle collides with the crossing car in 8, 1, 8, 3 runs, no following vehicle collides. First-vehicle brake start 1.35, 0.18, 3.70, 1.03 s at the median. The outcome follows when the vehicle slows for the parked trucks and has no order in the column length. In the one-vehicle set with the longer approach (scp_column, start 60 m farther back) the same observation model avoids the car in 30 of 30 runs. Not reported in the paper.
+- **Paper (overleaf main e3a402e, ecav_ispass master a0f92fa, nine content pages, references start on page 10).** New paragraph "Occluded junction" in case study A: one vehicle, unrestricted ground truth 0 of 30 collisions against ground truth in sensor view 30 of 30 at 56, 65, 77 km/h. Columns of 2, 4, 8 vehicles with ground truth in sensor view: a following vehicle runs into the vehicle ahead in 3, 3, 5 of 10 runs. No collision with unrestricted ground truth.
+- **Tables (sec5ext 2dbd4541):** paper_ispass/occluded_speed_runs.csv, occluded_speed_1280_runs.csv, occluded_sharing_{0,500,1000,1500,2000,2500}ms_runs.csv, occluded_column_{cells,runs,pos}.csv, column_mixed_gate_cells.csv.
+- **Running:** atlas mixed-source full set (ispass_mix60, since 00:35). cetus gate for ground truth in sensor view plus roadside sharing at 0 and 1.5 s (ispass_occgv*_60, since 01:19).
