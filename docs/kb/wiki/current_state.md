@@ -9856,3 +9856,21 @@ No growth with column length in 10 scenes per cell. Crossing-car collisions only
 - Abstract and introduction rewritten (seven paragraphs, no collision counts in the introduction, existing tools paragraph, contributions as a paragraph). Section II opens with three requirements (fidelity, scale, experimental control). Section III opens with how a researcher describes and runs an experiment (moved from Section IV). The perception comparison is continuous prose with four paragraph heads.
 - Not done from the third review: Table I has no state-source column (needs every platform checked against its paper), the result paragraphs of Sections V and VI were not rewritten around what a user of the tool learns, Section IV was not extended.
 - Page budget: the 1.5 s gap sentence, the 1280 column sentence, the traffic counts at 65 and 56 km/h, the payload sizes and the numbered requirement list are commented out with dated notes.
+
+### 2026-11-29 21:16 EST: fourth review applied (framing), OpenCDA at 64 and 128 vehicles running on the A10
+
+**Paper (overleaf main e219625, ecav_ispass master fd2e14a, nine content pages).** Fourth pasted review of Nov 29, framing layer: an evaluation chooses what is modeled and what is executed for sensing, computation and communication. Tyler: the reviews add up (style from the second, organization from the third, framing from the fourth).
+- Abstract and introduction rewritten on that question. Introduction order: the question, sensing, computation and communication (age at use), interacting vehicles and cost, existing tools, the platform, contributions.
+- Section VI: paragraph "Throughput" with the real-time factor (simulated time over wall-clock time): with perception 0.11, 0.062, 0.032 at 8, 16, 32 vehicles on one host and 0.011 at 128 on four hosts (47 minutes for a 30 s encounter), 0.011 at 1,024 vehicles without perception.
+- The reviewer's term "execution-backed simulation" is not used (coined term). The text says the platform combines simulated physical behavior, the execution of the actual software and selectable communication models.
+- Conclusion shortened to what the tool provides. Commented out for the page limit: replay of recorded field traces and NR-V2X Mode 2 in the radio plane subsection (neither is used by a measurement in the paper), the long form of the other studies.
+- Page mechanics: page 2 ends its left column at the end of II-A and is stretched, so trims in the abstract, the introduction and II-A do not reduce the overflow. Trims count from Section III on.
+- Not done from the fourth review: the table of workload classes, the experiment with three accelerator placements (shared with the simulator, dedicated, one remote service for several vehicles), which needs two GPUs under one harness.
+
+**OpenCDA beyond 32 vehicles (Tyler: show that OpenCDA runs into resource limits).** Facts on hand, A10 host, dense layout, perception on:
+- Matched cameras (640 by 480, 70 degrees, results/matched_20261123): 1290, 2726, 5695 ms per tick at 8, 16, 32 vehicles, RTF 0.039, 0.018, 0.009, peak GPU memory 9.1, 10.4, 13.0 GB of 24.5.
+- Default cameras (800 by 600, Nov 13, results/competitor_20261112): 64 vehicles 15.2 s per tick over 45 ticks, RTF 0.003, 18.5 GB. Two attempts at 128 vehicles left no result file.
+- eCAV on one host with perception: 436, 806, 1568 ms at 8, 16, 32 and the 64-vehicle run failed (Nov 22 rows). eCAV reaches 64 and 128 by adding hosts. Both systems render in one CARLA server.
+- Running since 21:09 EST on the A10 (script ~/competitors/opencda_nov29.sh, log sweep_matched_nov29.log, results/matched_20261129): gate at 8 vehicles (60 ticks), then 64 vehicles (45 ticks) and 128 vehicles (35 ticks) with the matched cameras, one hour per run declared as the budget. edge-server was started for this at 21:08 and is deallocated when the chain ends (guard at 00:35).
+
+**More than 128 vehicles with sensors (Tyler's question).** Not measured. At 128 the 512 cameras hold 89% of the 24 GB of the simulator's GPU and the last client receives its frames 4.3 s into a 4.7 s tick. The bound is the single simulator process, not the runtime (1,024 clients run without sensors).
