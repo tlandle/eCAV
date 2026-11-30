@@ -36,13 +36,14 @@ for ax, data, ttl in zip(axs, (OFF, ON), ("without perception", "cameras and LiD
     for k, (x, y) in data.items():
         ax.plot(x, [v / 1000 for v in y], label=("OpenCDA" if k == "OpenCDA" else "ours, " + k), **STYLE[k])
     ax.set_xscale("log", base=2); ax.set_yscale("log"); ax.set_xticks(N); ax.set_xlim(6, 1400); ax.set_ylim(0.04, 30)
-    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}")); ax.xaxis.set_minor_formatter(NullFormatter())
+    # four vehicle counts are labelled, upright (the ends and the two largest populations of the text): eight rotated labels crowd a panel of 1.5 inches
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}" if round(v) in (8, 32, 128, 1024) else "")); ax.xaxis.set_minor_formatter(NullFormatter())
     ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}")); ax.yaxis.set_minor_formatter(NullFormatter())
-    ax.tick_params(axis="x", labelrotation=60, pad=1); ax.grid(True); ax.set_axisbelow(True)
+    ax.tick_params(axis="x", pad=1.5); ax.grid(True); ax.set_axisbelow(True)
     ax.set_title(ttl, pad=2); ax.set_xlabel("vehicles", labelpad=1)
 axs[0].set_ylabel("time per tick (s)", labelpad=1)
 h, l = axs[0].get_legend_handles_labels()
 fig.legend(h, l, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.54, 1.01), columnspacing=1.0, handlelength=1.8, handletextpad=0.4)
-fig.subplots_adjust(left=0.115, right=0.995, bottom=0.31, top=0.76, wspace=0.08)
+fig.subplots_adjust(left=0.115, right=0.995, bottom=0.22, top=0.76, wspace=0.08)
 out = os.path.join(ROOT, "paper_ispass", "fig_scale_cmp.pdf")
 fig.savefig(out); print("wrote", out)
