@@ -18,7 +18,11 @@ import argparse, ast, csv, glob, json, math, os, re
 import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-ARMS = ["gt_all", "gt_vis", "onboard"]; STATE = {"gt_all": "gt_all", "gt_vis": "gt_visible", "onboard": None}; LENGTH = 4.6; DT = 0.05
+ARMS = ["gt_all", "gt_vis", "onboard", "lead_onboard", "lead_gt"]; LENGTH = 4.6; DT = 0.05
+# Recorded configuration of each arm: (config_vehicle_state, config_vehicle_state_from, config_vehicle_state_to).
+# lead_onboard: first vehicle on camera and LiDAR, followers on unrestricted ground truth. lead_gt: the reverse.
+STATE = {"gt_all": ("gt_all", None, None), "gt_vis": ("gt_visible", None, None), "onboard": (None, None, None),
+         "lead_onboard": ("gt_all", 2, None), "lead_gt": ("gt_all", None, 1)}
 
 
 def as_obj(x):
@@ -36,7 +40,7 @@ def load_run(rd, arm, n, per_lane=10 ** 6):
     m = re.search(r"\[SYNC LAUNCH\] step=(\d+)", log); tr = os.path.join(rd, "evaluation_output", "column_trace.csv")
     if not os.path.exists(tr): tr = os.path.join(rd, "column_trace.csv")
     veh = d.get("vehicles") or {}
-    if "error" in d or "Traceback" in log or len(veh) != n or d.get("config_vehicle_state") != STATE[arm] or not m or not os.path.exists(tr):
+    if "error" in d or "Traceback" in log or len(veh) != n or (d.get("config_vehicle_state"), d.get("config_vehicle_state_from"), d.get("config_vehicle_state_to")) != STATE[arm] or not m or not os.path.exists(tr):
         return out, []
     launch = int(m.group(1)); T = {}
     for r in csv.DictReader(open(tr)):
