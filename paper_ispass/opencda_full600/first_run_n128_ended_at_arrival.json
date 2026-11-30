@@ -1,0 +1,21 @@
+{
+ "system": "OpenCDA",
+ "opencda_version": "0.1.3",
+ "n": 128,
+ "layout": "dense",
+ "perception": "on",
+ "map_manager": "on",
+ "spacing": 12.0,
+ "ticks_requested": 600,
+ "skip": 5,
+ "completed": false,
+ "spawned": 128,
+ "camera": [
+  640,
+  480,
+  70
+ ],
+ "setup_s": 607.6,
+ "error": "SystemExit: 0",
+ "wall_total_s": 12128.4
+}
