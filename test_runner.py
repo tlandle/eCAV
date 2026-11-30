@@ -113,6 +113,14 @@ ap.add_argument("--vehicle-state", type=str, default=None, choices=["gt_visible"
                      "error model: independent misses and white position noise (--perception-noise), or the table "
                      "fitted to a detection trace of the full pipeline (--perception-model). Recorded as "
                      "config_vehicle_state; not part of the run directory name, so use a stamp of its own.")
+ap.add_argument("--vehicle-state-from", type=int, default=None, metavar="K",
+                help="With --vehicle-state: apply the ground-truth state only from position K of the scenario's "
+                     "vehicle list on (1 is the first vehicle of a column). Vehicles before K keep camera and LiDAR "
+                     "perception. Recorded as config_vehicle_state_from.")
+ap.add_argument("--vehicle-state-to", type=int, default=None, metavar="K",
+                help="With --vehicle-state: apply the ground-truth state only up to position K of the scenario's "
+                     "vehicle list. Vehicles after K keep camera and LiDAR perception. Recorded as "
+                     "config_vehicle_state_to.")
 ap.add_argument("--spawn-gap-jitter", type=float, default=None, metavar="J_M",
                 help="Column scenarios: every vehicle after the first starts up to J_M metres farther behind its "
                      "predecessor than the scenario file says (uniform, seeded by the repetition), so repetitions "
@@ -572,8 +580,13 @@ def patch_yaml(d, latency_ms, speed_kmh, packet_loss, anchoring,
 
     if args.vehicle_state is not None:
         n_veh = 0
+        pos = 0
         for edge in d.get("scenario", {}).get("edge_list", []):
             for veh in edge.get("vehicles", []):
+                pos += 1
+                if (args.vehicle_state_from is not None and pos < args.vehicle_state_from) or \
+                        (args.vehicle_state_to is not None and pos > args.vehicle_state_to):
+                    continue  # this vehicle keeps camera and LiDAR perception
                 perc = veh.setdefault("sensing", {}).setdefault("perception", {})
                 perc["activate"] = False
                 if args.vehicle_state in ("gt_visible", "gt_noisy", "gt_model"):
@@ -588,7 +601,7 @@ def patch_yaml(d, latency_ms, speed_kmh, packet_loss, anchoring,
                     perc["deactivate_error_model"] = {"type": "calibrated", "seed": (seed or 0) * 1000 + int(rep),
                                                       "file": os.path.abspath(args.perception_model)}
                 n_veh += 1
-        print(f"    vehicle state {args.vehicle_state}: perception off on {n_veh} vehicles")
+        print(f"    vehicle state {args.vehicle_state}: perception off on {n_veh} of {pos} vehicles")
 
     if args.spawn_gap_jitter:
         import random as _random
@@ -897,6 +910,8 @@ def run_once(baseline, anchoring, lat_ms, spd_kmh, loss, gps_noise, gps_dropout,
     if args.tm_traffic is not None: metrics["config_tm_traffic"] = args.tm_traffic
     if args.tm_exclude: metrics["config_tm_exclude"] = list(args.tm_exclude)
     if args.vehicle_state is not None: metrics["config_vehicle_state"] = args.vehicle_state
+    if args.vehicle_state_from is not None: metrics["config_vehicle_state_from"] = args.vehicle_state_from
+    if args.vehicle_state_to is not None: metrics["config_vehicle_state_to"] = args.vehicle_state_to
     if args.camera_fov is not None: metrics["config_camera_fov"] = args.camera_fov
     if args.camera_resolution is not None: metrics["config_camera_resolution"] = list(args.camera_resolution)
     if args.lidar_dropoff is not None: metrics["config_lidar_dropoff"] = list(args.lidar_dropoff)

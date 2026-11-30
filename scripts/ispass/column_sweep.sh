@@ -8,6 +8,9 @@
 # assistance. Arms, applied to every vehicle of the column:
 #   gt_vis   simulator ground truth clipped to the vehicle's LiDAR range and line of sight
 #   onboard  camera and LiDAR detection and tracking on the vehicle
+# Mixed arms, to separate the first vehicle's perception from the perception of the vehicles behind:
+#   lead_onboard  first vehicle on camera and LiDAR, every following vehicle on unrestricted ground truth
+#   lead_gt       first vehicle on unrestricted ground truth, every following vehicle on camera and LiDAR
 # N is the --ego-counts knob of test_runner; each cell has its own stamp, <STAMP>_<arm>_n<N>.
 #
 #   STAMP=ispass_col1 scripts/ispass/column_sweep.sh gate          # GATE_REPS runs per cell (default 1)
@@ -53,6 +56,8 @@ launch_env() { if [[ -n "$SYNC_LAUNCH" ]]; then echo "CROSS_TRIGGER_TTA=$SPEED:0
 arm_args() { case "$1" in
   gt_vis)  echo "--vehicle-state gt_visible" ;;
   gt_all)  echo "--vehicle-state gt_all" ;;      # every road user of the simulator: no range limit, no line-of-sight test
+  lead_onboard) echo "--vehicle-state gt_all --vehicle-state-from 2" ;;
+  lead_gt)      echo "--vehicle-state gt_all --vehicle-state-to 1" ;;
   onboard) echo "" ;; esac; }
 run_cell() {  # arm N reps
   local cmd=(test_runner.py -t "$SCEN" --ego-counts "$2" --manager-types late_fusion --anchoring on --packet-loss "$LOSS" --latencies "$LATENCY"
