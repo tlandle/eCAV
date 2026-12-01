@@ -9987,3 +9987,23 @@ Branch `multiedge` fff5bc78. Chain scripts in `sec5_run/tmp/chains_nov29/` (`eca
 - **Cause of the Nov 16 multi-GPU failure (CARLA 0.9.15 source).** `get_sensor_token` on the primary returns the secondary's stream token (`CarlaServer.cpp` 807, `CarlaEngine.cpp` GET_TOKEN). That token has no address, and the client fills in the address of the RPC host it connected to, the primary (`streaming/low_level/Client.h` 57). A sensor stream of a secondary on another host is therefore looked up on the primary's host. Sensor data goes from the secondary straight to the client, not through the primary. Fix without a source build: primary and secondaries on the same host. Plan: primary without rendering and 4 secondaries on GPUs 0 to 3 of carla-ndm, inference replicas on GPUs 4 to 7 (`REPLICA_GPU_OFFSET=4`), orchestrator, edges and RSUs on the A10 host, clients on the two client hosts (`launch_scale.sh -c ndm -G ndm:4`, wrapper `ecav_mg.sh`). Gates at 8 and 32 vehicles before 256.
 - **Needed before 256:** the launcher waits 600 + 4 N seconds for the first tick after the last client. On Nov 23 the edge manager set-up took 551 s at 128 vehicles (one world tick per vehicle). The wait needs an override (`SCALE_FIRST_TICK_WAIT`), to be added after the 128 run ends.
 - **Client memory:** 1.17 GB per client with perception at start-up, so 128 clients fit a client host (251 GB) and 512 vehicles need a third and fourth client host.
+
+### eCAV at 128 vehicles completed 600 ticks, Section VI numbers updated (Nov 30, 19:16 EST)
+
+**Run.** `multiedge_wt/experiment_results/ispass_scale/f600_mhpr4_n128`, branch multiedge fff5bc78, layout of mh3_mhpr4_n128 (simulator, orchestrator, four edges and RSU clients on the A10 host, 64 vehicle clients on each of the two client hosts, four inference replicas on the eight-V100 host, one client per start-up wave, `ECAV_STAY_AT_DESTINATION=1`). Launched 17:48:27, all clients up after 1,390 s, first tick after 2,067 s, ended 19:11:50, exit 0.
+
+- **Tick time:** 600 ticks, sum 2,856.1 s (47.6 min), mean 4,760.1 ms, p50 4,805, p95 5,120, p99 5,245. Mean per 100 ticks: 4,649, 4,769, 4,835, 4,874, 4,808, 4,626 ms. Real-time factor 30 / 2,856.1 = 0.0105.
+- **Against OpenCDA on the same workload** (results/matched_full600_20261130, 15,986.8 s, 26,644.7 ms per tick): 5.6 times faster. Hardware: OpenCDA one host, eCAV four hosts with 204 cores.
+- **Checks:** step limit reached, no vehicle reported done, last tick 600 on all 128 clients, 0 edge step failures, 0 tracebacks in client, edge and orchestrator logs, 0 restarted or stalled clients, 5 sensors per synchronized frame before and after arrival.
+- **Arrivals:** 18 of 128 vehicles at their destinations by tick 600, first at tick 357 (OpenCDA: 54 of 128, first at tick 426). The per-tick work does not depend on the count, because every vehicle keeps its sensors and perception to the last tick.
+- **Frame wait and memory:** the last client receives its frames 4,240 ms into the tick on average (4,278 ms on Nov 23), mean client wait 2,054 ms. Simulator GPU peak 22,112 of 24,512 MiB (90%).
+- **Records:** `sec5_wt/paper_ispass/ecav_full600/` (check output, launch log with public addresses replaced, tick times, GPU memory samples), sec5ext 86359b6c. Figure point at 128 vehicles 4,749 to 4,760 ms in `scripts/ispass/plot_scale_cmp.py`.
+
+**Paper** (overleaf main 86831de, ecav_ispass master 5583870, nine content pages). Number updates only, previous text commented out with dated notes:
+- Throughput paragraph: "a projected 47 minutes for a 30 s encounter" is now "48 minutes for the 600 ticks of a 30 s encounter".
+- Tick time at 128 vehicles 4.7 to 4.8 s in two sentences, frame wait 4.3 to 4.2 s, GPU memory 89% to 90%.
+- Not done, waits for Tyler: stating the eCAV time next to OpenCDA's 4.4 hours in the comparison sentence of Section VI.
+
+**Launcher.** `scripts/ispass/launch_scale.sh`: `SCALE_FIRST_TICK_WAIT` overrides the wait for the first tick (default 600 + 4 N s, too short for 256 vehicles). multiedge fa0d00bb.
+
+**Next.** Multi-GPU rendering gate at 8 vehicles (`mg_gate_n8`, primary and four secondaries on the eight-V100 host, launched 19:13), then 32 vehicles, then 256 vehicles with perception. Cost guard deallocates the four VMs at 22:30 Eastern (PID 214565).
