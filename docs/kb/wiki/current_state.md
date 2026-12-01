@@ -10064,3 +10064,18 @@ Branch `multiedge` fff5bc78. Chain scripts in `sec5_run/tmp/chains_nov29/` (`eca
 - 512 vehicles with perception: `carla-client1` and `carla-client2` (private 10.2.0.4 and 10.2.0.5) were started and reject atlas's ssh key (Permission denied). Adding a key is refused for the agent. Both deallocated again at 21:56. Two client hosts hold about 250 clients with perception (132 GiB for 128 clients of 251 GiB), so 512 needs these hosts.
 
 **256-vehicle run.** `mg2_mhpr4_n256` at client 132 of 256 at 21:56, 0 restarts.
+
+## Nov 30, 22:06 EST: umbrella term "unified full-system evaluation" applied (professors' feedback, eleventh pasted review)
+
+**Origin.** Tyler, about 22:00: his professors ask for an umbrella term in place of the list of features ("maybe something to do with unified"). I recommended "unified full-system evaluation". He pasted a review that adopts the term, revises the definition, restates the three contributions and prefers a shorter title.
+
+**Paper (overleaf main ac9d033, ecav_ispass master bed0ae2, nine content pages, references start on page 10).**
+- Title: "eCAV: Full-System Autonomous Vehicle Evaluation at Scale" (previous title commented out in main.tex with a dated note).
+- Definition, used in the abstract and in the platform paragraph of the introduction: "Full-system evaluation captures the combined effects of AV software, supporting infrastructure, computation, and communication on closed-loop driving behavior." The earlier wording with "every vehicle" is gone: full-stack AV execution is a capability, not a requirement of every experiment (ground-truth modes, the 1,024-vehicle workload without perception).
+- Abstract: the opening no longer says that fidelity depends on what is executed. Fidelity is how accurately a component reproduces its reference, full-system evaluation is what is included. Platform paragraph: unified full-system evaluation that integrates complete AV software execution, supporting infrastructure, computation and communication in a configurable closed-loop environment, and a distributed runtime that evaluates these together at larger scale.
+- Introduction: paragraph 3 ends on the need for integrated evaluation (an observation from a roadside unit depends on its sensors and software, the computing resources and the network, and its arrival time affects the driving decision). Paragraph 4 adds that independent simulations cannot reproduce interactions that span their boundaries. Paragraph 5 ends on integration, execution model and demonstrated scale. Paragraph 6 defines the term, introduces the platform, and states that a change in one component affects the others in the same experiment. Paragraph 7: unified full-system evaluation, distributed scalability, full-system evaluation at scale.
+- Section II closing paragraph says the platform unifies the capabilities. Conclusion opens with the term.
+- Terms kept apart: full-stack AV execution (the pipeline within a vehicle) and full-system evaluation (that pipeline plus other vehicles, infrastructure, computation and communication). "High fidelity" is not used as shorthand anywhere in the live text.
+- Still open from the tenth and eleventh reviews: contribution 3 needs the evaluation to show the combinations it claims. The 128-vehicle run has full perception but not every communication and timing model switched on. A sentence in Section VI that says which models the scale runs use waits for the facts and for Tyler's yes.
+
+**Runs at 22:06.** 256 vehicles: client 188 of 256, 0 restarts. atlas gate: two of three arms done. cetus gate: first arm running. Placement chain waiting for the 256 run.
