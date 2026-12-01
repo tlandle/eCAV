@@ -1811,6 +1811,28 @@ class BehaviorAgent(object):
                 self._ego_pos.location), adjacent_check=True)
         return not vehicle_state
 
+    def _sensor_lead_speed_kmh(self, vehicle):
+        """Speed in km/h of a detected lead that carries no simulator velocity (ECAV_GT_SPEED_RETRIEVE=0).
+
+        The forecast of the vehicle-side track nearest to the detection (within 3 m) gives the speed, as in the
+        forecast conflict test of the collision manager. Without such a track the range-rate estimate of the
+        following rule is used, and without either the lead counts as stopped.
+        """
+        loc = vehicle.get_location()
+        best, best_d2 = None, 9.0
+        for pred in (getattr(self, 'generated_predictions', None) or []):
+            traj = pred.predicted_trajectory
+            if len(traj) < 2:
+                continue
+            p0, p1 = traj[0].location, traj[1].location
+            d2 = (p0.x - loc.x) ** 2 + (p0.y - loc.y) ** 2
+            if d2 < best_d2:
+                best_d2 = d2
+                best = ((p1.x - p0.x) ** 2 + (p1.y - p0.y) ** 2) ** 0.5 / 0.05
+        if best is None and self._follow_lead is not None:
+            best = self._follow_lead[1]
+        return 3.6 * (best if best is not None else 0.0)
+
     def car_following_manager(self, vehicle, distance, target_speed=None):
         """
         Module in charge of car-following behaviors when there's
@@ -1841,6 +1863,9 @@ class BehaviorAgent(object):
             target_speed = self.max_speed - self.speed_lim_dist
 
         vehicle_speed = get_speed(vehicle)
+        if os.environ.get('ECAV_GT_SPEED_RETRIEVE', '1') == '0' and getattr(vehicle, 'carla_id', -1) == -1:
+            # a detection without the simulator's velocity: speed from the vehicle's own tracking
+            vehicle_speed = self._sensor_lead_speed_kmh(vehicle)
 
         # Deterministic standoff behind a STOPPED lead: stop the approach at
         # ~15 m center distance (~8 m bumper gap) instead of letting RSS
