@@ -1,0 +1,11 @@
+km/h   N arm      runs valid  with collision  collided veh  lead  followers (rear-end)  first follower pos  gap m  time gap s (median, min)  lead speed
+  60   4 lead_onboard   60    60   36 of 60          38        36     2 (3)            [2, 2]              20.9   1.02  0.95              15.6
+  60   4 lead_gt    60    60    0 of 60           0         0     0 (0)            []                  20.9   1.02  0.95              15.6
+  60   8 lead_onboard   60    60   31 of 60          31        31     0 (0)            []                  20.0   0.99  0.96              15.6
+  60   8 lead_gt    60    60    0 of 60           0         0     0 (0)            []                  20.1   1.00  0.93              15.6
+
+by position (median over valid runs): brake start s after launch | peak deceleration m/s^2 | collided count
+60 km/h N=4 lead_onboard: 1: 2.70|19.9|36  2: 3.30|15.8|2  3: 4.00|15.9|0  4: 4.68|15.7|0
+60 km/h N=4 lead_gt: 1: 0.70|19.7|0  2: 1.40|15.8|0  3: 2.25|15.8|0  4: 3.25|16.0|0
+60 km/h N=8 lead_onboard: 1: 2.65|19.5|31  2: 3.18|15.7|0  3: 3.68|15.8|0  4: 4.30|15.9|0  5: 4.70|8.6|0  6: 5.28|4.5|0  7: 6.30|0.6|0  8: 0.00|16.3|0
+60 km/h N=8 lead_gt: 1: 0.70|19.6|0  2: 1.60|15.8|0  3: 2.15|15.6|0  4: 2.85|15.7|0  5: 3.62|16.6|0  6: 4.38|17.0|0  7: 5.35|7.9|0  8: 6.45|1.5|0
