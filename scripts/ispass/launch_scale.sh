@@ -229,7 +229,10 @@ if [[ $MULTI == 1 && "$CARLA_IP" != "$ORCH_IP" ]]; then
   log "orchestration server started on $ORCH"
 fi
 # with SCALE_TICKER=1 the orchestrator paces its own start-up ticks (one per vehicle, ecav/scenario_testing/scale_town06.py)
-bg "$ORCH" orch "env SCENARIO_MAX_STEP=$STEPS ECAV_CARLA_TIMEOUT_S=${SCALE_CARLA_TIMEOUT:-60} ECAV_STARTUP_TICKER=${SCALE_TICKER:-0} python -u ecav.py -t scale_town06 -v 0.9.15 -d $ML"
+# With secondary servers (-G) the orchestrator's start-up ticks, one per vehicle, wait for the frames of the secondaries
+# (ECAV_RENDER_SYNC_PROBES, _pace_ticks_to_rendering_servers in ecav/scenario_testing/scale_town06.py): the primary
+# does not wait for them, and at 256 vehicles they were about 240 frames behind at the first run tick.
+bg "$ORCH" orch "env SCENARIO_MAX_STEP=$STEPS ECAV_CARLA_TIMEOUT_S=${SCALE_CARLA_TIMEOUT:-60} ECAV_STARTUP_TICKER=${SCALE_TICKER:-0} ${SECS:+ECAV_RENDER_SYNC_PROBES=${SCALE_RENDER_PROBES:-16} }python -u ecav.py -t scale_town06 -v 0.9.15 -d $ML"
 wait_log "$ORCH" orch "start [0-9]+ vehicle containers" 300 || fail "orchestrator did not come up"
 log "orchestrator up"
 if [[ -n "$SECS" ]]; then
