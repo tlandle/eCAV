@@ -1,0 +1,19 @@
+run place_one_n16
+ticks 300  sum 275.8 s (0.077 h, 4.6 min)  mean 919.4 ms  p50 913.0  p95 1073.4  p99 1188.8
+summary line: [SCALE_TOWN06] SUMMARY ticks=300 mean=918.4ms p50=912.9ms p99=1188.4ms (first 5 ticks excluded)
+step limit reached: True  all vehicles reported done: False
+  ticks   0 to  99: mean    910.8 ms
+  ticks 100 to 199: mean    926.0 ms
+  ticks 200 to 299: mean    921.3 ms
+clients 16  arrived 0  first arrival tick None  last arrival tick None
+last tick seen per client: min 300 max 300
+edge logs: run_step failed 0  reported TICK_DONE 0  Traceback 0  out of memory 0
+client tracebacks 0  orchestrator Traceback 0  Caught exception 0
+launch: all clients started after 161 s; first tick after 201 s
+restarted clients: 0  stalled: 0
+place_one_n16: clients 16, ticks 294, tick mean 918.6 ms p50 913.0 p99 1155.4
+    sensor frames 4720: not 5 sensors 0, not of the current tick 0, wait mean 351 ms
+    images with a detection 14764 of 19264 (76.6%), request mean 213 kB min 192 kB, update_info mean 454 ms
+[SCALE_TOWN06] found 16 egos after 174.2 s
+[SCALE_TOWN06] start-up ticks waited for the rendering servers: 17 ticks, wait mean 0.51 s max 0.74 s, 16 sensors
+[SCALE_TOWN06] edge manager ready after 187.7 s

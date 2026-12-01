@@ -5,6 +5,7 @@ hosts and, with perception, the inference service on a fourth; 1,024 vehicles: c
 mh3_mh4dense_n1024).
 
     python scripts/ispass/plot_scale_cmp.py            # writes paper_ispass/fig_scale_cmp.pdf
+    python scripts/ispass/plot_scale_cmp.py --four-gpu # adds the series with four rendering GPUs, to 256 vehicles
 
 Values are mean tick times. eCAV: campaign mh3 (edge processes of at most 32 vehicles, sensor frame wait,
 experiment_results/ispass_scale/mh3_*, reduced with scale_breakdown.py). With perception on several hosts: the row
@@ -12,6 +13,7 @@ with four inference replicas, mh3_mhpr4_n8 to n128. OpenCDA without perception:
 paper_ispass/scale_competitor.md. OpenCDA with perception: mh3_opencda_matched (cameras at 640 by 480
 pixels and 70 degrees, as in eCAV). Drawn at column width with 7 pt text, included at scale 1."""
 import os
+import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -26,27 +28,41 @@ OFF = {"OpenCDA": (N[:6], [162, 378, 918, 2155, 4913, 14038]),
 # results/matched_full600_20261130 (Nov 30), 600 ticks, vehicles held at their destinations (26,890 ms over 35 ticks on Nov 29)
 # eCAV on several hosts at 128 vehicles: f600_mhpr4_n128 (Nov 30), 600 ticks (4,749 ms over 100 ticks on Nov 23)
 ON = {"OpenCDA": (N[:5], [1290, 2726, 5695, 12192, 26645]),
-      "one host": (N[:3], [435, 812, 1559]),
+      # one host: mh3_pdense_n8 to n32 (Nov 23) and onehost_pr_n64 (Nov 30), 300 ticks each
+      "one host": (N[:4], [435, 812, 1559, 3028]),
       "several hosts": (N[:5], [354, 657, 1190, 2131, 4760])}
+FOUR_GPU = "--four-gpu" in sys.argv
+if FOUR_GPU:
+    # sensor rendering on four GPUs of the simulator host (CARLA primary and secondaries), Nov 30: mg_gate2_n8,
+    # mg_gate_n32 and mg2_mhpr4_n256 (300 ticks each, experiment_results/ispass_scale in the multiedge worktree)
+    ON["four rendering GPUs"] = ([8, 32, 256], [320, 844, 5268])
 STYLE = {"OpenCDA": dict(color="#6e6e6e", marker="x", ls="-"), "one host": dict(color="#2a78d6", marker="o", ls="-"),
-         "several hosts": dict(color="#eb6834", marker="s", ls="--")}
+         "several hosts": dict(color="#eb6834", marker="s", ls="--"),
+         "four rendering GPUs": dict(color="#1baf7f", marker="D", ls=":")}
 plt.rcParams.update({"font.size": 7, "axes.labelsize": 7, "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 7,
                      "axes.titlesize": 7, "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": 0.5,
                      "grid.color": "#e3e3e3", "grid.linewidth": 0.4, "lines.linewidth": 1.0, "lines.markersize": 3,
                      "xtick.major.width": 0.5, "ytick.major.width": 0.5, "pdf.fonttype": 42})
 # Linear axes on both sides (Tyler, Nov 29: a logarithmic time per tick reads oddly). Linear growth is a straight line.
-# Each panel has its own ranges: 1,024 vehicles and 16 s without perception, 128 vehicles and 30 s with perception.
+# Each panel has its own ranges: 1,024 vehicles and 16 s without perception, 128 vehicles (256 with the four-GPU
+# series) and 30 s with perception.
 fig, axs = plt.subplots(1, 2, figsize=(3.45, 1.5))
 for ax, data, ttl, top, step, xmax, xt in zip(axs, (OFF, ON), ("without perception", "cameras and LiDAR"), (16, 30), (5, 10),
-                                              (1080, 136), ([0, 256, 512, 1024], [0, 32, 64, 128])):
+                                              (1080, 272 if FOUR_GPU else 136),
+                                              ([0, 256, 512, 1024], [0, 64, 128, 256] if FOUR_GPU else [0, 32, 64, 128])):
     for k, (x, y) in data.items():
         ax.plot(x, [v / 1000 for v in y], label=("OpenCDA" if k == "OpenCDA" else "ours, " + k), **STYLE[k])
     ax.set_xlim(0, xmax); ax.set_xticks(xt); ax.set_ylim(0, top); ax.yaxis.set_major_locator(MultipleLocator(step))
     ax.tick_params(axis="x", pad=1.5); ax.grid(True); ax.set_axisbelow(True)
     ax.set_title(ttl, pad=2); ax.set_xlabel("vehicles", labelpad=1)
 axs[0].set_ylabel("time per tick (s)", labelpad=1)
-h, l = axs[0].get_legend_handles_labels()
-fig.legend(h, l, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.54, 1.01), columnspacing=1.0, handlelength=1.8, handletextpad=0.4)
-fig.subplots_adjust(left=0.105, right=0.99, bottom=0.22, top=0.76, wspace=0.2)
-out = os.path.join(ROOT, "paper_ispass", "fig_scale_cmp.pdf")
+hl = {}
+for a in axs:                      # the four-GPU series exists in the right panel only
+    for hh, ll in zip(*a.get_legend_handles_labels()):
+        hl.setdefault(ll, hh)
+fig.legend(list(hl.values()), list(hl.keys()), loc="upper center", ncol=2 if FOUR_GPU else 3, frameon=False,
+           bbox_to_anchor=(0.54, 1.02 if FOUR_GPU else 1.01), columnspacing=1.0, handlelength=1.8, handletextpad=0.4,
+           labelspacing=0.2)
+fig.subplots_adjust(left=0.105, right=0.99, bottom=0.22, top=0.68 if FOUR_GPU else 0.76, wspace=0.2)
+out = os.path.join(ROOT, "paper_ispass", "fig_scale_cmp_4gpu.pdf" if FOUR_GPU else "fig_scale_cmp.pdf")
 fig.savefig(out); print("wrote", out)

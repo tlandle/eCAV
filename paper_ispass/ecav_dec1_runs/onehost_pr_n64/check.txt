@@ -1,0 +1,19 @@
+run onehost_pr_n64
+ticks 300  sum 910.8 s (0.253 h, 15.2 min)  mean 3036.1 ms  p50 3045.0  p95 3274.1  p99 3333.1
+summary line: [SCALE_TOWN06] SUMMARY ticks=300 mean=3027.3ms p50=3045.9ms p99=3332.6ms (first 5 ticks excluded)
+step limit reached: True  all vehicles reported done: False
+  ticks   0 to  99: mean   3016.7 ms
+  ticks 100 to 199: mean   3038.1 ms
+  ticks 200 to 299: mean   3053.6 ms
+clients 64  arrived 0  first arrival tick None  last arrival tick None
+last tick seen per client: min 300 max 300
+edge logs: run_step failed 0  reported TICK_DONE 0  Traceback 0  out of memory 0
+client tracebacks 0  orchestrator Traceback 0  Caught exception 0
+launch: all clients started after 558 s; first tick after 760 s
+restarted clients: 0  stalled: 0
+simulator host GPU memory: peak 18149 MiB over 29 samples
+onehost_pr_n64: clients 64, ticks 294, tick mean 3028.0 ms p50 3046.0 p99 3311.6
+    sensor frames 18880: not 5 sensors 0, not of the current tick 0, wait mean 1364 ms
+    images with a detection 57991 of 77056 (75.3%), request mean 232 kB min 202 kB, update_info mean 1465 ms
+[SCALE_TOWN06] found 64 egos after 623.4 s
+[SCALE_TOWN06] edge manager ready after 744.1 s
