@@ -10102,3 +10102,19 @@ Branch `multiedge` fff5bc78. Chain scripts in `sec5_run/tmp/chains_nov29/` (`eca
 **Gates for the column in driving background traffic.** Without a keep-out (ispass_ctmg60, atlas, 4 vehicles): 1 of 9 runs invalid, a background vehicle in the column's lane stopped the column before the launch. With `TM_KEEP_OUT="-90 -80 -100 160"` (ispass_ctmk60): 9 of 9 valid, no collision in 3 runs per arm, first-vehicle brake start 0.70, 1.85, 2.10 s. The cetus gate at 8 vehicles was stopped at 22:34 for the rerun above (scenario file restored from its backup).
 
 **256-vehicle run at 22:34:** found 256 egos after 3,122 s, paced start-up ticks in progress, no exception.
+
+## Nov 30, 23:10 EST: eCAV with perception at 256 vehicles completed on four rendering GPUs
+
+**Run `mg2_mhpr4_n256`** (multiedge b88ad8c8 with the start-up tick wait, launched 21:28:47, ended 23:08:22; records sec5ext 91932264, `paper_ispass/ecav_mg256`, host addresses replaced). Layout: CARLA primary without rendering and four secondaries on GPUs 0 to 3 of the eight-V100 host, four inference replicas on GPUs 4 to 7, orchestrator, 8 edge processes and 2 RSU clients on the A10 host, 128 vehicle clients on each of the two client hosts, one client per start-up wave, `ECAV_STAY_AT_DESTINATION=1`.
+- 300 ticks, sum 1,580.3 s (26.3 min), mean 5,267.8 ms (5,274.7 ms over ticks 6 to 300), p50 5,300.5, p95 5,566.4, p99 5,717.3. Mean per 100 ticks 5,197, 5,305, 5,302 ms. Real-time factor 0.0095.
+- 256 clients, every client saw tick 300, no vehicle at its destination, 0 edge step failures, 0 tracebacks, 0 restarted clients.
+- Sensor frames: 75,520 of 75,520 with 5 sensors and of the current tick. Mean frame wait per client 2,549 ms. Images with a detection 86.5%, request 226 kB per vehicle, update_info mean 2,734 ms.
+- Rendering GPUs: peak 15,281 MiB of 32 GB (13.8 GB per server process at the end). Inference GPUs 0.5 GB each and near 0% in the samples. Client hosts 132 and 130 of 251 GiB.
+- Start-up: all clients after 2,869 s, 264 start-up ticks waited for the rendering servers (mean 3.94 s, max 8.17 s), first tick after 4,242 s.
+- Against 128 vehicles on one rendering GPU (4,760 ms per tick): 256 vehicles on four rendering GPUs take 5,268 ms.
+
+**Paper: not updated for 256.** A paper edit with the 256 number, a sentence on the four rendering GPUs, the fourth figure series and a reworded sensor-delivery limitation was refused by the permission check (setup details need Tyler's approval). The proposal went to Tyler with the exact sentences. `sec5_wt/scripts/ispass/plot_scale_cmp.py` and `paper_ispass/fig_scale_cmp.pdf` carry the four-GPU series (8, 32, 256 vehicles) uncommitted. The paper repos are at d276159 and dfd38df, unchanged.
+
+**Azure.** `carla-gpu-client1`, `carla-gpu-client2` and `carla-server` cannot start: Azure reports that the size Standard_NV12s_v3 is not available in the region. `carla-client1` and `carla-client2` reject atlas's key.
+
+**Running at 23:10.** Chain behind the 256 run: integrated gate at 8 vehicles started 23:08:43 (generator with `--edge-kv` copied to the A10 host), then one host at 64 vehicles, then placement runs if they fit before 00:20. atlas and cetus: paired rerun ispass_ngt60.
