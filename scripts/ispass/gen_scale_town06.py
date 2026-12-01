@@ -178,6 +178,10 @@ def main(argv=None):
     ap.add_argument("--carla-port", type=int, default=2000)
     ap.add_argument("--xodr", default=None)
     ap.add_argument("--timeout", type=int, default=1800, help="scenario_runner watchdog, seconds without a tick")
+    ap.add_argument("--edge-kv", nargs="*", default=[], metavar="KEY=VALUE",
+                    help="keys written into every edge block, e.g. latency_distribution=fixed use_ns3_lut=true lut_dl=true "
+                         "compute_delay=measured service_occupancy=on (network table, measured compute delay and service "
+                         "occupancy of the edge service; without them the base file's keys apply)")
     a = ap.parse_args(argv)
     N, R = a.num_egos, a.rsus
     percep = a.perception == "on"
@@ -247,6 +251,20 @@ def main(argv=None):
     edge["manager_type"] = a.manager_type or ("late_fusion" if percep else "oracle")
     edge["max_capacity"] = max(N, 10)
     edge["latency"] = 0.0
+    for kv in a.edge_kv:
+        key, _, val = kv.partition("=")
+        if not key or not _:
+            sys.exit(f"--edge-kv expects KEY=VALUE, got {kv!r}")
+        low = val.lower()
+        if low in ("true", "false"):
+            val = low == "true"
+        else:
+            for cast in (int, float):
+                try:
+                    val = cast(val); break
+                except ValueError:
+                    pass
+        edge[key] = val
     d["edge_base"]["max_capacity"] = max(N, 10)
 
     def set_perception(sensing):
