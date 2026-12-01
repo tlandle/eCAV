@@ -221,10 +221,28 @@ if [[ $MODE == seq ]]; then
   sleep 10; collect; killall_hosts
   grep -h "SUMMARY" "$OUT"/*/orch.log | tee -a "$OUT/launch.log"; log "done: $OUT"; exit 0
 fi
+# The orchestrator starts the orchestration server itself only when the simulator runs on its own host
+# (ecav/scenario_testing/utils/sim_api.py). With the simulator on another host the launcher starts the server.
+if [[ $MULTI == 1 && "$CARLA_IP" != "$ORCH_IP" ]]; then
+  bg "$ORCH" ecloud_server "./ecav/ecloud_server/ecloud_server --minloglevel=2"
+  $SSH "$ORCH" "timeout 60 bash -c 'until ss -ltn | grep -q \":50051 \"; do sleep 1; done'" || fail "orchestration server did not open port 50051"
+  log "orchestration server started on $ORCH"
+fi
 # with SCALE_TICKER=1 the orchestrator paces its own start-up ticks (one per vehicle, ecav/scenario_testing/scale_town06.py)
 bg "$ORCH" orch "env SCENARIO_MAX_STEP=$STEPS ECAV_CARLA_TIMEOUT_S=${SCALE_CARLA_TIMEOUT:-60} ECAV_STARTUP_TICKER=${SCALE_TICKER:-0} python -u ecav.py -t scale_town06 -v 0.9.15 -d $ML"
 wait_log "$ORCH" orch "start [0-9]+ vehicle containers" 300 || fail "orchestrator did not come up"
 log "orchestrator up"
+if [[ -n "$SECS" ]]; then
+  # The orchestrator has loaded the map and set the weather on the primary. CARLA forwards the map load to the
+  # secondaries (a new episode there) but not the weather: each secondary gets the primary's weather and the fixed
+  # step again, so that its cameras render the scene of the one-server run.
+  for e in $(tr ',' ' ' <<< "$SECS"); do h=${e%:*}; n=${e##*:}
+    for g in $(seq 0 $((n - 1))); do
+      $SSH "$h" "$ACT && cd $WT && python scripts/ispass/carla_secondary_fixed_step.py $((3000 + 10 * g)) $(awk "BEGIN{print 1/${SCALE_SEC_FPS:-20}}") && python scripts/ispass/carla_secondary_weather.py $((3000 + 10 * g))" 2>&1 | tee -a "$OUT/launch.log"
+      [[ ${PIPESTATUS[0]} == 0 ]] || fail "weather on secondary $g of $h"
+    done
+  done
+fi
 # SCALE_TICKER=1: one process ticks the world every SCALE_TICK_PERIOD seconds during start-up and the clients wait
 # for its frames (scripts/ispass/startup_ticker.py). Ticks from a wave of starting clients arrive in bursts, and
 # two frames in quick succession stop the simulator's stream threads (seen at 716 of 1,024 clients).

@@ -37,6 +37,7 @@ logger = logging.getLogger(__name__)
 # Load cloud config
 cloud_config = load_yaml("cloud_config.yaml")
 ECLOUD_IP = cloud_config["ecloud_server_public_ip"]
+CARLA_IP = cloud_config.get("carla_server_public_ip", "localhost")
 EDGE_IP = cloud_config.get("edge_server_public_ip", cloud_config["vehicle_client_public_ip"])
 
 if cloud_config["log_level"] == "error":
@@ -541,6 +542,10 @@ class EdgeProcess:
         self.application = config.application
         self.version = config.version
         self.carla_ip = config.carla_ip
+        # The orchestration server reports the simulator at localhost. When the simulator runs on another host,
+        # cloud_config.yaml names it (carla_server_public_ip), as it does for the orchestrator and the actor clients.
+        if self.carla_ip in ('localhost', '127.0.0.1') and CARLA_IP not in ('localhost', '127.0.0.1', ''):
+            self.carla_ip = CARLA_IP
         self.expected_num_actors = config.num_vehicles + config.num_rsus
         # In edge-only mode the server assigns the index; overwrite CLI default.
         self.edge_index = config.edge_index
