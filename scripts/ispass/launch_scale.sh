@@ -36,7 +36,8 @@
 # SCALE_WT (worktree on every host, default $HOME/scale_wt), SCALE_ACT (shell line that activates the
 # Python env on every host), SCALE_CARLA_ROOT (default $HOME/carla-0.9.15), BATCH (clients started per wave, 16),
 # SCALE_START_TRIES (restarts of a client that died on the traffic manager or stalled at start-up, 3),
-# SCALE_START_WAIT (seconds a start-up wave may take before its silent clients count as stalled, 600).
+# SCALE_START_WAIT (seconds a start-up wave may take before its silent clients count as stalled, 600),
+# SCALE_FIRST_TICK_WAIT (seconds from the last client's start to the first tick before the run fails, 600 + 4 N).
 #
 # Every host needs: the worktree at $WT with generated proto stubs and, on the orchestrator, the
 # ecloud_server binary; the opencda310 env; CARLA's PythonAPI under $CARLA_ROOT. Hosts must reach
@@ -305,7 +306,7 @@ if [[ ${SCALE_TICKER:-0} == 1 ]]; then
   ticker_stop
   log "start-up ticker stopped: $($SSH "$CARLA" "cd $WT && tail -1 $L/ticker.log | cut -c1-80")"; fi
 log "all clients started after $(( $(date +%s) - T0 )) s; waiting for the run"
-wait_log "$ORCH" orch "SCALE_TOWN06. tick 0 |Caught exception" $((600 + 4 * N)) || fail "no first tick"
+wait_log "$ORCH" orch "SCALE_TOWN06. tick 0 |Caught exception" ${SCALE_FIRST_TICK_WAIT:-$((600 + 4 * N))} || fail "no first tick"
 $SSH "$ORCH" "cd $WT && grep -q 'Caught exception' $L/orch.log" && fail "orchestrator raised before the first tick: $($SSH "$ORCH" "cd $WT && grep -m1 'Caught exception' $L/orch.log")"
 log "first tick after $(( $(date +%s) - T0 )) s"
 # CPU counters on every host at the first tick and at the end: scale_breakdown.py reports the busy fraction
