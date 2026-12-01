@@ -175,7 +175,9 @@ if [[ -n "$SECS" ]]; then
     [[ $h == "$CARLA" ]] && ph=127.0.0.1 || ph=$PRIM_IP
     [[ $h == "$CARLA" ]] || { $SSH "$h" "sudo iptables -C $RULE 2>/dev/null || sudo iptables -I $RULE" || fail "port guard on $h"; }
     for g in $(seq 0 $((n - 1))); do rp=$((3000 + 10 * g))
-      $SSH "$h" "(setsid nohup $CARLA_ROOT/CarlaUE4.sh -RenderOffScreen -carla-rpc-port=$rp -carla-primary-host=$ph -carla-primary-port=2002 ${SCALE_SEC_FLAGS:--ini:[/Script/Engine.Engine]:bUseFixedFrameRate=True -ini:[/Script/Engine.Engine]:FixedFrameRate=20.0} -ini:[/Script/Engine.RendererSettings]:r.GraphicsAdapter=$g > /tmp/carla_secondary_$g.log 2>&1 < /dev/null &)"
+      # Vulkan may list a CPU rasterizer (lavapipe) among the devices, and r.GraphicsAdapter=k then selects it
+      # for one secondary and shifts the others. With only the NVIDIA driver file, device k is GPU k.
+      $SSH "$h" "(VK_ICD_FILENAMES=${SCALE_SEC_VK_ICD:-/usr/share/vulkan/icd.d/nvidia_icd.json} setsid nohup $CARLA_ROOT/CarlaUE4.sh -RenderOffScreen -carla-rpc-port=$rp -carla-primary-host=$ph -carla-primary-port=2002 ${SCALE_SEC_FLAGS:--ini:[/Script/Engine.Engine]:bUseFixedFrameRate=True -ini:[/Script/Engine.Engine]:FixedFrameRate=20.0} -ini:[/Script/Engine.RendererSettings]:r.GraphicsAdapter=$g > /tmp/carla_secondary_$g.log 2>&1 < /dev/null &)"
     done
     $SSH "$h" "timeout 240 bash -c 'for g in \$(seq 0 $((n - 1))); do until ss -ltn | grep -q \":\$((3000 + 10 * g)) \"; do sleep 2; done; done'" || fail "secondaries on $h did not start"
   done
