@@ -1,0 +1,20 @@
+run f600_mhpr4_n128
+ticks 600  sum 2856.1 s (0.793 h, 47.6 min)  mean 4760.1 ms  p50 4805.0  p95 5120.2  p99 5245.1
+summary line: [SCALE_TOWN06] SUMMARY ticks=600 mean=4761.3ms p50=4805.7ms p99=5245.0ms (first 5 ticks excluded)
+step limit reached: True  all vehicles reported done: False
+  ticks   0 to  99: mean   4649.2 ms
+  ticks 100 to 199: mean   4769.4 ms
+  ticks 200 to 299: mean   4834.8 ms
+  ticks 300 to 399: mean   4873.9 ms
+  ticks 400 to 499: mean   4807.5 ms
+  ticks 500 to 599: mean   4625.7 ms
+clients 128  arrived 18  first arrival tick 357  last arrival tick 571
+last tick seen per client: min 600 max 600
+arrived clients, update_info (sensing and perception) mean: before arrival 2771.5 ms over 8770 ticks, after 2836.2 ms over 1922 ticks
+arrived clients, sensors per synchronized frame: before 5 to 5, after 5 to 5
+edge logs: run_step failed 0  reported TICK_DONE 0  Traceback 0  out of memory 0
+client tracebacks 0  orchestrator Traceback 0  Caught exception 0
+launch: all clients started after 1390 s; first tick after 2067 s
+restarted clients: 0  stalled: 0
+simulator host GPU memory: peak 22112 MiB over 83 samples
+f600_mhpr4_n128: ticks 595, clients per tick 128 to 128, last client wait mean 4240 ms, mean client wait 2054 ms
