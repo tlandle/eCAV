@@ -1,0 +1,144 @@
+17:48:33 scale_town06 N=128 R=2 perception=shared steps=600 orch=host-a carla=host-a edge=host-a rsu=host-a vehicles=host-b:0-63,host-c:64-127
+17:48:33 perception replicas (4): 10.2.0.6:18001,10.2.0.6:18002,10.2.0.6:18003,10.2.0.6:18004
+17:48:34 addresses: carla 10.1.0.4 orchestrator 10.1.0.4 edge 10.1.0.4 clients 10.0.0.11,10.0.0.12,10.1.0.4
+17:48:35 starting CARLA on host-a
+RSUS=2
+EDGES=4
+EDGE_BOUNDS=0,32,64,96,128
+EDGE_RSU_BOUNDS=0,0,0,1,2
+layout dense: mean vehicles within 50 m of a vehicle 29.3, within 150 m 108.6; vehicles within 100 m of an RSU: mean 58.0, max 67
+scale_town06: 128 egos on 14 lanes, x 261..417, y 38..248; 2 RSUs; perception on; manager late_fusion; shortest route 150 m; CARLA 10.1.0.4:2000
+17:49:02 orchestrator up
+17:49:05 4 edge process(es) registered
+17:49:15 client 0 spawned the egos
+17:49:25 clients 1..1 started on host-b
+17:49:36 clients 2..2 started on host-b
+17:49:46 clients 3..3 started on host-b
+17:49:56 clients 4..4 started on host-b
+17:50:07 clients 5..5 started on host-b
+17:50:17 clients 6..6 started on host-b
+17:50:27 clients 7..7 started on host-b
+17:50:37 clients 8..8 started on host-b
+17:50:48 clients 9..9 started on host-b
+17:50:58 clients 10..10 started on host-b
+17:51:08 clients 11..11 started on host-b
+17:51:19 clients 12..12 started on host-b
+17:51:29 clients 13..13 started on host-b
+17:51:39 clients 14..14 started on host-b
+17:51:49 clients 15..15 started on host-b
+17:52:00 clients 16..16 started on host-b
+17:52:10 clients 17..17 started on host-b
+17:52:20 clients 18..18 started on host-b
+17:52:31 clients 19..19 started on host-b
+17:52:41 clients 20..20 started on host-b
+17:52:51 clients 21..21 started on host-b
+17:53:01 clients 22..22 started on host-b
+17:53:12 clients 23..23 started on host-b
+17:53:22 clients 24..24 started on host-b
+17:53:32 clients 25..25 started on host-b
+17:53:43 clients 26..26 started on host-b
+17:53:53 clients 27..27 started on host-b
+17:54:03 clients 28..28 started on host-b
+17:54:13 clients 29..29 started on host-b
+17:54:24 clients 30..30 started on host-b
+17:54:34 clients 31..31 started on host-b
+17:54:44 clients 32..32 started on host-b
+17:54:55 clients 33..33 started on host-b
+17:55:05 clients 34..34 started on host-b
+17:55:15 clients 35..35 started on host-b
+17:55:26 clients 36..36 started on host-b
+17:55:36 clients 37..37 started on host-b
+17:55:46 clients 38..38 started on host-b
+17:55:56 clients 39..39 started on host-b
+17:56:07 clients 40..40 started on host-b
+17:56:17 clients 41..41 started on host-b
+17:56:27 clients 42..42 started on host-b
+17:56:38 clients 43..43 started on host-b
+17:56:48 clients 44..44 started on host-b
+17:56:58 clients 45..45 started on host-b
+17:57:08 clients 46..46 started on host-b
+17:57:19 clients 47..47 started on host-b
+17:57:29 clients 48..48 started on host-b
+17:57:39 clients 49..49 started on host-b
+17:57:50 clients 50..50 started on host-b
+17:58:00 clients 51..51 started on host-b
+17:58:10 clients 52..52 started on host-b
+17:58:22 clients 53..53 started on host-b
+17:58:33 clients 54..54 started on host-b
+17:58:43 clients 55..55 started on host-b
+17:58:53 clients 56..56 started on host-b
+17:59:04 clients 57..57 started on host-b
+17:59:14 clients 58..58 started on host-b
+17:59:24 clients 59..59 started on host-b
+17:59:34 clients 60..60 started on host-b
+17:59:45 clients 61..61 started on host-b
+17:59:55 clients 62..62 started on host-b
+18:00:05 clients 63..63 started on host-b
+18:00:18 clients 64..64 started on host-c
+18:00:31 clients 65..65 started on host-c
+18:00:43 clients 66..66 started on host-c
+18:00:55 clients 67..67 started on host-c
+18:01:08 clients 68..68 started on host-c
+18:01:20 clients 69..69 started on host-c
+18:01:32 clients 70..70 started on host-c
+18:01:44 clients 71..71 started on host-c
+18:01:57 clients 72..72 started on host-c
+18:02:07 clients 73..73 started on host-c
+18:02:17 clients 74..74 started on host-c
+18:02:27 clients 75..75 started on host-c
+18:02:38 clients 76..76 started on host-c
+18:02:48 clients 77..77 started on host-c
+18:02:58 clients 78..78 started on host-c
+18:03:08 clients 79..79 started on host-c
+18:03:19 clients 80..80 started on host-c
+18:03:29 clients 81..81 started on host-c
+18:03:39 clients 82..82 started on host-c
+18:03:49 clients 83..83 started on host-c
+18:04:00 clients 84..84 started on host-c
+18:04:10 clients 85..85 started on host-c
+18:04:20 clients 86..86 started on host-c
+18:04:30 clients 87..87 started on host-c
+18:04:41 clients 88..88 started on host-c
+18:04:51 clients 89..89 started on host-c
+18:05:01 clients 90..90 started on host-c
+18:05:11 clients 91..91 started on host-c
+18:05:22 clients 92..92 started on host-c
+18:05:32 clients 93..93 started on host-c
+18:05:42 clients 94..94 started on host-c
+18:05:53 clients 95..95 started on host-c
+18:06:03 clients 96..96 started on host-c
+18:06:13 clients 97..97 started on host-c
+18:06:23 clients 98..98 started on host-c
+18:06:34 clients 99..99 started on host-c
+18:06:44 clients 100..100 started on host-c
+18:06:54 clients 101..101 started on host-c
+18:07:04 clients 102..102 started on host-c
+18:07:15 clients 103..103 started on host-c
+18:07:25 clients 104..104 started on host-c
+18:07:35 clients 105..105 started on host-c
+18:07:45 clients 106..106 started on host-c
+18:07:56 clients 107..107 started on host-c
+18:08:06 clients 108..108 started on host-c
+18:08:16 clients 109..109 started on host-c
+18:08:28 clients 110..110 started on host-c
+18:08:41 clients 111..111 started on host-c
+18:08:53 clients 112..112 started on host-c
+18:09:05 clients 113..113 started on host-c
+18:09:17 clients 114..114 started on host-c
+18:09:30 clients 115..115 started on host-c
+18:09:42 clients 116..116 started on host-c
+18:09:54 clients 117..117 started on host-c
+18:10:06 clients 118..118 started on host-c
+18:10:19 clients 119..119 started on host-c
+18:10:31 clients 120..120 started on host-c
+18:10:43 clients 121..121 started on host-c
+18:10:55 clients 122..122 started on host-c
+18:11:08 clients 123..123 started on host-c
+18:11:20 clients 124..124 started on host-c
+18:11:32 clients 125..125 started on host-c
+18:11:45 clients 126..126 started on host-c
+18:11:57 clients 127..127 started on host-c
+18:11:59 all clients started after 1390 s; waiting for the run
+18:23:16 first tick after 2067 s
+[SCALE_TOWN06] SUMMARY ticks=600 mean=4761.3ms p50=4805.7ms p99=5245.0ms (first 5 ticks excluded)
+19:11:50 done: /home/atlas/TrafficSimulator_eCloud/ecloudsim_distributed_sandbox/multiedge_wt/experiment_results/ispass_scale/f600_mhpr4_n128

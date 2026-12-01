@@ -24,9 +24,10 @@ OFF = {"OpenCDA": (N[:6], [162, 378, 918, 2155, 4913, 14038]),
        "several hosts": (N[3:], [307, 502, 817, 1516, 4512])}
 # OpenCDA at 64 vehicles: results/matched_20261129 on the A10 host (Nov 29), 45 ticks. At 128 vehicles:
 # results/matched_full600_20261130 (Nov 30), 600 ticks, vehicles held at their destinations (26,890 ms over 35 ticks on Nov 29)
+# eCAV on several hosts at 128 vehicles: f600_mhpr4_n128 (Nov 30), 600 ticks (4,749 ms over 100 ticks on Nov 23)
 ON = {"OpenCDA": (N[:5], [1290, 2726, 5695, 12192, 26645]),
       "one host": (N[:3], [435, 812, 1559]),
-      "several hosts": (N[:5], [354, 657, 1190, 2131, 4749])}
+      "several hosts": (N[:5], [354, 657, 1190, 2131, 4760])}
 STYLE = {"OpenCDA": dict(color="#6e6e6e", marker="x", ls="-"), "one host": dict(color="#2a78d6", marker="o", ls="-"),
          "several hosts": dict(color="#eb6834", marker="s", ls="--")}
 plt.rcParams.update({"font.size": 7, "axes.labelsize": 7, "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 7,
