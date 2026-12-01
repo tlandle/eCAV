@@ -1021,6 +1021,11 @@ class EdgeProcess:
             request.pickled_edge_profiler = pickle.dumps(metrics)
             await self.orchestrator_stub.Edge_SendEvaluationData(request)
             logger.info("[DATA_FLOW] Sent edge profiler metrics to orchestrator: %d keys", len(metrics))
+            # The delay values applied in this run (measured compute, table uplink and downlink) and the service
+            # occupancy counts, in the edge's own log: the orchestrator receives them and does not log them.
+            for key in ("composed_delay", "service_occupancy"):
+                if key in metrics:
+                    logger.info("[EDGE_METRICS] %s=%s", key, metrics[key])
         except Exception as exc:  # pylint: disable=broad-except
             logger.warning("Failed to send edge evaluation data: %s", exc)
 
