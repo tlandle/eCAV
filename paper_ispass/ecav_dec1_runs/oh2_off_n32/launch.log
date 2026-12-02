@@ -1,0 +1,17 @@
+23:53:58 scale_town06 N=32 R=2 perception=off steps=300 orch=ADDR carla=ADDR edge=ADDR rsu=ADDR vehicles=ADDR:0-31
+23:53:59 starting CARLA on ADDR
+RSUS=2
+EDGES=1
+EDGE_BOUNDS=0,32
+EDGE_RSU_BOUNDS=0,2
+layout dense: mean vehicles within 50 m of a vehicle 25.2, within 150 m 31.0; vehicles within 100 m of an RSU: mean 30.5, max 32
+scale_town06: 32 egos on 5 lanes, x 297..381, y 137..151; 2 RSUs; perception off; manager oracle; shortest route 150 m; CARLA localhost:2000
+23:54:23 orchestrator up
+23:54:26 1 edge process(es) registered
+23:54:35 client 0 spawned the egos
+23:54:44 clients 1..16 started on ADDR
+23:54:53 clients 17..31 started on ADDR
+23:54:54 all clients started after 42 s; waiting for the run
+23:55:14 first tick after 62 s
+[SCALE_TOWN06] SUMMARY ticks=300 mean=210.0ms p50=157.8ms p99=635.8ms (first 5 ticks excluded)
+23:56:38 done: /home/atlas/TrafficSimulator_eCloud/ecloudsim_distributed_sandbox/multiedge_wt/experiment_results/ispass_scale/oh2_off_n32

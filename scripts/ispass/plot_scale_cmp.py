@@ -31,8 +31,8 @@ OFF = {"OpenCDA": (N[:6], [162, 378, 918, 2155, 4913, 14038]),
 # two series are taken from one session. Earlier runs: one host 435, 812, 1559 (mh3_pdense, Nov 23) and 3028 ms
 # (onehost_pr_n64, Nov 30); several hosts 354, 657, 1190, 2131 (mh3_mhpr4, Nov 23) and 4760 ms (f600_mhpr4_n128, Nov 30).
 ON = {"OpenCDA": (N[:5], [1290, 2726, 5695, 12192, 26645]),
-      # one host: oh2_pr_n8 to n96. At 128 vehicles the cameras and the inference service do not fit in the GPU's memory
-      "one host": ([8, 16, 32, 64, 96], [485, 933, 1687, 3407, 5393]),
+      # one host: oh2_pr_n8 to n96 and oh2w_pr_n128 (the inference service allocates its GPU memory before the cameras spawn)
+      "one host": ([8, 16, 32, 64, 96, 128], [485, 933, 1687, 3407, 5393, 8057]),
       # several hosts: d1_mhpr4_n8 to n128
       "several hosts": (N[:5], [415, 721, 1288, 2377, 5619])}
 FOUR_GPU = "--one-gpu" not in sys.argv
