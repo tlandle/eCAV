@@ -1,0 +1,14 @@
+run c3_simple_n512
+ticks 300  sum 585.4 s (0.163 h, 9.8 min)  mean 1951.4 ms  p50 1957.0  p95 2249.3  p99 2463.4
+summary line: [SCALE_TOWN06] SUMMARY ticks=300 mean=1946.5ms p50=1957.8ms p99=2463.3ms (first 5 ticks excluded)
+step limit reached: True  all vehicles reported done: False
+  ticks   0 to  99: mean   1892.7 ms
+  ticks 100 to 199: mean   1970.1 ms
+  ticks 200 to 299: mean   1991.4 ms
+clients 512  arrived 12  first arrival tick 249  last arrival tick 261
+last tick seen per client: min 300 max 300
+arrived clients, update_info (sensing and perception) mean: before arrival 289.3 ms over 2981 ticks, after 276.9 ms over 547 ticks
+edge logs: run_step failed 0  reported TICK_DONE 0  Traceback 0  out of memory 0
+client tracebacks 3  orchestrator Traceback 0  Caught exception 0
+launch: all clients started after 768 s; first tick after 1167 s
+restarted clients: 0  stalled: 0

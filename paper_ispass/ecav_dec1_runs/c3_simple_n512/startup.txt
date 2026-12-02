@@ -1,0 +1,2 @@
+[SCALE_TOWN06] found 512 egos after 765.7 s
+[SCALE_TOWN06] edge manager ready after 1145.6 s
