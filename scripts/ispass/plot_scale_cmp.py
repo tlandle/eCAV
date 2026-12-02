@@ -26,11 +26,15 @@ OFF = {"OpenCDA": (N[:6], [162, 378, 918, 2155, 4913, 14038]),
        "several hosts": (N[3:], [307, 502, 817, 1516, 4512])}
 # OpenCDA at 64 vehicles: results/matched_20261129 on the A10 host (Nov 29), 45 ticks. At 128 vehicles:
 # results/matched_full600_20261130 (Nov 30), 600 ticks, vehicles held at their destinations (26,890 ms over 35 ticks on Nov 29)
-# eCAV on several hosts at 128 vehicles: f600_mhpr4_n128 (Nov 30), 600 ticks (4,749 ms over 100 ticks on Nov 23)
+# eCAV with perception on one host and on several hosts: runs of Dec 1 in one session of the A10 host, 300 ticks each
+# (paper_ispass/ecav_dec1_runs). The step of the simulator on that host differs by about 10% between sessions, so the
+# two series are taken from one session. Earlier runs: one host 435, 812, 1559 (mh3_pdense, Nov 23) and 3028 ms
+# (onehost_pr_n64, Nov 30); several hosts 354, 657, 1190, 2131 (mh3_mhpr4, Nov 23) and 4760 ms (f600_mhpr4_n128, Nov 30).
 ON = {"OpenCDA": (N[:5], [1290, 2726, 5695, 12192, 26645]),
-      # one host: mh3_pdense_n8 to n32 (Nov 23) and onehost_pr_n64 (Nov 30), 300 ticks each
-      "one host": (N[:4], [435, 812, 1559, 3028]),
-      "several hosts": (N[:5], [354, 657, 1190, 2131, 4760])}
+      # one host: oh2_pr_n8 to n96. At 128 vehicles the cameras and the inference service do not fit in the GPU's memory
+      "one host": ([8, 16, 32, 64, 96], [485, 933, 1687, 3407, 5393]),
+      # several hosts: d1_mhpr4_n8 to n128
+      "several hosts": (N[:5], [415, 721, 1288, 2377, 5619])}
 FOUR_GPU = "--one-gpu" not in sys.argv
 if FOUR_GPU:
     # four hosts with the simulator on the eight-GPU host and the sensors rendered on four of its GPUs (CARLA primary
