@@ -5,7 +5,7 @@ hosts and, with perception, the inference service on a fourth; 1,024 vehicles: c
 mh3_mh4dense_n1024).
 
     python scripts/ispass/plot_scale_cmp.py            # writes paper_ispass/fig_scale_cmp.pdf
-    python scripts/ispass/plot_scale_cmp.py --four-gpu # adds the series with four rendering GPUs, to 256 vehicles
+    python scripts/ispass/plot_scale_cmp.py --one-gpu  # without the series with four rendering GPUs (fig_scale_cmp_1gpu.pdf)
 
 Values are mean tick times. eCAV: campaign mh3 (edge processes of at most 32 vehicles, sensor frame wait,
 experiment_results/ispass_scale/mh3_*, reduced with scale_breakdown.py). With perception on several hosts: the row
@@ -31,11 +31,11 @@ ON = {"OpenCDA": (N[:5], [1290, 2726, 5695, 12192, 26645]),
       # one host: mh3_pdense_n8 to n32 (Nov 23) and onehost_pr_n64 (Nov 30), 300 ticks each
       "one host": (N[:4], [435, 812, 1559, 3028]),
       "several hosts": (N[:5], [354, 657, 1190, 2131, 4760])}
-FOUR_GPU = "--four-gpu" in sys.argv
+FOUR_GPU = "--one-gpu" not in sys.argv
 if FOUR_GPU:
-    # sensor rendering on four GPUs of the simulator host (CARLA primary and secondaries), Nov 30: mg_gate2_n8,
-    # mg_gate_n32 and mg2_mhpr4_n256 (300 ticks each, experiment_results/ispass_scale in the multiedge worktree)
-    ON["four rendering GPUs"] = ([8, 32, 256], [320, 844, 5268])
+    # four hosts with the simulator on the eight-GPU host and the sensors rendered on four of its GPUs (CARLA primary
+    # and secondaries): c3_sensor_n8, n32, n128 and n256 of Dec 1 (300 ticks each, paper_ispass/ecav_dec1_runs)
+    ON["four rendering GPUs"] = ([8, 32, 128, 256], [305, 836, 2640, 5159])
 STYLE = {"OpenCDA": dict(color="#6e6e6e", marker="x", ls="-"), "one host": dict(color="#2a78d6", marker="o", ls="-"),
          "several hosts": dict(color="#eb6834", marker="s", ls="--"),
          "four rendering GPUs": dict(color="#1baf7f", marker="D", ls=":")}
@@ -64,5 +64,5 @@ fig.legend(list(hl.values()), list(hl.keys()), loc="upper center", ncol=2 if FOU
            bbox_to_anchor=(0.54, 1.02 if FOUR_GPU else 1.01), columnspacing=1.0, handlelength=1.8, handletextpad=0.4,
            labelspacing=0.2)
 fig.subplots_adjust(left=0.105, right=0.99, bottom=0.22, top=0.68 if FOUR_GPU else 0.76, wspace=0.2)
-out = os.path.join(ROOT, "paper_ispass", "fig_scale_cmp_4gpu.pdf" if FOUR_GPU else "fig_scale_cmp.pdf")
+out = os.path.join(ROOT, "paper_ispass", "fig_scale_cmp.pdf" if FOUR_GPU else "fig_scale_cmp_1gpu.pdf")
 fig.savefig(out); print("wrote", out)
