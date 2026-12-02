@@ -10482,3 +10482,11 @@ By block at 2 vehicles: 7 of 30 (cetus, set of Dec 1), 13 of 30 (atlas, new). Se
 **Paper (Overleaf b5f1ac3, ecav_ispass 10c7b32; sec5ext 106b7b5e with the records).** Scale figure: one-host line with perception to 128 vehicles (8,057 ms). Comparison paragraph: "At 64 and 128 vehicles OpenCDA takes 12.2 and 26.6 s per tick on its one host, over 45 and 600 ticks. eCAV takes 3.4 and 8.1 s on that host with the frame wait and 2.4 and 5.6 s on four hosts with 204 cores in total." The sentence "With more hosts eCAV shortens the elapsed time" is commented out, its content is in the new sentence. Nine pages, 0 overfull.
 
 **Queue.** a10_dec1d.sh ended 23:50:19, a10_dec1f.sh ended 00:00:49, a10_dec2b.sh started 00:01:00 with the gate g3h_gate_n16 (addresses: simulator on the eight-GPU host, orchestrator and edge on the A10 host, clients on three hosts).
+
+## Dec 2, 00:18 EST: gate of the three-host client layout passed; eight-GPU host shows no allocation shift; 512-vehicle run with sensors started
+
+**Gate (g3h_gate_n16).** 16 vehicles as 6 + 6 + 4 (two client hosts and the A10 host), 60 ticks, exit 0, 461.3 ms per tick, 880 frame sets all complete and of the current tick, first tick 181 s after the launch. Vehicle clients on the A10 host receive the sensor streams of the secondaries on the eight-GPU host.
+
+**Allocation check of the eight-GPU host (c3b_sensor_n32).** 840.0 ms (p50 845.6, p99 1,122.6) against 836.1 ms at midday (c3_sensor_n32), +0.5%. Client compute 581 against 582 ms, edge step 157 against 151 ms, world tick 25.0 against 24.9 ms, frame wait 289 against 297 ms. The runs with four rendering GPUs do not depend on the allocation of that host, so tonight's 512-vehicle runs extend the midday series.
+
+**c3_sensor_n512 started 00:17:52** (160 + 160 clients on the client hosts, 192 on the A10 host, four secondaries). Waiters: bc5ei0jn2 (512 sensor run), bkuqs9a7v (dec2a end). After it: c3_simple_n512, then c3_int_n512 if the sensor run is complete and the start is before 05:30. Guard at 10:45.
