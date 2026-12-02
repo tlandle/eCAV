@@ -1,0 +1,10 @@
+2026-12-01 23:01:42 chain start
+2026-12-01 23:02:12 opencda_dense_n8_percon_mapon_cam640 ticks=60
+2026-12-01 23:04:32 opencda_dense_n8_percon_mapon_cam640 exit 0 
+2026-12-01 23:04:32 sweep end
+2026-12-01 23:05:01 opencda_dense_n256_percon_mapon_cam640 ticks=45
+Terminated
+2026-12-02 00:13:55 opencda_dense_n256_percon_mapon_cam640 exit 0 
+2026-12-02 00:13:55 sweep end
+177 MiB, 24512 MiB
+2026-12-02 00:13:55 opencda 256 end

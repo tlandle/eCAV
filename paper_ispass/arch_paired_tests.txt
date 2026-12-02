@@ -1,0 +1,34 @@
+configured delay 0 ms
+  exact state            50 of 50  failed repetitions []
+  intermediate fusion    50 of 50  failed repetitions []
+  prediction sharing     48 of 50  failed repetitions [35, 41]
+  cooperative planning   48 of 50  failed repetitions [21, 24]
+  I2V object sharing     45 of 50  failed repetitions [6, 14, 24, 47, 49]
+  exact state against intermediate fusion: Fisher p = 1.000; only exact state succeeds 0, only intermediate fusion succeeds 0, both fail 0; McNemar exact p = 1.000
+  exact state against prediction sharing: Fisher p = 0.495; only exact state succeeds 2, only prediction sharing succeeds 0, both fail 0; McNemar exact p = 0.500
+  exact state against cooperative planning: Fisher p = 0.495; only exact state succeeds 2, only cooperative planning succeeds 0, both fail 0; McNemar exact p = 0.500
+  exact state against I2V object sharing: Fisher p = 0.056; only exact state succeeds 5, only I2V object sharing succeeds 0, both fail 0; McNemar exact p = 0.062
+  intermediate fusion against prediction sharing: Fisher p = 0.495; only intermediate fusion succeeds 2, only prediction sharing succeeds 0, both fail 0; McNemar exact p = 0.500
+  intermediate fusion against cooperative planning: Fisher p = 0.495; only intermediate fusion succeeds 2, only cooperative planning succeeds 0, both fail 0; McNemar exact p = 0.500
+  intermediate fusion against I2V object sharing: Fisher p = 0.056; only intermediate fusion succeeds 5, only I2V object sharing succeeds 0, both fail 0; McNemar exact p = 0.062
+  prediction sharing against cooperative planning: Fisher p = 1.000; only prediction sharing succeeds 2, only cooperative planning succeeds 2, both fail 0; McNemar exact p = 1.000
+  prediction sharing against I2V object sharing: Fisher p = 0.436; only prediction sharing succeeds 5, only I2V object sharing succeeds 2, both fail 0; McNemar exact p = 0.453
+  cooperative planning against I2V object sharing: Fisher p = 0.436; only cooperative planning succeeds 4, only I2V object sharing succeeds 1, both fail 1; McNemar exact p = 0.375
+
+configured delay 200 ms
+  exact state            46 of 50  failed repetitions [18, 26, 35, 39]
+  intermediate fusion    38 of 50  failed repetitions [4, 16, 18, 20, 22, 23, 24, 26, 32, 34, 35, 41]
+  prediction sharing     46 of 50  failed repetitions [18, 26, 33, 35]
+  cooperative planning   45 of 50  failed repetitions [16, 18, 26, 35, 41]
+  I2V object sharing     30 of 50  failed repetitions [1, 4, 7, 9, 11, 14, 17, 18, 23, 24, 26, 30, 34, 35, 36, 37, 38, 40, 43, 48]
+  exact state against intermediate fusion: Fisher p = 0.054; only exact state succeeds 9, only intermediate fusion succeeds 1, both fail 3; McNemar exact p = 0.021
+  exact state against prediction sharing: Fisher p = 1.000; only exact state succeeds 1, only prediction sharing succeeds 1, both fail 3; McNemar exact p = 1.000
+  exact state against cooperative planning: Fisher p = 1.000; only exact state succeeds 2, only cooperative planning succeeds 1, both fail 3; McNemar exact p = 1.000
+  exact state against I2V object sharing: Fisher p = 0.000; only exact state succeeds 17, only I2V object sharing succeeds 1, both fail 3; McNemar exact p = 0.000
+  intermediate fusion against prediction sharing: Fisher p = 0.054; only intermediate fusion succeeds 1, only prediction sharing succeeds 9, both fail 3; McNemar exact p = 0.021
+  intermediate fusion against cooperative planning: Fisher p = 0.108; only intermediate fusion succeeds 0, only cooperative planning succeeds 7, both fail 5; McNemar exact p = 0.016
+  intermediate fusion against I2V object sharing: Fisher p = 0.133; only intermediate fusion succeeds 13, only I2V object sharing succeeds 5, both fail 7; McNemar exact p = 0.096
+  prediction sharing against cooperative planning: Fisher p = 1.000; only prediction sharing succeeds 2, only cooperative planning succeeds 1, both fail 3; McNemar exact p = 1.000
+  prediction sharing against I2V object sharing: Fisher p = 0.000; only prediction sharing succeeds 17, only I2V object sharing succeeds 1, both fail 3; McNemar exact p = 0.000
+  cooperative planning against I2V object sharing: Fisher p = 0.001; only cooperative planning succeeds 17, only I2V object sharing succeeds 2, both fail 3; McNemar exact p = 0.001
+

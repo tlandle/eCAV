@@ -1,0 +1,79 @@
+14:19:04 scale_town06 N=64 R=2 perception=shared steps=300 orch=ADDR carla=ADDR edge=ADDR rsu=ADDR vehicles=ADDR:0-63
+14:19:04 perception replicas (1): ADDR:18001
+14:19:05 starting CARLA on ADDR
+RSUS=2
+EDGES=2
+EDGE_BOUNDS=0,32,64
+EDGE_RSU_BOUNDS=0,1,2
+layout dense: mean vehicles within 50 m of a vehicle 30.4, within 150 m 62.4; vehicles within 100 m of an RSU: mean 47.0, max 53
+scale_town06: 64 egos on 7 lanes, x 261..417, y 49..152; 2 RSUs; perception on; manager late_fusion; shortest route 150 m; CARLA localhost:2000
+14:19:28 orchestrator up
+14:19:32 2 edge process(es) registered
+14:19:41 client 0 spawned the egos
+14:19:48 clients 1..1 started on ADDR
+14:19:55 clients 2..2 started on ADDR
+14:20:01 clients 3..3 started on ADDR
+14:20:08 clients 4..4 started on ADDR
+14:20:15 clients 5..5 started on ADDR
+14:20:24 clients 6..6 started on ADDR
+14:20:33 clients 7..7 started on ADDR
+14:20:40 clients 8..8 started on ADDR
+14:20:47 clients 9..9 started on ADDR
+14:20:54 clients 10..10 started on ADDR
+14:21:01 clients 11..11 started on ADDR
+14:21:09 clients 12..12 started on ADDR
+14:21:16 clients 13..13 started on ADDR
+14:21:25 clients 14..14 started on ADDR
+14:21:32 clients 15..15 started on ADDR
+14:21:41 clients 16..16 started on ADDR
+14:21:50 clients 17..17 started on ADDR
+14:21:59 clients 18..18 started on ADDR
+14:22:08 clients 19..19 started on ADDR
+14:22:17 clients 20..20 started on ADDR
+14:22:26 clients 21..21 started on ADDR
+14:22:35 clients 22..22 started on ADDR
+14:22:43 clients 23..23 started on ADDR
+14:22:52 clients 24..24 started on ADDR
+14:23:01 clients 25..25 started on ADDR
+14:23:10 clients 26..26 started on ADDR
+14:23:19 clients 27..27 started on ADDR
+14:23:28 clients 28..28 started on ADDR
+14:23:37 clients 29..29 started on ADDR
+14:23:46 clients 30..30 started on ADDR
+14:23:55 clients 31..31 started on ADDR
+14:24:04 clients 32..32 started on ADDR
+14:24:13 clients 33..33 started on ADDR
+14:24:22 clients 34..34 started on ADDR
+14:24:31 clients 35..35 started on ADDR
+14:24:40 clients 36..36 started on ADDR
+14:24:48 clients 37..37 started on ADDR
+14:24:57 clients 38..38 started on ADDR
+14:25:06 clients 39..39 started on ADDR
+14:25:15 clients 40..40 started on ADDR
+14:25:24 clients 41..41 started on ADDR
+14:25:33 clients 42..42 started on ADDR
+14:25:42 clients 43..43 started on ADDR
+14:25:51 clients 44..44 started on ADDR
+14:26:00 clients 45..45 started on ADDR
+14:26:09 clients 46..46 started on ADDR
+14:26:18 clients 47..47 started on ADDR
+14:26:27 clients 48..48 started on ADDR
+14:26:36 clients 49..49 started on ADDR
+14:26:45 clients 50..50 started on ADDR
+14:26:54 clients 51..51 started on ADDR
+14:27:03 clients 52..52 started on ADDR
+14:27:12 clients 53..53 started on ADDR
+14:27:21 clients 54..54 started on ADDR
+14:27:30 clients 55..55 started on ADDR
+14:27:39 clients 56..56 started on ADDR
+14:27:50 clients 57..57 started on ADDR
+14:27:58 clients 58..58 started on ADDR
+14:28:07 clients 59..59 started on ADDR
+14:28:16 clients 60..60 started on ADDR
+14:28:27 clients 61..61 started on ADDR
+14:28:38 clients 62..62 started on ADDR
+14:28:47 clients 63..63 started on ADDR
+14:28:49 all clients started after 571 s; waiting for the run
+14:32:31 first tick after 793 s
+[SCALE_TOWN06] SUMMARY ticks=300 mean=3406.8ms p50=3407.8ms p99=3917.7ms (first 5 ticks excluded)
+14:50:01 done: /home/atlas/TrafficSimulator_eCloud/ecloudsim_distributed_sandbox/multiedge_wt/experiment_results/ispass_scale/oh2_pr_n64
