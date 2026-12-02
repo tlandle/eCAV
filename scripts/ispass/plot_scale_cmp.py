@@ -38,8 +38,9 @@ ON = {"OpenCDA": (N[:5], [1290, 2726, 5695, 12192, 26645]),
 FOUR_GPU = "--one-gpu" not in sys.argv
 if FOUR_GPU:
     # four hosts with the simulator on the eight-GPU host and the sensors rendered on four of its GPUs (CARLA primary
-    # and secondaries): c3_sensor_n8, n32, n128 and n256 of Dec 1 (300 ticks each, paper_ispass/ecav_dec1_runs)
-    ON["four rendering GPUs"] = ([8, 32, 128, 256], [305, 836, 2640, 5159])
+    # and secondaries): c3_sensor_n8, n32, n128 and n256 of Dec 1 and c3_sensor_n512 of Dec 2 (300 ticks each,
+    # paper_ispass/ecav_dec1_runs)
+    ON["four rendering GPUs"] = ([8, 32, 128, 256, 512], [305, 836, 2640, 5159, 11845])
 STYLE = {"OpenCDA": dict(color="#6e6e6e", marker="x", ls="-"), "one host": dict(color="#2a78d6", marker="o", ls="-"),
          "several hosts": dict(color="#eb6834", marker="s", ls="--"),
          "four rendering GPUs": dict(color="#1baf7f", marker="D", ls=":")}
@@ -48,12 +49,12 @@ plt.rcParams.update({"font.size": 7, "axes.labelsize": 7, "xtick.labelsize": 7, 
                      "grid.color": "#e3e3e3", "grid.linewidth": 0.4, "lines.linewidth": 1.0, "lines.markersize": 3,
                      "xtick.major.width": 0.5, "ytick.major.width": 0.5, "pdf.fonttype": 42})
 # Linear axes on both sides (Tyler, Nov 29: a logarithmic time per tick reads oddly). Linear growth is a straight line.
-# Each panel has its own ranges: 1,024 vehicles and 16 s without perception, 128 vehicles (256 with the four-GPU
+# Each panel has its own ranges: 1,024 vehicles and 16 s without perception, 128 vehicles (512 with the four-GPU
 # series) and 30 s with perception.
 fig, axs = plt.subplots(1, 2, figsize=(3.45, 1.5))
 for ax, data, ttl, top, step, xmax, xt in zip(axs, (OFF, ON), ("without perception", "cameras and LiDAR"), (16, 30), (5, 10),
-                                              (1080, 272 if FOUR_GPU else 136),
-                                              ([0, 256, 512, 1024], [0, 64, 128, 256] if FOUR_GPU else [0, 32, 64, 128])):
+                                              (1080, 540 if FOUR_GPU else 136),
+                                              ([0, 256, 512, 1024], [0, 128, 256, 512] if FOUR_GPU else [0, 32, 64, 128])):
     for k, (x, y) in data.items():
         ax.plot(x, [v / 1000 for v in y], label=("OpenCDA" if k == "OpenCDA" else "ours, " + k), **STYLE[k])
     ax.set_xlim(0, xmax); ax.set_xticks(xt); ax.set_ylim(0, top); ax.yaxis.set_major_locator(MultipleLocator(step))
