@@ -37,7 +37,10 @@
 # Python env on every host), SCALE_CARLA_ROOT (default $HOME/carla-0.9.15), BATCH (clients started per wave, 16),
 # SCALE_START_TRIES (restarts of a client that died on the traffic manager or stalled at start-up, 3),
 # SCALE_START_WAIT (seconds a start-up wave may take before its silent clients count as stalled, 600),
-# SCALE_FIRST_TICK_WAIT (seconds from the last client's start to the first tick before the run fails, 600 + 4 N).
+# SCALE_FIRST_TICK_WAIT (seconds from the last client's start to the first tick before the run fails, 600 + 4 N),
+# SCALE_ORCH_ENV (assignments added to the orchestrator's environment after the launcher's own, e.g.
+# "ECAV_SETUP_TICK_PER_EDGE=1 ECAV_RENDER_SYNC_TIMEOUT_S=10800": one start-up tick per edge in place of one per
+# vehicle, and the limit of the wait for the rendering servers at a start-up tick).
 #
 # Every host needs: the worktree at $WT with generated proto stubs and, on the orchestrator, the
 # ecloud_server binary; the opencda310 env; CARLA's PythonAPI under $CARLA_ROOT. Hosts must reach
@@ -232,7 +235,7 @@ fi
 # With secondary servers (-G) the orchestrator's start-up ticks, one per vehicle, wait for the frames of the secondaries
 # (ECAV_RENDER_SYNC_PROBES, _pace_ticks_to_rendering_servers in ecav/scenario_testing/scale_town06.py): the primary
 # does not wait for them, and at 256 vehicles they were about 240 frames behind at the first run tick.
-bg "$ORCH" orch "env SCENARIO_MAX_STEP=$STEPS ECAV_CARLA_TIMEOUT_S=${SCALE_CARLA_TIMEOUT:-60} ECAV_STARTUP_TICKER=${SCALE_TICKER:-0} ${SECS:+ECAV_RENDER_SYNC_PROBES=${SCALE_RENDER_PROBES:-16} }python -u ecav.py -t scale_town06 -v 0.9.15 -d $ML"
+bg "$ORCH" orch "env SCENARIO_MAX_STEP=$STEPS ECAV_CARLA_TIMEOUT_S=${SCALE_CARLA_TIMEOUT:-60} ECAV_STARTUP_TICKER=${SCALE_TICKER:-0} ${SECS:+ECAV_RENDER_SYNC_PROBES=${SCALE_RENDER_PROBES:-16} }${SCALE_ORCH_ENV:+$SCALE_ORCH_ENV }python -u ecav.py -t scale_town06 -v 0.9.15 -d $ML"
 wait_log "$ORCH" orch "start [0-9]+ vehicle containers" 300 || fail "orchestrator did not come up"
 log "orchestrator up"
 if [[ -n "$SECS" ]]; then

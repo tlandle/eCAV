@@ -223,6 +223,10 @@ def run_scenario(opt, scenario_params):
             edge_list = scenario_manager.create_edge_manager_from_scenario_runner(
                 application=['edge'], edge_dt=edge_dt, world_dt=world_dt,
                 ego_vehicle=egos, other_vehicles=[])
+            # The wait for the rendering servers covers every probe from the third start-up tick on. With one
+            # start-up tick per edge (ECAV_SETUP_TICK_PER_EDGE=1) a scenario of one or two edges makes fewer.
+            while probes and len(waits) < 3:
+                world.tick()
         finally:
             if orig_tick is not None:
                 import carla
