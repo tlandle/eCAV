@@ -111,6 +111,7 @@ class Ecav2ActorClient:
         self.version = "0.9.15"
         self.tick_id = 1
         self.reported_done = False
+        self.arrived = False
         self.push_q = asyncio.Queue()
 
         self.opt = self.arg_parse()
@@ -554,7 +555,17 @@ class Ecav2ActorClient:
                 vehicle_update.velocity.z = vel.z
 
             if self.actor_type == ecloud.ActorType.VEHICLE:
-                vehicle_update.vehicle_state = ecloud.VehicleState.TICK_OK if not self.vehicle_manager.is_close_to_scenario_destination() else ecloud.VehicleState.TICK_DONE
+                at_destination = self.vehicle_manager.is_close_to_scenario_destination()
+                # ECAV_STAY_AT_DESTINATION=1: a vehicle that reaches its destination stays in the run. The planner
+                # stops it there (it returns -1 and the controller applies the brake), its sensors and perception
+                # keep running, and it keeps reporting TICK_OK, so the edge keeps it in the tick barrier. Scale runs
+                # use it to measure a fixed number of ticks with every vehicle in the run.
+                if at_destination and os.environ.get('ECAV_STAY_AT_DESTINATION') == '1':
+                    if not self.arrived:
+                        self.arrived = True
+                        print(f"[CLIENT VEHICLE {self.vehicle_index}] at destination at tick {self.tick_id}, staying in the run", flush=True)
+                    at_destination = False
+                vehicle_update.vehicle_state = ecloud.VehicleState.TICK_DONE if at_destination else ecloud.VehicleState.TICK_OK
             else:
                 vehicle_update.vehicle_state = ecloud.VehicleState.TICK_OK
 

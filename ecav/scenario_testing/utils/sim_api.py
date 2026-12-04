@@ -1691,9 +1691,18 @@ class ScenarioManager:
                                   f"actor={_a.id} type={_a.type_id} "
                                   f"pos=({_loc.x:.1f},{_loc.y:.1f}) spd={_spd:.1f}", flush=True)
 
-                    print(f"[SPAWN LOOP] vm_idx={index} calling world.tick()...", flush=True)
-                    self.world.tick()
-                    print(f"[SPAWN LOOP] vm_idx={index} world.tick() done", flush=True)
+                    # The tick lets a vehicle that this manager spawned appear in the world before
+                    # update_info. A distributed orchestrator gets every ego already spawned by its
+                    # client, and with ECAV_SETUP_TICK_PER_EDGE=1 the tick after each edge's vehicles
+                    # (below) is the only one: with 512 sensor-equipped vehicles the per-vehicle
+                    # ticks took 100 minutes, each one waiting for the rendering servers.
+                    if v is not None and self.run_distributed \
+                            and os.environ.get("ECAV_SETUP_TICK_PER_EDGE") == "1":
+                        logger.debug("vm_idx=%s: no set-up tick for an ego that is already spawned", index)
+                    else:
+                        print(f"[SPAWN LOOP] vm_idx={index} calling world.tick()...", flush=True)
+                        self.world.tick()
+                        print(f"[SPAWN LOOP] vm_idx={index} world.tick() done", flush=True)
 
                     # send gRPC with START info
                     self.application = application

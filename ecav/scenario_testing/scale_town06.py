@@ -97,6 +97,53 @@ def _pace_world_ticks():
     return orig
 
 
+def _pace_ticks_to_rendering_servers(world):
+    """Start-up ticks when CARLA secondary servers render the sensors (ECAV_RENDER_SYNC_PROBES=<n>, set by the launcher).
+
+    create_edge_manager_from_scenario_runner ticks the world once per vehicle, in direct succession. One simulator
+    renders every camera inside each of those ticks. A primary server without rendering returns from a tick in tens
+    of milliseconds and does not wait for its secondaries, which queue the frames and render them in order
+    (FCarlaEngine::FramesToProcess, CARLA 0.9.15). With 256 vehicles the secondaries were about 240 frames behind
+    at the first run tick, and no client received the frame of that tick within its 60 s wait.
+    This process spawns n GNSS sensors and listens to them. The primary gives each new sensor to the next secondary
+    in turn (Router::WriteToNext), so n of at least the number of secondaries reaches every one. Until the edge
+    manager is ready, a tick of this process returns when every one of the n sensors has delivered the frame of that
+    tick. A new sensor may deliver its first frame one tick after the one that creates it on its secondary, so the
+    first two ticks wait only for the sensors that have delivered a frame.
+    Returns the original carla.World.tick, the sensors and the list of waits, for the caller to restore and destroy.
+    """
+    import carla
+    n = int(os.environ["ECAV_RENDER_SYNC_PROBES"])
+    limit = float(os.environ.get("ECAV_RENDER_SYNC_TIMEOUT_S", 300))
+    bp = world.get_blueprint_library().find('sensor.other.gnss')
+    probes, got, waits, ticks = [], {}, [], [0]
+    for k in range(n):
+        p = world.spawn_actor(bp, carla.Transform(carla.Location(x=0.0, y=0.0, z=100.0 + k)))
+        got[p.id] = 0
+        p.listen(lambda m, i=p.id: got.__setitem__(i, m.frame))
+        probes.append(p)
+    orig = carla.World.tick
+
+    def _paced(w, *args):
+        frame = orig(w, *args)
+        ticks[0] += 1
+        t_wait = time.time()
+        while True:
+            held = list(got.values())
+            need = held if ticks[0] > 2 else [f for f in held if f]
+            if all(f >= frame for f in need):
+                break
+            if time.time() - t_wait > limit:
+                raise RuntimeError(f"rendering servers: no frame {frame} after {limit:.0f} s "
+                                   f"(start-up tick {ticks[0]}, frames held {sorted(held)})")
+            time.sleep(0.005)
+        waits.append(time.time() - t_wait)
+        return frame
+
+    carla.World.tick = _paced
+    return orig, probes, waits
+
+
 def run_vehicle(opt, scenario_params):
     """One distributed vehicle client: ScenarioRunner with this vehicle index."""
     assert opt.distributed, "Must run in distributed mode when specifying vehicle index"
@@ -169,14 +216,27 @@ def run_scenario(opt, scenario_params):
         world_dt = scenario_params['world']['fixed_delta_seconds']
         edge_dt = scenario_params['edge_base']['edge_dt']
         orig_tick = _pace_world_ticks() if opt.distributed and os.environ.get("ECAV_STARTUP_TICKER") == "1" else None
+        probes, waits = [], []
+        if opt.distributed and orig_tick is None and int(os.environ.get("ECAV_RENDER_SYNC_PROBES", 0)) > 0:
+            orig_tick, probes, waits = _pace_ticks_to_rendering_servers(world)
         try:
             edge_list = scenario_manager.create_edge_manager_from_scenario_runner(
                 application=['edge'], edge_dt=edge_dt, world_dt=world_dt,
                 ego_vehicle=egos, other_vehicles=[])
+            # The wait for the rendering servers covers every probe from the third start-up tick on. With one
+            # start-up tick per edge (ECAV_SETUP_TICK_PER_EDGE=1) a scenario of one or two edges makes fewer.
+            while probes and len(waits) < 3:
+                world.tick()
         finally:
             if orig_tick is not None:
                 import carla
                 carla.World.tick = orig_tick
+            for p in probes:
+                p.stop()
+                p.destroy()
+        if waits:
+            print(f"{TAG} start-up ticks waited for the rendering servers: {len(waits)} ticks, "
+                  f"wait mean {sum(waits) / len(waits):.2f} s max {max(waits):.2f} s, {len(probes)} sensors", flush=True)
         print(f"{TAG} edge manager ready after {time.time() - t0:.1f} s", flush=True)
 
         eval_manager = EvaluationManager(

@@ -36,7 +36,11 @@
 # SCALE_WT (worktree on every host, default $HOME/scale_wt), SCALE_ACT (shell line that activates the
 # Python env on every host), SCALE_CARLA_ROOT (default $HOME/carla-0.9.15), BATCH (clients started per wave, 16),
 # SCALE_START_TRIES (restarts of a client that died on the traffic manager or stalled at start-up, 3),
-# SCALE_START_WAIT (seconds a start-up wave may take before its silent clients count as stalled, 600).
+# SCALE_START_WAIT (seconds a start-up wave may take before its silent clients count as stalled, 600),
+# SCALE_FIRST_TICK_WAIT (seconds from the last client's start to the first tick before the run fails, 600 + 4 N),
+# SCALE_ORCH_ENV (assignments added to the orchestrator's environment after the launcher's own, e.g.
+# "ECAV_SETUP_TICK_PER_EDGE=1 ECAV_RENDER_SYNC_TIMEOUT_S=10800": one start-up tick per edge in place of one per
+# vehicle, and the limit of the wait for the rendering servers at a start-up tick).
 #
 # Every host needs: the worktree at $WT with generated proto stubs and, on the orchestrator, the
 # ecloud_server binary; the opencda310 env; CARLA's PythonAPI under $CARLA_ROOT. Hosts must reach
@@ -174,7 +178,9 @@ if [[ -n "$SECS" ]]; then
     [[ $h == "$CARLA" ]] && ph=127.0.0.1 || ph=$PRIM_IP
     [[ $h == "$CARLA" ]] || { $SSH "$h" "sudo iptables -C $RULE 2>/dev/null || sudo iptables -I $RULE" || fail "port guard on $h"; }
     for g in $(seq 0 $((n - 1))); do rp=$((3000 + 10 * g))
-      $SSH "$h" "(setsid nohup $CARLA_ROOT/CarlaUE4.sh -RenderOffScreen -carla-rpc-port=$rp -carla-primary-host=$ph -carla-primary-port=2002 ${SCALE_SEC_FLAGS:--ini:[/Script/Engine.Engine]:bUseFixedFrameRate=True -ini:[/Script/Engine.Engine]:FixedFrameRate=20.0} -ini:[/Script/Engine.RendererSettings]:r.GraphicsAdapter=$g > /tmp/carla_secondary_$g.log 2>&1 < /dev/null &)"
+      # Vulkan may list a CPU rasterizer (lavapipe) among the devices, and r.GraphicsAdapter=k then selects it
+      # for one secondary and shifts the others. With only the NVIDIA driver file, device k is GPU k.
+      $SSH "$h" "(VK_ICD_FILENAMES=${SCALE_SEC_VK_ICD:-/usr/share/vulkan/icd.d/nvidia_icd.json} setsid nohup $CARLA_ROOT/CarlaUE4.sh -RenderOffScreen -carla-rpc-port=$rp -carla-primary-host=$ph -carla-primary-port=2002 ${SCALE_SEC_FLAGS:--ini:[/Script/Engine.Engine]:bUseFixedFrameRate=True -ini:[/Script/Engine.Engine]:FixedFrameRate=20.0} -ini:[/Script/Engine.RendererSettings]:r.GraphicsAdapter=$g > /tmp/carla_secondary_$g.log 2>&1 < /dev/null &)"
     done
     $SSH "$h" "timeout 240 bash -c 'for g in \$(seq 0 $((n - 1))); do until ss -ltn | grep -q \":\$((3000 + 10 * g)) \"; do sleep 2; done; done'" || fail "secondaries on $h did not start"
   done
@@ -218,10 +224,31 @@ if [[ $MODE == seq ]]; then
   sleep 10; collect; killall_hosts
   grep -h "SUMMARY" "$OUT"/*/orch.log | tee -a "$OUT/launch.log"; log "done: $OUT"; exit 0
 fi
+# The orchestrator starts the orchestration server itself only when the simulator runs on its own host
+# (ecav/scenario_testing/utils/sim_api.py). With the simulator on another host the launcher starts the server.
+if [[ $MULTI == 1 && "$CARLA_IP" != "$ORCH_IP" ]]; then
+  bg "$ORCH" ecloud_server "./ecav/ecloud_server/ecloud_server --minloglevel=2"
+  $SSH "$ORCH" "timeout 60 bash -c 'until ss -ltn | grep -q \":50051 \"; do sleep 1; done'" || fail "orchestration server did not open port 50051"
+  log "orchestration server started on $ORCH"
+fi
 # with SCALE_TICKER=1 the orchestrator paces its own start-up ticks (one per vehicle, ecav/scenario_testing/scale_town06.py)
-bg "$ORCH" orch "env SCENARIO_MAX_STEP=$STEPS ECAV_CARLA_TIMEOUT_S=${SCALE_CARLA_TIMEOUT:-60} ECAV_STARTUP_TICKER=${SCALE_TICKER:-0} python -u ecav.py -t scale_town06 -v 0.9.15 -d $ML"
+# With secondary servers (-G) the orchestrator's start-up ticks, one per vehicle, wait for the frames of the secondaries
+# (ECAV_RENDER_SYNC_PROBES, _pace_ticks_to_rendering_servers in ecav/scenario_testing/scale_town06.py): the primary
+# does not wait for them, and at 256 vehicles they were about 240 frames behind at the first run tick.
+bg "$ORCH" orch "env SCENARIO_MAX_STEP=$STEPS ECAV_CARLA_TIMEOUT_S=${SCALE_CARLA_TIMEOUT:-60} ECAV_STARTUP_TICKER=${SCALE_TICKER:-0} ${SECS:+ECAV_RENDER_SYNC_PROBES=${SCALE_RENDER_PROBES:-16} }${SCALE_ORCH_ENV:+$SCALE_ORCH_ENV }python -u ecav.py -t scale_town06 -v 0.9.15 -d $ML"
 wait_log "$ORCH" orch "start [0-9]+ vehicle containers" 300 || fail "orchestrator did not come up"
 log "orchestrator up"
+if [[ -n "$SECS" ]]; then
+  # The orchestrator has loaded the map and set the weather on the primary. CARLA forwards the map load to the
+  # secondaries (a new episode there) but not the weather: each secondary gets the primary's weather and the fixed
+  # step again, so that its cameras render the scene of the one-server run.
+  for e in $(tr ',' ' ' <<< "$SECS"); do h=${e%:*}; n=${e##*:}
+    for g in $(seq 0 $((n - 1))); do
+      $SSH "$h" "$ACT && cd $WT && python scripts/ispass/carla_secondary_fixed_step.py $((3000 + 10 * g)) $(awk "BEGIN{print 1/${SCALE_SEC_FPS:-20}}") && python scripts/ispass/carla_secondary_weather.py $((3000 + 10 * g))" 2>&1 | tee -a "$OUT/launch.log"
+      [[ ${PIPESTATUS[0]} == 0 ]] || fail "weather on secondary $g of $h"
+    done
+  done
+fi
 # SCALE_TICKER=1: one process ticks the world every SCALE_TICK_PERIOD seconds during start-up and the clients wait
 # for its frames (scripts/ispass/startup_ticker.py). Ticks from a wave of starting clients arrive in bursts, and
 # two frames in quick succession stop the simulator's stream threads (seen at 716 of 1,024 clients).
@@ -305,7 +332,7 @@ if [[ ${SCALE_TICKER:-0} == 1 ]]; then
   ticker_stop
   log "start-up ticker stopped: $($SSH "$CARLA" "cd $WT && tail -1 $L/ticker.log | cut -c1-80")"; fi
 log "all clients started after $(( $(date +%s) - T0 )) s; waiting for the run"
-wait_log "$ORCH" orch "SCALE_TOWN06. tick 0 |Caught exception" $((600 + 4 * N)) || fail "no first tick"
+wait_log "$ORCH" orch "SCALE_TOWN06. tick 0 |Caught exception" ${SCALE_FIRST_TICK_WAIT:-$((600 + 4 * N))} || fail "no first tick"
 $SSH "$ORCH" "cd $WT && grep -q 'Caught exception' $L/orch.log" && fail "orchestrator raised before the first tick: $($SSH "$ORCH" "cd $WT && grep -m1 'Caught exception' $L/orch.log")"
 log "first tick after $(( $(date +%s) - T0 )) s"
 # CPU counters on every host at the first tick and at the end: scale_breakdown.py reports the busy fraction

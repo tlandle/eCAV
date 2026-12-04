@@ -37,6 +37,7 @@ logger = logging.getLogger(__name__)
 # Load cloud config
 cloud_config = load_yaml("cloud_config.yaml")
 ECLOUD_IP = cloud_config["ecloud_server_public_ip"]
+CARLA_IP = cloud_config.get("carla_server_public_ip", "localhost")
 EDGE_IP = cloud_config.get("edge_server_public_ip", cloud_config["vehicle_client_public_ip"])
 
 if cloud_config["log_level"] == "error":
@@ -541,6 +542,10 @@ class EdgeProcess:
         self.application = config.application
         self.version = config.version
         self.carla_ip = config.carla_ip
+        # The orchestration server reports the simulator at localhost. When the simulator runs on another host,
+        # cloud_config.yaml names it (carla_server_public_ip), as it does for the orchestrator and the actor clients.
+        if self.carla_ip in ('localhost', '127.0.0.1') and CARLA_IP not in ('localhost', '127.0.0.1', ''):
+            self.carla_ip = CARLA_IP
         self.expected_num_actors = config.num_vehicles + config.num_rsus
         # In edge-only mode the server assigns the index; overwrite CLI default.
         self.edge_index = config.edge_index
@@ -1016,6 +1021,11 @@ class EdgeProcess:
             request.pickled_edge_profiler = pickle.dumps(metrics)
             await self.orchestrator_stub.Edge_SendEvaluationData(request)
             logger.info("[DATA_FLOW] Sent edge profiler metrics to orchestrator: %d keys", len(metrics))
+            # The delay values applied in this run (measured compute, table uplink and downlink) and the service
+            # occupancy counts, in the edge's own log: the orchestrator receives them and does not log them.
+            for key in ("composed_delay", "service_occupancy"):
+                if key in metrics:
+                    logger.info("[EDGE_METRICS] %s=%s", key, metrics[key])
         except Exception as exc:  # pylint: disable=broad-except
             logger.warning("Failed to send edge evaluation data: %s", exc)
 
