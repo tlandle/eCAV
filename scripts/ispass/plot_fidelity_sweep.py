@@ -20,7 +20,8 @@ Reads the reduced table (scripts/ispass/fidelity_reduce.py) and writes, at print
 import argparse, csv, math, os
 
 ARCHS = ["I2V object sharing", "V2X2V prediction", "intermediate fusion"]
-SHORT = {"I2V object sharing": "I2V object\nsharing", "V2X2V prediction": "V2X2V\nprediction", "intermediate fusion": "intermediate\nfusion"}
+# panel titles use the names of the paper text. The key "V2X2V prediction" is the architecture name in the reduced table
+SHORT = {"I2V object sharing": "I2V object\nsharing", "V2X2V prediction": "prediction\nsharing", "intermediate fusion": "intermediate\nfusion"}
 CONDS = ["A", "B", "C", "D"]
 NAME = {"A": "idealized", "B": "compute", "C": "network", "D": "full"}
 STYLE = {"A": dict(color="#52514e", ls="-", marker="o", mfc="#52514e"),
@@ -123,7 +124,7 @@ def fig_sweep(cell, lats, panels, path):
         ax.tick_params(which="minor", width=0.4, length=1.2)
     axes[0].set_ylabel(YLAB); axes[0].set_yticks([0, 0.5, 1.0])
     fig.supxlabel("configured delay (s)", fontsize=7, y=0.005)
-    h = [Line2D([], [], lw=1.1, ms=3.2, mew=0.8, mec=STYLE[c]["color"], label=f"{c}: {NAME[c]}", **STYLE[c]) for c in CONDS]
+    h = [Line2D([], [], lw=1.1, ms=3.2, mew=0.8, mec=STYLE[c]["color"], label=NAME[c], **STYLE[c]) for c in CONDS]   # the paper names the conditions, no letters
     fig.legend(handles=h, loc="upper center", ncol=4, frameon=False, handlelength=2.3, columnspacing=0.9,
                handletextpad=0.4, borderaxespad=0.1, bbox_to_anchor=(0.5, 1.0))
     fig.subplots_adjust(left=0.115, right=0.985, top=0.70, bottom=0.215, wspace=0.12)
