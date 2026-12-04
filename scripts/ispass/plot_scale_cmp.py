@@ -41,9 +41,15 @@ if FOUR_GPU:
     # and secondaries): c3_sensor_n8, n32, n128 and n256 of Dec 1 and c3_sensor_n512 of Dec 2 (300 ticks each,
     # paper_ispass/ecav_dec1_runs)
     ON["four rendering GPUs"] = ([8, 32, 128, 256, 512], [305, 836, 2640, 5159, 11845])
+    # the same four hosts with the radio delay sampled from the ns-3 tables and the measured execution time of the
+    # edge service: c3_int_n8, n32, n128 and n256 of Dec 1 and c3_int_n512 of Dec 2 (300 ticks each). The edge
+    # service admits a third of the offered updates from 128 vehicles on, so the edge workload of this series is lighter
+    ON["with radio and edge delays"] = ([8, 32, 128, 256, 512], [301, 713, 2380, 4962, 12071])
 STYLE = {"OpenCDA": dict(color="#6e6e6e", marker="x", ls="-"), "one host": dict(color="#2a78d6", marker="o", ls="-"),
          "several hosts": dict(color="#eb6834", marker="s", ls="--"),
-         "four rendering GPUs": dict(color="#1baf7f", marker="D", ls=":")}
+         "four rendering GPUs": dict(color="#1baf7f", marker="D", ls=":"),
+         "with radio and edge delays": dict(color="#8f5bd6", marker="^", ls="-.", markerfacecolor="white",
+                                            markeredgewidth=0.7, linewidth=0.8)}
 plt.rcParams.update({"font.size": 7, "axes.labelsize": 7, "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 7,
                      "axes.titlesize": 7, "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": 0.5,
                      "grid.color": "#e3e3e3", "grid.linewidth": 0.4, "lines.linewidth": 1.0, "lines.markersize": 3,
@@ -51,7 +57,8 @@ plt.rcParams.update({"font.size": 7, "axes.labelsize": 7, "xtick.labelsize": 7, 
 # Linear axes on both sides (Tyler, Nov 29: a logarithmic time per tick reads oddly). Linear growth is a straight line.
 # Each panel has its own ranges: 1,024 vehicles and 16 s without perception, 128 vehicles (512 with the four-GPU
 # series) and 30 s with perception.
-fig, axs = plt.subplots(1, 2, figsize=(3.45, 1.5))
+# five legend entries take three rows: the figure is 0.06 in taller with them and the axes keep their height
+fig, axs = plt.subplots(1, 2, figsize=(3.45, 1.56 if FOUR_GPU else 1.5))
 for ax, data, ttl, top, step, xmax, xt in zip(axs, (OFF, ON), ("without perception", "cameras and LiDAR"), (16, 30), (5, 10),
                                               (1080, 540 if FOUR_GPU else 136),
                                               ([0, 256, 512, 1024], [0, 128, 256, 512] if FOUR_GPU else [0, 32, 64, 128])):
@@ -68,6 +75,6 @@ for a in axs:                      # the four-GPU series exists in the right pan
 fig.legend(list(hl.values()), list(hl.keys()), loc="upper center", ncol=2 if FOUR_GPU else 3, frameon=False,
            bbox_to_anchor=(0.54, 1.02 if FOUR_GPU else 1.01), columnspacing=1.0, handlelength=1.8, handletextpad=0.4,
            labelspacing=0.2)
-fig.subplots_adjust(left=0.105, right=0.99, bottom=0.22, top=0.68 if FOUR_GPU else 0.76, wspace=0.2)
+fig.subplots_adjust(left=0.105, right=0.99, bottom=0.2115 if FOUR_GPU else 0.22, top=0.654 if FOUR_GPU else 0.76, wspace=0.2)
 out = os.path.join(ROOT, "paper_ispass", "fig_scale_cmp.pdf" if FOUR_GPU else "fig_scale_cmp_1gpu.pdf")
 fig.savefig(out); print("wrote", out)
