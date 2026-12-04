@@ -1,0 +1,32 @@
+20:38:29 scale_town06 N=16 R=2 perception=shared steps=300 orch=ADDR carla=ADDR edge=ADDR rsu=ADDR vehicles=ADDR:0-7,ADDR:8-15
+20:38:29 perception replicas (4): ADDR:18001,ADDR:18002,ADDR:18003,ADDR:18004
+20:38:32 addresses: carla ADDR orchestrator ADDR edge ADDR clients ADDR,ADDR,ADDR
+20:38:33 starting CARLA on ADDR
+RSUS=2
+EDGES=1
+EDGE_BOUNDS=0,16
+EDGE_RSU_BOUNDS=0,2
+layout dense: mean vehicles within 50 m of a vehicle 15.0, within 150 m 15.0; vehicles within 100 m of an RSU: mean 16.0, max 16
+scale_town06: 16 egos on 4 lanes, x 321..357, y 141..151; 2 RSUs; perception on; manager late_fusion; shortest route 250 m; CARLA ADDR:2000
+20:38:58 orchestrator up
+20:39:01 1 edge process(es) registered
+20:39:09 client 0 spawned the egos
+20:39:17 clients 1..1 started on ADDR
+20:39:26 clients 2..2 started on ADDR
+20:39:34 clients 3..3 started on ADDR
+20:39:42 clients 4..4 started on ADDR
+20:39:51 clients 5..5 started on ADDR
+20:39:59 clients 6..6 started on ADDR
+20:40:07 clients 7..7 started on ADDR
+20:40:15 clients 8..8 started on ADDR
+20:40:24 clients 9..9 started on ADDR
+20:40:32 clients 10..10 started on ADDR
+20:40:40 clients 11..11 started on ADDR
+20:40:48 clients 12..12 started on ADDR
+20:40:57 clients 13..13 started on ADDR
+20:41:05 clients 14..14 started on ADDR
+20:41:13 clients 15..15 started on ADDR
+20:41:14 all clients started after 146 s; waiting for the run
+20:41:53 first tick after 185 s
+[SCALE_TOWN06] SUMMARY ticks=300 mean=721.1ms p50=716.3ms p99=959.1ms (first 5 ticks excluded)
+20:45:49 done: /home/atlas/TrafficSimulator_eCloud/ecloudsim_distributed_sandbox/multiedge_wt/experiment_results/ispass_scale/d1_mhpr4_n16

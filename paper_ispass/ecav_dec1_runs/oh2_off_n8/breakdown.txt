@@ -1,0 +1,15 @@
+experiment_results/ispass_scale/oh2_off_n8: 8 vehicle clients, 2 RSU clients, 295 ticks after the first 5
+  tick wall                mean    67.6  p50    59.0  p99   284.0 ms
+    orchestrator -> edge   mean     1.5  p50     1.5  p99     2.2 ms    2.3 %
+    edge fan-out           mean     8.5  p50     1.8  p99   218.0 ms   12.5 %
+    client loop gap        mean     1.7  p50     1.6  p99     2.0 ms    2.5 %
+    client compute         mean    38.0  p50    37.3  p99    49.6 ms   56.2 %
+    client reply           mean     1.5  p50     0.6  p99    16.0 ms    2.2 %
+    edge step              mean    10.9  p50    10.8  p99    19.0 ms   16.2 %
+    edge -> orchestrator   mean     1.6  p50     1.5  p99     2.2 ms    2.3 %
+    orchestrator unpack    mean     1.0  p50     1.0  p99     1.0 ms    1.5 %
+    world tick             mean     2.8  p50     3.0  p99     4.0 ms    4.2 %
+    unattributed           mean     0.1  p50     0.1  p99     1.1 ms    0.1 %
+  vehicle client compute, all clients: mean 30.9  p50 29.8  p99 46.0 ms
+  last reporter was an RSU in 0 of 295 ticks
+  time to first tick 49 s; CPU busy ADDR 21 %

@@ -1,0 +1,14 @@
+run oh2nw_pr_n64
+ticks 300  sum 954.4 s (0.265 h, 15.9 min)  mean 3181.2 ms  p50 3167.5  p95 3582.5  p99 3733.0
+summary line: [SCALE_TOWN06] SUMMARY ticks=300 mean=3178.6ms p50=3170.5ms p99=3732.6ms (first 5 ticks excluded)
+step limit reached: True  all vehicles reported done: False
+  ticks   0 to  99: mean   3182.2 ms
+  ticks 100 to 199: mean   3183.5 ms
+  ticks 200 to 299: mean   3178.1 ms
+clients 64  arrived 0  first arrival tick None  last arrival tick None
+last tick seen per client: min 300 max 300
+edge logs: run_step failed 0  reported TICK_DONE 0  Traceback 0  out of memory 0
+client tracebacks 0  orchestrator Traceback 0  Caught exception 0
+launch: all clients started after 574 s; first tick after 797 s
+restarted clients: 0  stalled: 0
+simulator host GPU memory: peak 18107 MiB over 30 samples

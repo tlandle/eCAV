@@ -1,0 +1,28 @@
+08:37:34 scale_town06 N=32 R=2 perception=off steps=300 orch=ADDR carla=ADDR edge=ADDR rsu=ADDR vehicles=ADDR:0-15,ADDR:16-31
+08:37:35 addresses: carla ADDR orchestrator ADDR edge ADDR clients ADDR,ADDR,ADDR
+08:37:36 starting CARLA primary (no rendering) on ADDR, secondaries: ADDR:4
+08:38:14 secondaries up: 4 connections on the primary port
+RSUS=2
+EDGES=1
+EDGE_BOUNDS=0,32
+EDGE_RSU_BOUNDS=0,2
+layout dense: mean vehicles within 50 m of a vehicle 25.2, within 150 m 31.0; vehicles within 100 m of an RSU: mean 30.5, max 32
+scale_town06: 32 egos on 5 lanes, x 297..381, y 137..151; 2 RSUs; perception off; manager oracle; shortest route 150 m; CARLA ADDR:2000
+08:38:17 orchestration server started on ADDR
+08:38:30 orchestrator up
+secondary ADDR:3000: fixed_delta_seconds 0.05
+secondary ADDR:3000: weather before [10 0 40 20 285 25 10 60 1 50 1 0.03 0.0331 0] now [75 0 0 0 0 15 0 0 0 0 0 0 0.0331 0]; settings synchronous True fixed step [True, 0.05]
+secondary ADDR:3010: fixed_delta_seconds 0.05
+secondary ADDR:3010: weather before [10 0 40 20 285 25 10 60 1 50 1 0.03 0.0331 0] now [75 0 0 0 0 15 0 0 0 0 0 0 0.0331 0]; settings synchronous True fixed step [True, 0.05]
+secondary ADDR:3020: fixed_delta_seconds 0.05
+secondary ADDR:3020: weather before [10 0 40 20 285 25 10 60 1 50 1 0.03 0.0331 0] now [75 0 0 0 0 15 0 0 0 0 0 0 0.0331 0]; settings synchronous True fixed step [True, 0.05]
+secondary ADDR:3030: fixed_delta_seconds 0.05
+secondary ADDR:3030: weather before [10 0 40 20 285 25 10 60 1 50 1 0.03 0.0331 0] now [75 0 0 0 0 15 0 0 0 0 0 0 0.0331 0]; settings synchronous True fixed step [True, 0.05]
+08:38:36 1 edge process(es) registered
+08:38:44 client 0 spawned the egos
+08:38:52 clients 1..15 started on ADDR
+08:39:00 clients 16..31 started on ADDR
+08:39:02 all clients started after 45 s; waiting for the run
+08:39:24 first tick after 67 s
+[SCALE_TOWN06] SUMMARY ticks=300 mean=207.8ms p50=148.2ms p99=712.2ms (first 5 ticks excluded)
+08:40:51 done: /home/atlas/TrafficSimulator_eCloud/ecloudsim_distributed_sandbox/multiedge_wt/experiment_results/ispass_scale/c3_simple_n32

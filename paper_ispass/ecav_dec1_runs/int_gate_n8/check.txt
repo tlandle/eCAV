@@ -1,0 +1,19 @@
+run int_gate_n8
+ticks 300  sum 94.0 s (0.026 h, 1.6 min)  mean 313.4 ms  p50 286.0  p95 500.5  p99 704.3
+summary line: [SCALE_TOWN06] SUMMARY ticks=300 mean=312.1ms p50=285.9ms p99=703.7ms (first 5 ticks excluded)
+step limit reached: True  all vehicles reported done: False
+  ticks   0 to  99: mean    306.4 ms
+  ticks 100 to 199: mean    320.0 ms
+  ticks 200 to 299: mean    313.7 ms
+clients 8  arrived 0  first arrival tick None  last arrival tick None
+last tick seen per client: min 300 max 300
+edge logs: run_step failed 0  reported TICK_DONE 0  Traceback 0  out of memory 0
+client tracebacks 0  orchestrator Traceback 0  Caught exception 0
+launch: all clients started after 96 s; first tick after 118 s
+restarted clients: 0  stalled: 0
+int_gate_n8: clients 8, ticks 294, tick mean 312.3 ms p50 286.0 p99 698.4
+    sensor frames 2360: not 5 sensors 0, not of the current tick 0, wait mean 94 ms
+    images with a detection 6312 of 9632 (65.5%), request mean 208 kB min 193 kB, update_info mean 175 ms
+[SCALE_TOWN06] found 8 egos after 102.3 s
+[SCALE_TOWN06] start-up ticks waited for the rendering servers: 9 ticks, wait mean 0.07 s max 0.08 s, 16 sensors
+[SCALE_TOWN06] edge manager ready after 106.6 s

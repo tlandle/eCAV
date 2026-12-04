@@ -1,0 +1,47 @@
+14:04:04 scale_town06 N=32 R=2 perception=shared steps=300 orch=ADDR carla=ADDR edge=ADDR rsu=ADDR vehicles=ADDR:0-31
+14:04:04 perception replicas (1): ADDR:18001
+14:04:05 starting CARLA on ADDR
+RSUS=2
+EDGES=1
+EDGE_BOUNDS=0,32
+EDGE_RSU_BOUNDS=0,2
+layout dense: mean vehicles within 50 m of a vehicle 25.2, within 150 m 31.0; vehicles within 100 m of an RSU: mean 30.5, max 32
+scale_town06: 32 egos on 5 lanes, x 297..381, y 137..151; 2 RSUs; perception on; manager late_fusion; shortest route 150 m; CARLA localhost:2000
+14:04:29 orchestrator up
+14:04:32 1 edge process(es) registered
+14:04:38 client 0 spawned the egos
+14:04:45 clients 1..1 started on ADDR
+14:04:52 clients 2..2 started on ADDR
+14:04:59 clients 3..3 started on ADDR
+14:05:06 clients 4..4 started on ADDR
+14:05:13 clients 5..5 started on ADDR
+14:05:20 clients 6..6 started on ADDR
+14:05:27 clients 7..7 started on ADDR
+14:05:33 clients 8..8 started on ADDR
+14:05:40 clients 9..9 started on ADDR
+14:05:47 clients 10..10 started on ADDR
+14:05:54 clients 11..11 started on ADDR
+14:06:01 clients 12..12 started on ADDR
+14:06:08 clients 13..13 started on ADDR
+14:06:15 clients 14..14 started on ADDR
+14:06:24 clients 15..15 started on ADDR
+14:06:33 clients 16..16 started on ADDR
+14:06:42 clients 17..17 started on ADDR
+14:06:51 clients 18..18 started on ADDR
+14:07:00 clients 19..19 started on ADDR
+14:07:08 clients 20..20 started on ADDR
+14:07:17 clients 21..21 started on ADDR
+14:07:26 clients 22..22 started on ADDR
+14:07:35 clients 23..23 started on ADDR
+14:07:44 clients 24..24 started on ADDR
+14:07:53 clients 25..25 started on ADDR
+14:08:02 clients 26..26 started on ADDR
+14:08:11 clients 27..27 started on ADDR
+14:08:20 clients 28..28 started on ADDR
+14:08:29 clients 29..29 started on ADDR
+14:08:37 clients 30..30 started on ADDR
+14:08:46 clients 31..31 started on ADDR
+14:08:48 all clients started after 270 s; waiting for the run
+14:10:06 first tick after 348 s
+[SCALE_TOWN06] SUMMARY ticks=300 mean=1687.1ms p50=1698.6ms p99=1979.6ms (first 5 ticks excluded)
+14:18:55 done: /home/atlas/TrafficSimulator_eCloud/ecloudsim_distributed_sandbox/multiedge_wt/experiment_results/ispass_scale/oh2_pr_n32

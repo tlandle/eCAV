@@ -571,6 +571,8 @@ class BehaviorAgent(object):
         # current version only consider about vehicles
         obstacle_vehicles = objects['vehicles']
         self.obstacle_vehicles = self.white_list_match(obstacle_vehicles)
+        if os.environ.get('ECAV_GT_SPEED_RETRIEVE', '1') == '0':
+            self._set_detection_velocity_from_tracks()
         
         #if 'static' in objects:
             #self.static_obstacles = objects['static']
@@ -1810,6 +1812,38 @@ class BehaviorAgent(object):
             rx, ry, ryaw, self._map.get_waypoint(
                 self._ego_pos.location), adjacent_check=True)
         return not vehicle_state
+
+    def _set_detection_velocity_from_tracks(self):
+        """Give each detection the velocity of the vehicle's own tracking (ECAV_GT_SPEED_RETRIEVE=0).
+
+        Without the simulator's velocity a detection carries none. The forecast nearest to the detection (within
+        3 m, the radius of the simulator match it replaces) gives the velocity, from its first two points one tick
+        apart, as in the forecast conflict test of the collision manager. Every reader of a detection's speed
+        (blocking lead, car following, hazard branch) then uses that estimate. A detection without a forecast
+        keeps zero velocity.
+        """
+        speeds = []
+        for vehicle in self.obstacle_vehicles:
+            if not isinstance(vehicle, ObstacleVehicle) or getattr(vehicle, 'carla_id', -1) != -1:
+                continue
+            speeds.append(None)
+            loc = vehicle.get_location()
+            best, best_d2 = None, 9.0
+            for pred in self.generated_predictions or []:
+                traj = pred.predicted_trajectory
+                if len(traj) < 2:
+                    continue
+                p0, p1 = traj[0].location, traj[1].location
+                d2 = (p0.x - loc.x) ** 2 + (p0.y - loc.y) ** 2
+                if d2 < best_d2:
+                    best_d2 = d2
+                    best = ((p1.x - p0.x) / 0.05, (p1.y - p0.y) / 0.05)
+            if best is not None:
+                vehicle.set_velocity(carla.Vector3D(best[0], best[1], 0.0))
+                speeds[-1] = round(math.hypot(best[0], best[1]), 1)
+        if os.environ.get('PERC_TRACE') and speeds and self._tick_counter % 20 == 0:
+            logger.info("[SENSOR VEL] id=%s tick=%d detections=%d with_forecast=%d speed_mps=%s", self.vehicle.id,
+                        self._tick_counter, len(speeds), sum(s is not None for s in speeds), speeds)
 
     def car_following_manager(self, vehicle, distance, target_speed=None):
         """

@@ -869,7 +869,12 @@ class PerceptionManager:
 
             # calculate the speed. current we retrieve from the server
             # directly.
-            self.speed_retrieve(objects)
+            # ECAV_GT_SPEED_RETRIEVE=0: detections carry no simulator velocity and no simulator identity
+            # (velocity zero, carla_id -1). The planner then takes the speed of a lead from the vehicle-side
+            # tracker or from the range-rate rule (BehaviorAgent._sensor_lead_speed_kmh). The default keeps
+            # the copy from the simulator, to reproduce runs made before the switch existed.
+            if os.environ.get('ECAV_GT_SPEED_RETRIEVE', '1') != '0':
+                self.speed_retrieve(objects)
             if os.environ.get('PERC_TRACE') and self.vehicle is not None:
                 self._stage['fused'].append(len(objects.get('vehicles', [])))
 

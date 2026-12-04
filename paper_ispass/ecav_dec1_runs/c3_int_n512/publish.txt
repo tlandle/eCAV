@@ -1,0 +1,6 @@
+experiment_results/ispass_scale/c3_int_n512: 16 edge processes
+  ticks logged per edge: [300]
+  ticks with a publish: 41, 46, 41, 57, 52, 50, 43, 61, 52, 58, 34, 34, 40, 51, 42, 42
+  mean 46.5 of 300 ticks, 3.10 per simulated second (15 s simulated)
+  admitted: 77, 96, 72, 139, 91, 83, 67, 141, 111, 140, 61, 51, 71, 105, 77, 102 of [299] mean 92.8 (31.0%)
+  compute mean ms: 83.5 to 350.5 (mean 176.6); downlink mean ms: 386.6 to 452.0; uplink mean ms: 48.9 to 49.8

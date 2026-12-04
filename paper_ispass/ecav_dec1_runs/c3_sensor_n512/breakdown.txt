@@ -1,0 +1,16 @@
+experiment_results/ispass_scale/c3_sensor_n512: 512 vehicle clients, 2 RSU clients, 295 ticks after the first 5
+  tick wall                mean 11844.9  p50 11850.0  p99 12628.0 ms
+    orchestrator -> edge   mean     3.3  p50     3.2  p99     4.2 ms    0.0 %
+    edge fan-out           mean    26.1  p50    25.6  p99    47.8 ms    0.2 %
+    client loop gap        mean    19.7  p50    19.3  p99    40.3 ms    0.2 %
+    client compute         mean 11148.0  p50 11146.2  p99 11982.4 ms   94.1 %
+    client reply           mean    69.0  p50     1.0  p99   389.9 ms    0.6 %
+    edge step              mean   309.5  p50   305.2  p99  1073.8 ms    2.6 %
+    edge -> orchestrator   mean     2.0  p50     2.0  p99     2.4 ms    0.0 %
+    orchestrator unpack    mean     1.0  p50     1.0  p99     1.0 ms    0.0 %
+    world tick             mean   265.8  p50   261.0  p99   348.0 ms    2.2 %
+    unattributed           mean     0.3  p50     0.2  p99     1.3 ms    0.0 %
+  edge step by edge (mean ms): 0: 339  1: 333  2: 507  3: 349  4: 432  5: 465  6: 578  7: 323  8: 351  9: 363  10: 605  11: 606  12: 501  13: 398  14: 438  15: 282
+  vehicle client compute, all clients: mean 6221.0  p50 6237.1  p99 11245.3 ms
+  last reporter was an RSU in 10 of 295 ticks
+  time to first tick 14721 s; CPU busy ADDR 10 %, ADDR 39 %, ADDR 12 %

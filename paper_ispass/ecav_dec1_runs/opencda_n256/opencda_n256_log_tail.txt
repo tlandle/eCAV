@@ -1,0 +1,40 @@
+/home/USER/competitors/OpenCDA/opencda/core/sensing/perception/o3d_lidar_libs.py:221: FutureWarning: Unlike other reduction functions (e.g. `skew`, `kurtosis`), the default behavior of `mode` typically preserves the axis it acts along. In SciPy 1.11.0, this behavior will change: the default value of `keepdims` will become False, the `axis` over which the statistic is taken will be eliminated,
+  y_common = mode(np.array(np.abs(select_points[:, 1]),
+/home/USER/miniconda3/envs/opencda_up_ml/lib/python3.8/site-packages/matplotlib/path.py:128: ShapelyDeprecationWarning: The array interface is deprecated and will no longer work in Shapely 2.0. Convert the '.coords' to a numpy array instead.
+  vertices = _to_unmasked_float_array(vertices)
+/home/USER/.cache/torch/hub/ultralytics_yolov5_master/models/common.py:702: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(autocast):
+/home/USER/competitors/OpenCDA/opencda/core/sensing/perception/o3d_lidar_libs.py:219: FutureWarning: Unlike other reduction functions (e.g. `skew`, `kurtosis`), the default behavior of `mode` typically preserves the axis it acts along. In SciPy 1.11.0, this behavior will change: the default value of `keepdims` will become False, the `axis` over which the statistic is taken will be eliminated,
+  x_common = mode(np.array(np.abs(select_points[:, 0]),
+/home/USER/competitors/OpenCDA/opencda/core/sensing/perception/o3d_lidar_libs.py:221: FutureWarning: Unlike other reduction functions (e.g. `skew`, `kurtosis`), the default behavior of `mode` typically preserves the axis it acts along. In SciPy 1.11.0, this behavior will change: the default value of `keepdims` will become False, the `axis` over which the statistic is taken will be eliminated,
+  y_common = mode(np.array(np.abs(select_points[:, 1]),
+/home/USER/miniconda3/envs/opencda_up_ml/lib/python3.8/site-packages/matplotlib/path.py:128: ShapelyDeprecationWarning: The array interface is deprecated and will no longer work in Shapely 2.0. Convert the '.coords' to a numpy array instead.
+  vertices = _to_unmasked_float_array(vertices)
+/home/USER/.cache/torch/hub/ultralytics_yolov5_master/models/common.py:702: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(autocast):
+/home/USER/competitors/OpenCDA/opencda/core/sensing/perception/o3d_lidar_libs.py:219: FutureWarning: Unlike other reduction functions (e.g. `skew`, `kurtosis`), the default behavior of `mode` typically preserves the axis it acts along. In SciPy 1.11.0, this behavior will change: the default value of `keepdims` will become False, the `axis` over which the statistic is taken will be eliminated,
+  x_common = mode(np.array(np.abs(select_points[:, 0]),
+/home/USER/competitors/OpenCDA/opencda/core/sensing/perception/o3d_lidar_libs.py:221: FutureWarning: Unlike other reduction functions (e.g. `skew`, `kurtosis`), the default behavior of `mode` typically preserves the axis it acts along. In SciPy 1.11.0, this behavior will change: the default value of `keepdims` will become False, the `axis` over which the statistic is taken will be eliminated,
+  y_common = mode(np.array(np.abs(select_points[:, 1]),
+/home/USER/miniconda3/envs/opencda_up_ml/lib/python3.8/site-packages/matplotlib/path.py:128: ShapelyDeprecationWarning: The array interface is deprecated and will no longer work in Shapely 2.0. Convert the '.coords' to a numpy array instead.
+  vertices = _to_unmasked_float_array(vertices)
+/home/USER/.cache/torch/hub/ultralytics_yolov5_master/models/common.py:702: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(autocast):
+/home/USER/competitors/OpenCDA/opencda/core/sensing/perception/o3d_lidar_libs.py:219: FutureWarning: Unlike other reduction functions (e.g. `skew`, `kurtosis`), the default behavior of `mode` typically preserves the axis it acts along. In SciPy 1.11.0, this behavior will change: the default value of `keepdims` will become False, the `axis` over which the statistic is taken will be eliminated,
+  x_common = mode(np.array(np.abs(select_points[:, 0]),
+/home/USER/competitors/OpenCDA/opencda/core/sensing/perception/o3d_lidar_libs.py:221: FutureWarning: Unlike other reduction functions (e.g. `skew`, `kurtosis`), the default behavior of `mode` typically preserves the axis it acts along. In SciPy 1.11.0, this behavior will change: the default value of `keepdims` will become False, the `axis` over which the statistic is taken will be eliminated,
+  y_common = mode(np.array(np.abs(select_points[:, 1]),
+/home/USER/miniconda3/envs/opencda_up_ml/lib/python3.8/site-packages/matplotlib/path.py:128: ShapelyDeprecationWarning: The array interface is deprecated and will no longer work in Shapely 2.0. Convert the '.coords' to a numpy array instead.
+  vertices = _to_unmasked_float_array(vertices)
+/home/USER/.cache/torch/hub/ultralytics_yolov5_master/models/common.py:702: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(autocast):
+/home/USER/competitors/OpenCDA/opencda/core/sensing/perception/o3d_lidar_libs.py:219: FutureWarning: Unlike other reduction functions (e.g. `skew`, `kurtosis`), the default behavior of `mode` typically preserves the axis it acts along. In SciPy 1.11.0, this behavior will change: the default value of `keepdims` will become False, the `axis` over which the statistic is taken will be eliminated,
+  x_common = mode(np.array(np.abs(select_points[:, 0]),
+/home/USER/competitors/OpenCDA/opencda/core/sensing/perception/o3d_lidar_libs.py:221: FutureWarning: Unlike other reduction functions (e.g. `skew`, `kurtosis`), the default behavior of `mode` typically preserves the axis it acts along. In SciPy 1.11.0, this behavior will change: the default value of `keepdims` will become False, the `axis` over which the statistic is taken will be eliminated,
+  y_common = mode(np.array(np.abs(select_points[:, 1]),
+/home/USER/miniconda3/envs/opencda_up_ml/lib/python3.8/site-packages/matplotlib/path.py:128: ShapelyDeprecationWarning: The array interface is deprecated and will no longer work in Shapely 2.0. Convert the '.coords' to a numpy array instead.
+  vertices = _to_unmasked_float_array(vertices)
+/home/USER/.cache/torch/hub/ultralytics_yolov5_master/models/common.py:702: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with amp.autocast(autocast):
+/home/USER/competitors/OpenCDA/opencda/core/sensing/perception/o3d_lidar_libs.py:219: FutureWarning: Unlike other reduction functions (e.g. `skew`, `kurtosis`), the default behavior of `mode` typically preserves the axis it acts along. In SciPy 1.11.0, this behavior will change: the default value of `keepdims` will become False, the `axis` over which the statistic is taken will be eliminated,
+  x_common = mode(np.array(np.abs(select_points[:, 0]),

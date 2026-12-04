@@ -1,0 +1,7 @@
+tick lines: 145
+[SCALE_TOWN06] tick 0 wall=36928ms clients=36922ms world=6ms
+[SCALE_TOWN06] tick 1 wall=30062ms clients=30058ms world=3ms
+[SCALE_TOWN06] tick 2 wall=30086ms clients=30082ms world=4ms
+[SCALE_TOWN06] tick 144 wall=30065ms clients=30062ms world=3ms
+client logs with a Traceback: 130 of 137
+	details = "Exception calling application: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 23.72 GiB of which 150.00 MiB is free. Including non-PyTorch memory, this process has 505.00 MiB memory in use. Process 268815 has 20.77 GiB memory in use. Of the allocated memory 192.35 MiB is allocated by PyTorch, and 27.65 MiB is reserved by PyTorch but unallocated. If reserved but unallocated 

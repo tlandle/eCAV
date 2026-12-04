@@ -1,0 +1,19 @@
+run mg2_mhpr4_n256
+ticks 300  sum 1580.3 s (0.439 h, 26.3 min)  mean 5267.8 ms  p50 5300.5  p95 5566.4  p99 5717.3
+summary line: [SCALE_TOWN06] SUMMARY ticks=300 mean=5274.7ms p50=5302.9ms p99=5744.1ms (first 5 ticks excluded)
+step limit reached: True  all vehicles reported done: False
+  ticks   0 to  99: mean   5196.7 ms
+  ticks 100 to 199: mean   5305.1 ms
+  ticks 200 to 299: mean   5301.5 ms
+clients 256  arrived 0  first arrival tick None  last arrival tick None
+last tick seen per client: min 300 max 300
+edge logs: run_step failed 0  reported TICK_DONE 0  Traceback 0  out of memory 0
+client tracebacks 0  orchestrator Traceback 0  Caught exception 0
+launch: all clients started after 2869 s; first tick after 4242 s
+restarted clients: 0  stalled: 0
+mg2_mhpr4_n256: clients 256, ticks 294, tick mean 5276.1 ms p50 5303.0 p99 5718.9
+    sensor frames 75520: not 5 sensors 0, not of the current tick 0, wait mean 2549 ms
+    images with a detection 266495 of 308224 (86.5%), request mean 226 kB min 193 kB, update_info mean 2734 ms
+[SCALE_TOWN06] found 256 egos after 3121.9 s
+[SCALE_TOWN06] start-up ticks waited for the rendering servers: 264 ticks, wait mean 3.94 s max 8.17 s, 16 sensors
+[SCALE_TOWN06] edge manager ready after 4223.7 s

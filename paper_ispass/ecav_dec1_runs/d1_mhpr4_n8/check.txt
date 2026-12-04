@@ -1,0 +1,14 @@
+run d1_mhpr4_n8
+ticks 300  sum 127.0 s (0.035 h, 2.1 min)  mean 423.3 ms  p50 413.0  p95 476.6  p99 615.2
+summary line: [SCALE_TOWN06] SUMMARY ticks=300 mean=415.1ms p50=412.9ms p99=615.4ms (first 5 ticks excluded)
+step limit reached: True  all vehicles reported done: False
+  ticks   0 to  99: mean    425.0 ms
+  ticks 100 to 199: mean    422.2 ms
+  ticks 200 to 299: mean    422.7 ms
+clients 8  arrived 0  first arrival tick None  last arrival tick None
+last tick seen per client: min 300 max 300
+edge logs: run_step failed 0  reported TICK_DONE 0  Traceback 0  out of memory 0
+client tracebacks 0  orchestrator Traceback 0  Caught exception 0
+launch: all clients started after 165 s; first tick after 191 s
+restarted clients: 0  stalled: 0
+simulator host GPU memory: peak 8221 MiB over 6 samples

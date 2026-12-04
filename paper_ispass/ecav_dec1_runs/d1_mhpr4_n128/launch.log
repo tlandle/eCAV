@@ -1,0 +1,145 @@
+21:25:57 scale_town06 N=128 R=2 perception=shared steps=300 orch=ADDR carla=ADDR edge=ADDR rsu=ADDR vehicles=ADDR:0-63,ADDR:64-127
+21:25:57 perception replicas (4): ADDR:18001,ADDR:18002,ADDR:18003,ADDR:18004
+21:26:00 addresses: carla ADDR orchestrator ADDR edge ADDR clients ADDR,ADDR,ADDR
+21:26:01 host layout changed: restarting CARLA on ADDR
+21:26:02 starting CARLA on ADDR
+RSUS=2
+EDGES=4
+EDGE_BOUNDS=0,32,64,96,128
+EDGE_RSU_BOUNDS=0,0,0,1,2
+layout dense: mean vehicles within 50 m of a vehicle 29.3, within 150 m 108.6; vehicles within 100 m of an RSU: mean 58.0, max 67
+scale_town06: 128 egos on 14 lanes, x 261..417, y 38..248; 2 RSUs; perception on; manager late_fusion; shortest route 150 m; CARLA ADDR:2000
+21:26:30 orchestrator up
+21:26:33 4 edge process(es) registered
+21:26:43 client 0 spawned the egos
+21:26:51 clients 1..1 started on ADDR
+21:26:59 clients 2..2 started on ADDR
+21:27:08 clients 3..3 started on ADDR
+21:27:16 clients 4..4 started on ADDR
+21:27:24 clients 5..5 started on ADDR
+21:27:32 clients 6..6 started on ADDR
+21:27:41 clients 7..7 started on ADDR
+21:27:49 clients 8..8 started on ADDR
+21:27:57 clients 9..9 started on ADDR
+21:28:05 clients 10..10 started on ADDR
+21:28:14 clients 11..11 started on ADDR
+21:28:22 clients 12..12 started on ADDR
+21:28:30 clients 13..13 started on ADDR
+21:28:39 clients 14..14 started on ADDR
+21:28:47 clients 15..15 started on ADDR
+21:28:55 clients 16..16 started on ADDR
+21:29:03 clients 17..17 started on ADDR
+21:29:12 clients 18..18 started on ADDR
+21:29:20 clients 19..19 started on ADDR
+21:29:28 clients 20..20 started on ADDR
+21:29:36 clients 21..21 started on ADDR
+21:29:45 clients 22..22 started on ADDR
+21:29:55 clients 23..23 started on ADDR
+21:30:03 clients 24..24 started on ADDR
+21:30:13 clients 25..25 started on ADDR
+21:30:24 clients 26..26 started on ADDR
+21:30:34 clients 27..27 started on ADDR
+21:30:44 clients 28..28 started on ADDR
+21:30:54 clients 29..29 started on ADDR
+21:31:05 clients 30..30 started on ADDR
+21:31:15 clients 31..31 started on ADDR
+21:31:25 clients 32..32 started on ADDR
+21:31:36 clients 33..33 started on ADDR
+21:31:46 clients 34..34 started on ADDR
+21:31:56 clients 35..35 started on ADDR
+21:32:06 clients 36..36 started on ADDR
+21:32:17 clients 37..37 started on ADDR
+21:32:27 clients 38..38 started on ADDR
+21:32:37 clients 39..39 started on ADDR
+21:32:47 clients 40..40 started on ADDR
+21:32:58 clients 41..41 started on ADDR
+21:33:08 clients 42..42 started on ADDR
+21:33:18 clients 43..43 started on ADDR
+21:33:28 clients 44..44 started on ADDR
+21:33:39 clients 45..45 started on ADDR
+21:33:49 clients 46..46 started on ADDR
+21:33:59 clients 47..47 started on ADDR
+21:34:10 clients 48..48 started on ADDR
+21:34:20 clients 49..49 started on ADDR
+21:34:30 clients 50..50 started on ADDR
+21:34:40 clients 51..51 started on ADDR
+21:34:51 clients 52..52 started on ADDR
+21:35:01 clients 53..53 started on ADDR
+21:35:11 clients 54..54 started on ADDR
+21:35:21 clients 55..55 started on ADDR
+21:35:32 clients 56..56 started on ADDR
+21:35:42 clients 57..57 started on ADDR
+21:35:52 clients 58..58 started on ADDR
+21:36:02 clients 59..59 started on ADDR
+21:36:13 clients 60..60 started on ADDR
+21:36:23 clients 61..61 started on ADDR
+21:36:33 clients 62..62 started on ADDR
+21:36:44 clients 63..63 started on ADDR
+21:36:54 clients 64..64 started on ADDR
+21:37:05 clients 65..65 started on ADDR
+21:37:15 clients 66..66 started on ADDR
+21:37:25 clients 67..67 started on ADDR
+21:37:35 clients 68..68 started on ADDR
+21:37:46 clients 69..69 started on ADDR
+21:37:56 clients 70..70 started on ADDR
+21:38:06 clients 71..71 started on ADDR
+21:38:17 clients 72..72 started on ADDR
+21:38:29 clients 73..73 started on ADDR
+21:38:39 clients 74..74 started on ADDR
+21:38:51 clients 75..75 started on ADDR
+21:39:04 clients 76..76 started on ADDR
+21:39:16 clients 77..77 started on ADDR
+21:39:28 clients 78..78 started on ADDR
+21:39:40 clients 79..79 started on ADDR
+21:39:53 clients 80..80 started on ADDR
+21:40:05 clients 81..81 started on ADDR
+21:40:17 clients 82..82 started on ADDR
+21:40:29 clients 83..83 started on ADDR
+21:40:42 clients 84..84 started on ADDR
+21:40:54 clients 85..85 started on ADDR
+21:41:06 clients 86..86 started on ADDR
+21:41:18 clients 87..87 started on ADDR
+21:41:31 clients 88..88 started on ADDR
+21:41:43 clients 89..89 started on ADDR
+21:41:55 clients 90..90 started on ADDR
+21:42:08 clients 91..91 started on ADDR
+21:42:20 clients 92..92 started on ADDR
+21:42:32 clients 93..93 started on ADDR
+21:42:44 clients 94..94 started on ADDR
+21:42:57 clients 95..95 started on ADDR
+21:43:09 clients 96..96 started on ADDR
+21:43:21 clients 97..97 started on ADDR
+21:43:33 clients 98..98 started on ADDR
+21:43:46 clients 99..99 started on ADDR
+21:43:58 clients 100..100 started on ADDR
+21:44:10 clients 101..101 started on ADDR
+21:44:22 clients 102..102 started on ADDR
+21:44:35 clients 103..103 started on ADDR
+21:44:47 clients 104..104 started on ADDR
+21:44:59 clients 105..105 started on ADDR
+21:45:15 clients 106..106 started on ADDR
+21:45:27 clients 107..107 started on ADDR
+21:45:41 clients 108..108 started on ADDR
+21:45:58 clients 109..109 started on ADDR
+21:46:12 clients 110..110 started on ADDR
+21:46:26 clients 111..111 started on ADDR
+21:46:43 clients 112..112 started on ADDR
+21:46:57 clients 113..113 started on ADDR
+21:47:09 clients 114..114 started on ADDR
+21:47:21 clients 115..115 started on ADDR
+21:47:34 clients 116..116 started on ADDR
+21:47:46 clients 117..117 started on ADDR
+21:48:00 clients 118..118 started on ADDR
+21:48:12 clients 119..119 started on ADDR
+21:48:27 clients 120..120 started on ADDR
+21:48:41 clients 121..121 started on ADDR
+21:48:55 clients 122..122 started on ADDR
+21:49:11 clients 123..123 started on ADDR
+21:49:26 clients 124..124 started on ADDR
+21:49:42 clients 125..125 started on ADDR
+21:49:56 clients 126..126 started on ADDR
+21:50:11 clients 127..127 started on ADDR
+21:50:12 all clients started after 1435 s; waiting for the run
+22:02:48 first tick after 2191 s
+[SCALE_TOWN06] SUMMARY ticks=300 mean=5619.4ms p50=5632.4ms p99=6333.7ms (first 5 ticks excluded)
+22:31:39 done: /home/atlas/TrafficSimulator_eCloud/ecloudsim_distributed_sandbox/multiedge_wt/experiment_results/ispass_scale/d1_mhpr4_n128

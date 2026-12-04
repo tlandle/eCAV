@@ -1,0 +1,5 @@
+2026-12-01 08:22:12 gpu MiB 123 5 5 5 5 5 5 5 util 0 0 0 0 0 0 0 0 load 0.35 0.35 0.15 host 2 of 661 GiB  c3 2 of 251 GiB c4 1 of 251 GiB
+2026-12-01 08:23:14 gpu MiB 4876 4734 4734 4734 5 5 5 5 util 0 0 0 0 0 0 0 0 load 3.95 1.35 0.51 host 38 of 661 GiB  c3 2 of 251 GiB c4 1 of 251 GiB
+2026-12-01 08:24:16 gpu MiB 5746 5594 5594 5604 5 5 5 5 util 0 0 0 0 0 0 0 0 load 5.07 2.13 0.83 host 31 of 661 GiB  c3 2 of 251 GiB c4 1 of 251 GiB
+2026-12-01 08:25:18 gpu MiB 5690 5547 5547 5547 5 5 5 5 util 0 0 0 0 0 0 0 0 load 5.53 2.82 1.16 host 19 of 661 GiB  c3 4 of 251 GiB c4 2 of 251 GiB
+2026-12-01 08:26:20 gpu MiB 5268 5134 5114 5144 5 5 5 5 util 1 0 1 1 0 0 0 0 load 5.45 3.28 1.42 host 16 of 661 GiB  c3 4 of 251 GiB c4 4 of 251 GiB

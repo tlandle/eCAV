@@ -1,0 +1,42 @@
+08:47:32 scale_town06 N=256 R=2 perception=off steps=300 orch=ADDR carla=ADDR edge=ADDR rsu=ADDR vehicles=ADDR:0-127,ADDR:128-255
+08:47:33 addresses: carla ADDR orchestrator ADDR edge ADDR clients ADDR,ADDR,ADDR
+08:47:34 starting CARLA primary (no rendering) on ADDR, secondaries: ADDR:4
+08:48:12 secondaries up: 4 connections on the primary port
+RSUS=2
+EDGES=8
+EDGE_BOUNDS=0,32,64,96,128,160,192,224,256
+EDGE_RSU_BOUNDS=0,0,0,0,0,0,1,1,2
+layout dense: mean vehicles within 50 m of a vehicle 34.7, within 150 m 146.2; vehicles within 100 m of an RSU: mean 81.5, max 88
+scale_town06: 256 egos on 19 lanes, x 209..449, y -24..252; 2 RSUs; perception off; manager oracle; shortest route 150 m; CARLA ADDR:2000
+08:48:16 orchestration server started on ADDR
+08:48:30 orchestrator up
+secondary ADDR:3000: fixed_delta_seconds 0.05
+secondary ADDR:3000: weather before [10 0 40 20 285 25 10 60 1 50 1 0.03 0.0331 0] now [75 0 0 0 0 15 0 0 0 0 0 0 0.0331 0]; settings synchronous True fixed step [True, 0.05]
+secondary ADDR:3010: fixed_delta_seconds 0.05
+secondary ADDR:3010: weather before [10 0 40 20 285 25 10 60 1 50 1 0.03 0.0331 0] now [75 0 0 0 0 15 0 0 0 0 0 0 0.0331 0]; settings synchronous True fixed step [True, 0.05]
+secondary ADDR:3020: fixed_delta_seconds 0.05
+secondary ADDR:3020: weather before [10 0 40 20 285 25 10 60 1 50 1 0.03 0.0331 0] now [75 0 0 0 0 15 0 0 0 0 0 0 0.0331 0]; settings synchronous True fixed step [True, 0.05]
+secondary ADDR:3030: fixed_delta_seconds 0.05
+secondary ADDR:3030: weather before [10 0 40 20 285 25 10 60 1 50 1 0.03 0.0331 0] now [75 0 0 0 0 15 0 0 0 0 0 0 0.0331 0]; settings synchronous True fixed step [True, 0.05]
+08:48:39 8 edge process(es) registered
+08:48:57 client 0 spawned the egos
+08:49:10 clients 1..16 started on ADDR
+08:49:22 clients 17..32 started on ADDR
+08:49:35 clients 33..48 started on ADDR
+08:49:47 clients 49..64 started on ADDR
+08:49:59 clients 65..80 started on ADDR
+08:50:12 clients 81..96 started on ADDR
+08:50:24 clients 97..112 started on ADDR
+08:50:37 clients 113..127 started on ADDR
+08:50:47 clients 128..143 started on ADDR
+08:50:57 clients 144..159 started on ADDR
+08:51:08 clients 160..175 started on ADDR
+08:51:20 clients 176..191 started on ADDR
+08:51:30 clients 192..207 started on ADDR
+08:51:43 clients 208..223 started on ADDR
+08:51:55 clients 224..239 started on ADDR
+08:52:05 clients 240..255 started on ADDR
+08:52:07 all clients started after 232 s; waiting for the run
+08:53:19 first tick after 304 s
+[SCALE_TOWN06] SUMMARY ticks=300 mean=912.5ms p50=917.8ms p99=1339.5ms (first 5 ticks excluded)
+08:59:07 done: /home/atlas/TrafficSimulator_eCloud/ecloudsim_distributed_sandbox/multiedge_wt/experiment_results/ispass_scale/c3_simple_n256

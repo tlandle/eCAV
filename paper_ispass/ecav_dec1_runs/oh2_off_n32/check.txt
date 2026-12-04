@@ -1,0 +1,13 @@
+run oh2_off_n32
+ticks 300  sum 62.7 s (0.017 h, 1.0 min)  mean 209.1 ms  p50 158.0  p95 382.0  p99 613.2
+summary line: [SCALE_TOWN06] SUMMARY ticks=300 mean=210.0ms p50=157.8ms p99=635.8ms (first 5 ticks excluded)
+step limit reached: True  all vehicles reported done: False
+  ticks   0 to  99: mean    176.2 ms
+  ticks 100 to 199: mean    217.9 ms
+  ticks 200 to 299: mean    233.2 ms
+clients 32  arrived 0  first arrival tick None  last arrival tick None
+last tick seen per client: min 300 max 300
+edge logs: run_step failed 0  reported TICK_DONE 0  Traceback 0  out of memory 0
+client tracebacks 0  orchestrator Traceback 0  Caught exception 0
+launch: all clients started after 42 s; first tick after 62 s
+restarted clients: 0  stalled: 0
