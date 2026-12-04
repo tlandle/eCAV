@@ -63,7 +63,7 @@ for ax, data, ttl, top, step, xmax, xt in zip(axs, (OFF, ON), ("without percepti
                                               (1080, 540 if FOUR_GPU else 136),
                                               ([0, 256, 512, 1024], [0, 128, 256, 512] if FOUR_GPU else [0, 32, 64, 128])):
     for k, (x, y) in data.items():
-        ax.plot(x, [v / 1000 for v in y], label=("OpenCDA" if k == "OpenCDA" else "ours, " + k), **STYLE[k])
+        ax.plot(x, [v / 1000 for v in y], label=("OpenCDA" if k == "OpenCDA" else "eCAV, " + k), **STYLE[k])
     ax.set_xlim(0, xmax); ax.set_xticks(xt); ax.set_ylim(0, top); ax.yaxis.set_major_locator(MultipleLocator(step))
     ax.tick_params(axis="x", pad=1.5); ax.grid(True); ax.set_axisbelow(True)
     ax.set_title(ttl, pad=2); ax.set_xlabel("vehicles", labelpad=1)
