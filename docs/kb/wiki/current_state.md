@@ -10846,3 +10846,19 @@ By block at 2 vehicles: 7 of 30 (cetus, set of Dec 1), 13 of 30 (atlas, new). Se
 **Azure schedules checked 23:03.** carla-client3 and carla-client4: Enabled, 01:00 Eastern. carla-ndm: Disabled. Plan: start the four hosts after 01:05 so the series is one allocation, run 8, 32, 128, 256, 512 vehicles with radio and edge delays (traces), two perception runs as allocation control, deallocate, with a guard.
 
 **atlas.** Closed-loop set ispass_rfcl6 running since 22:41 (first cell 8 of 10 runs at 22:56).
+
+## 2026-12-06 23:12 EST: abstract results paragraph settled; decisions on the five conflicts; list of paper updates that follow the rerun
+
+**Pasted reviews (two) and Overleaf edits.** (1) The abstract's cooperative driving sentence states the measured result in place of "ranking". (2) Decisions on the five places where the writing review met the Overleaf wording of Dec 3: abstract paragraph 1, introduction paragraph 2 and paragraph 3 keep the Overleaf wording (no change). Abstract results paragraph: findings separated, "safety outcomes", no mention of following vehicles. Abstract 512-vehicle sentence: expand after the rerun confirms the combined configuration ("On four hosts, eCAV executes 512 vehicles with camera and LiDAR perception, measured edge-service execution, and modeled network communication, or 1,024 vehicles without perception."). Overleaf edit of 23:11 (4303890): "collision outcomes" to "safety outcomes" in the abstract, brought in before my edit.
+
+**Abstract results paragraph now (Overleaf repo main aec0fe4, mirror be892ab, nine content pages, Section III break unchanged):** "We use eCAV to demonstrate how sensing assumptions and camera resolution change safety outcomes. In a cooperative driving case study, adding 200 ms of delivery delay reduces intermediate fusion's success rate from 100% to 76%, below prediction sharing at 92%. On four hosts, eCAV scales to 512 vehicles ... The timing model reproduces ... and we characterize the accuracy of the communication models against packet-level simulation." Numbers from Table IV. Introduction paragraph 2 lost "In our experiments," and "in both" for the page limit (97a2670).
+
+**Paper updates the second review asks for once the scale series with the receiver traces has run (work order, pending the data).**
+- Section III-C: the low-cost backend replays receiver-specific delay and delivery recorded from ns-3, distinct from aggregate sampling and from live co-simulation.
+- Section V-C: three-way comparison (drafted tonight, scratchpad dec6e/vc24.py, fits nine pages), with the note that the live reference is two held-out seeds.
+- Section VI: new numbers for the series with radio and edge delays. Report the edge's publication rate and the per-receiver delivery separately, and the fraction of vehicles that receive no edge forecast against the population.
+- Section VII-B: check whether outcomes that used sampled delays change. The configurations of Table IV sample entries at 4 and 16 senders, where the three models agree (V-C), and the second experiment used live ns-3 for the 16.9 KB payload.
+- Abstract 512-vehicle sentence, conclusion, and Table I's communication entry for eCAV.
+- Not in the introduction: no receiver-trace detail there.
+
+**State at this time.** atlas: closed-loop set ispass_rfcl6 in its second cell (ends about 23:36). No VM running. Azure session starts after 01:05 (waiter bfwr4lyp2).
