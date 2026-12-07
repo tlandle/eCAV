@@ -1,0 +1,3 @@
+[SCALE_TOWN06] found 256 egos after 674.7 s
+[SCALE_TOWN06] start-up ticks waited for the rendering servers: 8 ticks, wait mean 1.40 s max 1.61 s, 16 sensors
+[SCALE_TOWN06] edge manager ready after 725.2 s

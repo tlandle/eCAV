@@ -41,10 +41,11 @@ if FOUR_GPU:
     # and secondaries): c3_sensor_n8, n32, n128 and n256 of Dec 1 and c3_sensor_n512 of Dec 2 (300 ticks each,
     # paper_ispass/ecav_dec1_runs)
     ON["four rendering GPUs"] = ([8, 32, 128, 256, 512], [305, 836, 2640, 5159, 11845])
-    # the same four hosts with the radio delay sampled from the ns-3 tables and the measured execution time of the
-    # edge service: c3_int_n8, n32, n128 and n256 of Dec 1 and c3_int_n512 of Dec 2 (300 ticks each). The edge
-    # service admits a third of the offered updates from 128 vehicles on, so the edge workload of this series is lighter
-    ON["with radio and edge delays"] = ([8, 32, 128, 256, 512], [301, 713, 2380, 4962, 12071])
+    # the same four hosts with the radio delays played back from recorded ns-3 runs (edge option radio=traces) and
+    # the measured execution time of the edge service: c4_int_n8, n32, n128, n256 and n512 of Dec 7 (300 ticks each,
+    # paper_ispass/ecav_dec7_runs, reduced in paper_ispass/scale_series_dec7.json). The perception runs of that
+    # session, c4_sensor_n32 (842 ms) and c4_sensor_n128 (2667 ms), are within 1% of the series above
+    ON["with radio and edge delays"] = ([8, 32, 128, 256, 512], [326, 834, 2460, 5202, 12205])
 STYLE = {"OpenCDA": dict(color="#6e6e6e", marker="x", ls="-"), "one host": dict(color="#2a78d6", marker="o", ls="-"),
          "several hosts": dict(color="#eb6834", marker="s", ls="--"),
          "four rendering GPUs": dict(color="#1baf7f", marker="D", ls=":"),

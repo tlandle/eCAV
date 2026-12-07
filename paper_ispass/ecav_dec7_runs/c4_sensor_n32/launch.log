@@ -1,0 +1,31 @@
+01:18:19 scale_town06 N=32 R=2 perception=shared steps=300 orch=ADDR carla=ADDR edge=ADDR rsu=ADDR vehicles=ADDR:0-15,ADDR:16-31
+01:18:19 perception replicas (4): ADDR:18001,ADDR:18002,ADDR:18003,ADDR:18004
+01:18:21 addresses: carla ADDR orchestrator ADDR edge ADDR clients ADDR,ADDR,ADDR
+01:18:21 starting CARLA primary (no rendering) on ADDR, secondaries: ADDR:4
+01:18:59 secondaries up: 4 connections on the primary port
+RSUS=2
+EDGES=1
+EDGE_BOUNDS=0,32
+EDGE_RSU_BOUNDS=0,2
+layout dense: mean vehicles within 50 m of a vehicle 25.2, within 150 m 31.0; vehicles within 100 m of an RSU: mean 30.5, max 32
+scale_town06: 32 egos on 5 lanes, x 297..381, y 137..151; 2 RSUs; perception on; manager late_fusion; shortest route 150 m; CARLA ADDR:2000
+01:19:03 orchestration server started on ADDR
+01:19:16 orchestrator up
+secondary ADDR:3000: fixed_delta_seconds 0.05
+secondary ADDR:3000: weather before [10 0 40 20 285 25 10 60 1 50 1 0.03 0.0331 0] now [75 0 0 0 0 15 0 0 0 0 0 0 0.0331 0]; settings synchronous True fixed step [True, 0.05]
+secondary ADDR:3010: fixed_delta_seconds 0.05
+secondary ADDR:3010: weather before [10 0 40 20 285 25 10 60 1 50 1 0.03 0.0331 0] now [75 0 0 0 0 15 0 0 0 0 0 0 0.0331 0]; settings synchronous True fixed step [True, 0.05]
+secondary ADDR:3020: fixed_delta_seconds 0.05
+secondary ADDR:3020: weather before [10 0 40 20 285 25 10 60 1 50 1 0.03 0.0331 0] now [75 0 0 0 0 15 0 0 0 0 0 0 0.0331 0]; settings synchronous True fixed step [True, 0.05]
+secondary ADDR:3030: fixed_delta_seconds 0.05
+secondary ADDR:3030: weather before [10 0 40 20 285 25 10 60 1 50 1 0.03 0.0331 0] now [75 0 0 0 0 15 0 0 0 0 0 0 0.0331 0]; settings synchronous True fixed step [True, 0.05]
+01:19:19 start-up ticker on ADDR
+01:19:22 1 edge process(es) registered
+01:19:40 client 0 spawned the egos
+01:19:57 clients 1..15 started on ADDR
+01:20:11 clients 16..31 started on ADDR
+01:20:13 start-up ticker stopped: 06:19:40 ticker: 1 ticks, frame 28409, tick 12 ms, waited 0.0 s for the stream s
+01:20:13 all clients started after 71 s; waiting for the run
+01:21:05 first tick after 123 s
+[SCALE_TOWN06] SUMMARY ticks=300 mean=841.8ms p50=844.0ms p99=1143.3ms (first 5 ticks excluded)
+01:25:44 done: /home/atlas/TrafficSimulator_eCloud/ecloudsim_distributed_sandbox/multiedge_wt/experiment_results/ispass_scale/c4_sensor_n32

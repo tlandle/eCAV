@@ -1,0 +1,3 @@
+c4_int_n32: clients 32, ticks 294, tick mean 834.7 ms p50 834.5 p99 1086.2
+    sensor frames 9440: not 5 sensors 0, not of the current tick 0, wait mean 306 ms
+    images with a detection 32247 of 38528 (83.7%), request mean 220 kB min 192 kB, update_info mean 421 ms
