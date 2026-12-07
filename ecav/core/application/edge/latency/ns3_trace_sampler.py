@@ -126,3 +126,65 @@ class Ns3TraceSampler:
 
     def shutdown(self) -> None:
         pass
+
+
+class ReceiverDownlink:
+    """Per-receiver delivery of what an edge publishes (edge option radio=traces
+    in a manager that publishes to several vehicles).
+
+    Each publish to a receiver takes the downlink outcome of the receiver's
+    sender slot at the publish step. A lost message is dropped and the receiver
+    keeps what it holds. A delivered message arrives at the first step at or
+    after its exact arrival time, the time the edge finished the result plus
+    the downlink delay, so the path is rounded to a step once. The newest
+    arrived publish wins and older ones are superseded."""
+
+    def __init__(self, dt_ms: float):
+        self.dt_ms = float(dt_ms)
+        self.pending: Dict[int, List[Tuple[int, int, object]]] = {}   # slot -> [(due step, publish step, item)]
+        self.stats = {"dl_sent": 0, "dl_lost": 0, "dl_delivered": 0, "dl_superseded": 0}
+        self.by_slot: Dict[int, List[int]] = {}                        # slot -> [sent, delivered]
+        self.delays_ms: List[float] = []
+
+    def publish(self, tick: int, slot: int, done_ms: float, sampler, item) -> Optional[int]:
+        """Send item to the receiver in slot at step tick. done_ms: simulated
+        time at which the edge finished the result. Returns the arrival step,
+        None when the message is lost."""
+        dl_ms, ok = sampler.downlink(tick, idx=slot)
+        self.stats["dl_sent"] += 1
+        self.by_slot.setdefault(slot, [0, 0])[0] += 1
+        if not ok:
+            self.stats["dl_lost"] += 1
+            return None
+        due = max(int(tick), int(math.ceil((float(done_ms) + dl_ms) / self.dt_ms - 1e-9)))
+        self.pending.setdefault(slot, []).append((due, int(tick), item))
+        self.delays_ms.append(float(dl_ms))
+        return due
+
+    def due(self, tick: int, slot: int):
+        """The newest publish that has arrived at the receiver by step tick,
+        None when nothing new has arrived."""
+        q = self.pending.get(slot)
+        if not q:
+            return None
+        ready = [e for e in q if e[0] <= tick]
+        if not ready:
+            return None
+        best = max(ready, key=lambda e: e[1])
+        rest = [e for e in q if e[1] > best[1]]
+        self.stats["dl_superseded"] += len(q) - len(rest) - 1
+        self.pending[slot] = rest
+        self.stats["dl_delivered"] += 1
+        self.by_slot[slot][1] += 1
+        return best[2]
+
+    def metrics(self) -> dict:
+        d = np.asarray(self.delays_ms, float)
+        ratios = [v[1] / v[0] for v in self.by_slot.values() if v[0]]
+        return dict(self.stats, receivers=len(self.by_slot),
+                    receivers_none=int(sum(1 for v in self.by_slot.values() if v[0] and v[1] == 0)),
+                    receivers_all=int(sum(1 for v in self.by_slot.values() if v[0] and v[1] == v[0])),
+                    delivered_ratio_min=float(min(ratios)) if ratios else float("nan"),
+                    delivered_ratio_max=float(max(ratios)) if ratios else float("nan"),
+                    dl_ms_mean=float(d.mean()) if d.size else float("nan"),
+                    dl_ms_p95=float(np.percentile(d, 95)) if d.size else float("nan"))

@@ -595,6 +595,7 @@ class EdgeProcess:
             world_dt = scenario.get('world', {}).get('fixed_delta_seconds', 0.05)
             edge_dt = scenario.get('edge_base', {}).get('edge_dt', 0.2)
 
+            os.environ.setdefault("ECAV_EDGE_INDEX", str(self.edge_index))   # radio=traces: one playback per edge
             self._edge_manager_cls = get_edge_class(edge_cfg.get('manager_type', 'late_fusion'))
             self._edge_manager_cfg = edge_cfg
             self._edge_manager_args = dict(world_dt=world_dt, edge_dt=edge_dt, run_distributed=True)
@@ -1023,7 +1024,7 @@ class EdgeProcess:
             logger.info("[DATA_FLOW] Sent edge profiler metrics to orchestrator: %d keys", len(metrics))
             # The delay values applied in this run (measured compute, table uplink and downlink) and the service
             # occupancy counts, in the edge's own log: the orchestrator receives them and does not log them.
-            for key in ("composed_delay", "service_occupancy"):
+            for key in ("composed_delay", "service_occupancy", "radio_model"):
                 if key in metrics:
                     logger.info("[EDGE_METRICS] %s=%s", key, metrics[key])
         except Exception as exc:  # pylint: disable=broad-except
