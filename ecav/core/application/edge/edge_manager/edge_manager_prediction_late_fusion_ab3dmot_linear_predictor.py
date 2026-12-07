@@ -361,6 +361,25 @@ class PredictionLateFusionEdge(AB3DMOTStateTransferMixin, _BaseEdgeManager):
         #   sample, so an added-delay cell exists under table delivery too.
         self._lut_plus_configured = bool(cfg.get("lut_plus_configured", False))
         self._lut_n = cfg.get("lut_n", None)
+        # radio=traces: recorded live ns-3 runs are played back per step and per
+        # sender slot (latency/ns3_trace_sampler.py) in place of the tables.
+        # The uplink of a frame takes the slowest completed sender of the step.
+        # The downlink is applied per vehicle at the publish boundary: a
+        # vehicle's slot is its index in this edge's vehicle list, a lost
+        # message leaves the vehicle with the forecasts it holds, and a
+        # delivered one arrives after the slot's delay. The table downlink
+        # sample (lut_dl) is not added to the stamp in this mode.
+        self._radio_model = str(cfg.get("radio", "table")).lower() if not is_proxy else "table"
+        self._trace_samplers: dict = {}
+        self._rx = None
+        self._edge_done_ms: dict = {}      # source tick -> simulated ms at which the edge finished the frame
+        self._dl_bytes_by_src: dict = {}   # source tick -> payload index of the frame's publish
+        if self._radio_model == "traces":
+            from ecav.core.application.edge.latency.ns3_trace_sampler import ReceiverDownlink
+            self._rx = ReceiverDownlink(self._sim_dt_ms)
+            self._use_ns3_lut = True
+            self._lut_sampler = _get_lut_sampler()   # keeps the composed-delay path on, not sampled
+            self._lut_dl = False
         self._dl_sampler = _get_lut_sampler() if self._lut_dl else None
         self._cav_world_ref = cav_world
         self._last_edge_compute_ms = 0.0
@@ -804,11 +823,15 @@ class PredictionLateFusionEdge(AB3DMOTStateTransferMixin, _BaseEdgeManager):
             n_boxes = len(objects.get('vehicles', []))
             ul_bytes = _LF_BEACON_BYTES + n_boxes * _LF_PER_BOX_BYTES
             n_lut = int(self._lut_n) if self._lut_n else n_cav
-            ul_samples = [
-                self._lut_sampler.sample_ms(n_lut, ul_bytes, 'ul')
-                for _ in range(n_cav)
-            ]
-            ul_ms = max(ul_samples) if ul_samples else 0.0
+            if self._rx is not None:
+                ul_ms, _ = self._traces(n_lut, ul_bytes).uplink(frame_idx)
+                self._dl_bytes_by_src[int(frame_idx)] = ul_bytes
+            else:
+                ul_samples = [
+                    self._lut_sampler.sample_ms(n_lut, ul_bytes, 'ul')
+                    for _ in range(n_cav)
+                ]
+                ul_ms = max(ul_samples) if ul_samples else 0.0
             if _rep is not None:
                 ul_ms = float(_rep.get("ul_ms", ul_ms))
             service_ms = self._composed_extra_ms(frame_idx, objects, ul_ms, replay=_rep)
@@ -826,6 +849,9 @@ class PredictionLateFusionEdge(AB3DMOTStateTransferMixin, _BaseEdgeManager):
             service_ms = self._composed_extra_ms(frame_idx, objects, 0.0, replay=_rep)
             arrival += int(math.ceil(service_ms / self._sim_dt_ms))
         self._after_uplink_collect(objects, beacons, frame_idx)
+        if self._rx is not None and not self._occupancy.enabled:
+            self._edge_done_ms[int(frame_idx)] = frame_idx * self._sim_dt_ms + (
+                ul_ms + extra_ms if self._lut_sampler is not None else service_ms)
         if self._occupancy.enabled:
             self._occupancy_push(frame_idx, net_arrival, (objects, beacons), service_ms)
         else:
@@ -844,8 +870,55 @@ class PredictionLateFusionEdge(AB3DMOTStateTransferMixin, _BaseEdgeManager):
         if f is None:
             return
         self._occupancy.occupy(tick, self._last_composed_compute_ms)
+        if self._rx is not None:
+            self._edge_done_ms[int(f[0])] = tick * self._sim_dt_ms + service_ms
         self._jitter_buffer.push(
             f[0], tick + int(math.ceil(service_ms / self._sim_dt_ms)), f[1])
+
+    # ------------------------------------------------------------------
+    def _traces(self, n_ue, payload):
+        """The recorded live ns-3 run of the entry nearest to this sender count
+        and payload (radio=traces). One playback per entry and edge: the seed
+        is ECAV_RADIO_SEED or the repetition of the run's output directory,
+        and the edge's index, so the cells of a run do not share a playback."""
+        from ecav.core.application.edge.latency.ns3_trace_sampler import (
+            Ns3TraceSampler, load_traces, nearest_entry)
+        entry = nearest_entry(load_traces().keys(), max(1, int(n_ue)), int(payload))
+        sm = self._trace_samplers.get(entry)
+        if sm is None:
+            import re as _re, sys as _sys
+            _m = _re.search(r"_rep_(\d+)", " ".join(_sys.argv))
+            _seed = int(os.environ.get("ECAV_RADIO_SEED", _m.group(1) if _m else "0"))
+            _edge = int(os.environ.get("ECAV_EDGE_INDEX", "0"))
+            sm = Ns3TraceSampler(entry[0], entry[1], seed=_seed * 1000 + _edge)
+            self._trace_samplers[entry] = sm
+            print(f"[LateFusion Edge] radio traces: entry {sm.entry}, recorded run {sm.run_seed}, "
+                  f"start step {sm.offset}, seed {_seed}, edge {_edge}", flush=True)
+        return sm
+
+    def _rx_publish(self, tick, slot, pickled, preds):
+        """radio=traces: send this publish to the vehicle in slot."""
+        src = getattr(self, "_latest_source_tick", None)
+        done_ms = self._edge_done_ms.get(int(src), tick * self._sim_dt_ms) if src is not None else tick * self._sim_dt_ms
+        n_lut = int(self._lut_n) if self._lut_n else max(1, len(self.vehicle_manager_list))
+        payload = self._dl_bytes_by_src.get(int(src), _LF_BEACON_BYTES) if src is not None else _LF_BEACON_BYTES
+        self._rx.publish(tick, slot, done_ms, self._traces(n_lut, payload), (pickled, preds))
+
+    def _rx_deliver(self, tick, serialized_preds):
+        """radio=traces: hand every vehicle the newest publish that has reached
+        it by this step. A vehicle without an arrival keeps what it holds."""
+        for index, vm in enumerate(self.vehicle_manager_list):
+            item = self._rx.due(tick, index)
+            if item is None:
+                continue
+            pickled, preds = item
+            if pickled is not None:
+                serialized_preds.all_object_buffers.append(ecloud.ObjectBuffer(
+                    vehicle_id=index, pickled_edge_predictions=pickled))
+            vm.agent.edge_predictions = list(preds)
+        for old in [k for k in self._edge_done_ms if tick - k > 400]:
+            del self._edge_done_ms[old]
+            self._dl_bytes_by_src.pop(old, None)
 
     # ------------------------------------------------------------------
     def _composed_extra_ms(self, frame_idx, objects, ul_ms, replay=None):
@@ -1076,11 +1149,14 @@ class PredictionLateFusionEdge(AB3DMOTStateTransferMixin, _BaseEdgeManager):
             # the actors still run the tick: each vehicle plans on the
             # forecasts it holds and each RSU refreshes its detections.
             if not new_frames:
+                _none = ecloud.EdgeObjects()
+                if self._rx is not None:
+                    self._rx_deliver(tick, _none)   # earlier publishes still in transit
                 if not self.run_distributed:
                     self._advance_actors(tick)
                 frame.set_counts(num_agents=num_agents, num_detections=0,
                                  num_tracks=0, num_predictions=0)
-                return ecloud.EdgeObjects()
+                return _none
 
             # ===== 2. convert to trajectories & predict ===================
             with frame.time("detection"):
@@ -1513,7 +1589,9 @@ class PredictionLateFusionEdge(AB3DMOTStateTransferMixin, _BaseEdgeManager):
                         ego_preds = preds
                         ego_pickled = pickled_fresh
 
-                    if random.random()*100 < self.downlink_pl:
+                    if self._rx is not None:
+                        self._rx_publish(tick, index, ego_pickled, ego_preds)
+                    elif random.random()*100 < self.downlink_pl:
                         vm.agent.edge_predictions.clear()
                     elif is_contended:
                         # stale: use previous tick's predictions
@@ -1542,6 +1620,8 @@ class PredictionLateFusionEdge(AB3DMOTStateTransferMixin, _BaseEdgeManager):
                     self._prev_per_vehicle_preds[index] = ego_preds.copy()
 
                 self._prev_pickled_preds = pickled_fresh
+                if self._rx is not None:
+                    self._rx_deliver(tick, serialized_preds)
 
                 # log and record contention
                 if contended_ids:
@@ -2160,6 +2240,12 @@ class PredictionLateFusionEdge(AB3DMOTStateTransferMixin, _BaseEdgeManager):
             }
         if getattr(self, '_occupancy', None) is not None and self._occupancy.enabled:
             metrics['service_occupancy'] = self._occupancy.metrics()
+        if getattr(self, '_rx', None) is not None:
+            metrics['radio_model'] = {
+                'model': 'traces',
+                'entries': {str(k): {'recorded_run': v.run_seed, 'offset': int(v.offset)}
+                            for k, v in self._trace_samplers.items()},
+                **self._rx.metrics()}
         metrics.update(self._get_contract_metrics())
         self.mac_model.metrics.finalize()
         metrics['mac'] = self.mac_model.metrics.get_summary()
