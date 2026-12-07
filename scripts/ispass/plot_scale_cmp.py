@@ -56,11 +56,12 @@ plt.rcParams.update({"font.size": 7, "axes.labelsize": 7, "xtick.labelsize": 7, 
                      "grid.color": "#e3e3e3", "grid.linewidth": 0.4, "lines.linewidth": 1.0, "lines.markersize": 3,
                      "xtick.major.width": 0.5, "ytick.major.width": 0.5, "pdf.fonttype": 42})
 # Linear axes on both sides (Tyler, Nov 29: a logarithmic time per tick reads oddly). Linear growth is a straight line.
-# Each panel has its own ranges: 1,024 vehicles and 16 s without perception, 128 vehicles (512 with the four-GPU
-# series) and 30 s with perception.
+# Both panels share the y range, 0 to 30 s (review comment of Dec 7 in the caption: use the same y axis scale; before,
+# the panel without perception ended at 16 s). Each panel has its own x range: 1,024 vehicles without perception,
+# 128 vehicles (512 with the four-GPU series) with perception.
 # five legend entries take three rows: the figure is 0.06 in taller with them and the axes keep their height
-fig, axs = plt.subplots(1, 2, figsize=(3.45, 1.56 if FOUR_GPU else 1.5))
-for ax, data, ttl, top, step, xmax, xt in zip(axs, (OFF, ON), ("without perception", "cameras and LiDAR"), (16, 30), (5, 10),
+fig, axs = plt.subplots(1, 2, figsize=(3.45, 1.56 if FOUR_GPU else 1.5), sharey=True)
+for ax, data, ttl, top, step, xmax, xt in zip(axs, (OFF, ON), ("without perception", "cameras and LiDAR"), (30, 30), (10, 10),
                                               (1080, 540 if FOUR_GPU else 136),
                                               ([0, 256, 512, 1024], [0, 128, 256, 512] if FOUR_GPU else [0, 32, 64, 128])):
     for k, (x, y) in data.items():
@@ -76,6 +77,6 @@ for a in axs:                      # the four-GPU series exists in the right pan
 fig.legend(list(hl.values()), list(hl.keys()), loc="upper center", ncol=2 if FOUR_GPU else 3, frameon=False,
            bbox_to_anchor=(0.54, 1.02 if FOUR_GPU else 1.01), columnspacing=1.0, handlelength=1.8, handletextpad=0.4,
            labelspacing=0.2)
-fig.subplots_adjust(left=0.105, right=0.99, bottom=0.2115 if FOUR_GPU else 0.22, top=0.654 if FOUR_GPU else 0.76, wspace=0.2)
+fig.subplots_adjust(left=0.105, right=0.985, bottom=0.2115 if FOUR_GPU else 0.22, top=0.654 if FOUR_GPU else 0.76, wspace=0.13)
 out = os.path.join(ROOT, "paper_ispass", "fig_scale_cmp.pdf" if FOUR_GPU else "fig_scale_cmp_1gpu.pdf")
 fig.savefig(out); print("wrote", out)
