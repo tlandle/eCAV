@@ -296,8 +296,12 @@ class WorldFusionEdge(AB3DMOTStateTransferMixin, _BaseEdgeManager):
         #   msg_b=<int>       uplink and downlink message size for either model,
         #     in place of the feature tensor's size and the serialized size of
         #     the predictions (the tables' feature cell is 16896 B).
-        #   live_idx=<int>    radio=live only: the sender slot of the managed
-        #     CAV among the lut_n senders (default 0).
+        #   live_idx=<int>    radio=live and radio=traces: the sender slot of
+        #     the managed CAV among the lut_n senders (default 0).
+        #   radio=traces      recorded live ns-3 runs are played back per step
+        #     and per sender slot (latency/ns3_trace_sampler.py), so a slot
+        #     keeps the service the live scheduler gave it and losses keep
+        #     their run lengths. No ns-3 process runs.
         self._radio_model = str(cfg.get("radio", "table")).lower()
         self._live_idx = int(cfg.get("live_idx", 0) or 0)
         self._lut_loss = str(cfg.get("lut_loss", "false")).lower() in ("true", "1", "on", "yes")
@@ -560,7 +564,7 @@ class WorldFusionEdge(AB3DMOTStateTransferMixin, _BaseEdgeManager):
                     ul_bytes = self._dl_bytes_override
                 _ul_ok = True
                 self._radio_drops["ul_sent"] += 1
-                if self._radio_model == "live":
+                if self._radio_model in ("live", "traces"):
                     # As the table path: the edge waits for the slowest sender.
                     # The frame is lost when the managed CAV's uplink is lost.
                     ul_ms, _ul_ok = self._live_radio(n_cav).uplink(
@@ -611,7 +615,18 @@ class WorldFusionEdge(AB3DMOTStateTransferMixin, _BaseEdgeManager):
 
     def _live_radio(self, n_ue):
         """The live ns-3 radio of this edge (radio_model=live), started on
-        first use with the gNB at the first RSU."""
+        first use with the gNB at the first RSU, or the playback of recorded
+        live runs (radio_model=traces)."""
+        if self._radio_live is None and self._radio_model == "traces":
+            from ecav.core.application.edge.latency.ns3_trace_sampler import Ns3TraceSampler
+            import re as _re, sys as _sys
+            _m = _re.search(r"_rep_(\d+)", " ".join(_sys.argv))
+            _seed = int(os.environ.get("ECAV_RADIO_SEED", _m.group(1) if _m else "0"))
+            self._radio_live = Ns3TraceSampler(n_ue, self._dl_bytes_override or 16896, seed=_seed,
+                                               managed_index=self._live_idx)
+            print(f"[WorldFusion Edge] radio traces: entry {self._radio_live.entry}, recorded run "
+                  f"{self._radio_live.run_seed}, start step {self._radio_live.offset}, managed CAV in slot "
+                  f"{self._radio_live.managed_index}, seed {_seed}")
         if self._radio_live is None:
             import atexit
             from ecav.core.application.edge.latency.ns3_live_sampler import Ns3LiveSampler
@@ -1022,7 +1037,7 @@ class WorldFusionEdge(AB3DMOTStateTransferMixin, _BaseEdgeManager):
                     if self._dl_bytes_override:
                         dl_bytes = self._dl_bytes_override
                     self._radio_drops["dl_sent"] += 1
-                    if self._radio_model == "live":
+                    if self._radio_model in ("live", "traces"):
                         dl_ms, _dl_ok = self._live_radio(n_cav_for_dl).downlink(
                             tick, self._managed_xy(),
                             getattr(self, '_last_ul_bytes', 16896))

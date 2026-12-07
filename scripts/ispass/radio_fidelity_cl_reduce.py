@@ -21,9 +21,10 @@ ORDER = ["table", "table_loss", "live"]
 
 
 def model_of(kv):
-    if str(kv.get("radio", "table")).lower() == "live":
+    rm = str(kv.get("radio", "table")).lower()
+    if rm in ("live", "traces"):                # traces: recorded live runs played back per sender slot
         k = int(kv.get("live_idx", 0) or 0)     # sender slot of the connected vehicle
-        return "live" if k == 0 else f"live:{k}"
+        return rm if k == 0 else f"{rm}:{k}"
     return "table_loss" if str(kv.get("lut_loss", "false")).lower() in ("true", "1") else "table"
 
 
