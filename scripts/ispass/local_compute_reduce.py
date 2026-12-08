@@ -71,7 +71,7 @@ def runs(cell_dir):
         post = [v for s_, _, _, v, _ in first if launch is None or s_ >= launch]
         met = json.load(open(os.path.join(rd, "simulation_metrics.json")))
         a = [x for v in ages.values() for x in v]; c = [x for v in comp.values() for x in v]
-        out[k] = dict(run=k, lead=float(ml.group(1)) if ml else None, launch=launch, brake_start_s=brake, collided=int(met.get("collision_count", 0) > 0),
+        out[k] = dict(run=k, lead=float(ml.group(1)) if ml else None, launch=launch, brake_start_s=brake, collided=int(met.get("focal_collisions", met.get("collision_count", 0)) > 0),
                       config=met.get("config_local_compute"), age_min=min(a) if a else None, age_mean=float(np.mean(a)) if a else None, age_max=max(a) if a else None,
                       compute_ms_mean=float(np.mean(c)) if c else None, compute_ms_p95=float(np.percentile(c, 95)) if c else None,
                       compute_ms_max=max(c) if c else None, calls=len(c), trace=first, error=("Traceback" in log),

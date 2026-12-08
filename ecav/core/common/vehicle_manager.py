@@ -773,9 +773,9 @@ class VehicleManager(object):
             _vis, lc_src, lc_new = lc.visible(_tick)
             objects = ({k: list(v) for k, v in _vis.items()} if _vis is not None
                        else {'vehicles': [], 'traffic_lights': []})
-            print("[LOCAL COMPUTE] v=%s tick=%d compute_ms=%.1f due=%s visible_source=%s new=%d age_ticks=%s vehicles=%d"
-                  % (self.vid, _tick, lc.invocations[-1][1] if (_due is not None) else -1.0, _due, lc_src, int(lc_new),
-                     (_tick - lc_src) if lc_src is not None else None, len(objects.get('vehicles', []))), flush=True)
+            logger.info("[LOCAL COMPUTE] v=%s tick=%d compute_ms=%.1f due=%s visible_source=%s new=%d age_ticks=%s vehicles=%d",
+                        self.vid, _tick, lc.invocations[-1][1] if (_due is not None) else -1.0, _due, lc_src, int(lc_new),
+                        (_tick - lc_src) if lc_src is not None else None, len(objects.get('vehicles', [])))
         print(f"[VehicleManager update_info] localize={t_localize_ms:.0f}ms | "
               f"detect={t_detect_ms:.0f}ms | "
               f"total={t_localize_ms + t_detect_ms:.0f}ms", flush=True)
