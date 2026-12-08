@@ -16,6 +16,7 @@
 #   STAMP=ispass_col1 scripts/ispass/column_sweep.sh gate          # GATE_REPS runs per cell (default 1)
 #   STAMP=ispass_col1 REPS=20 scripts/ispass/column_sweep.sh full
 #   env: BG  TAIL_Y  NS="1 2 4 8 16"  ARMS="gt_vis onboard"  REPS  GATE_REPS  LIDAR_NOISE  SPEED  EGO_Y  MAX_STEP  TTA  CARLA_PORT
+#   LOCAL_COMPUTE=<ms>|measured: local computation timing of every vehicle's perception (test_runner --local-compute)
 set -u
 STAGE="${1:?gate|full}"
 cd "$(dirname "$0")/../.."
@@ -50,7 +51,7 @@ SCEN="${SCEN:-scp_column}"; DRIVE_DIST="${DRIVE_DIST:-340}"
 # LOSS, LATENCY: packet loss in percent and delay in ms of the edge link. LOSS=100 (default) is no sharing. With LOSS=0
 #      the roadside units share their tracks with the vehicle after LATENCY ms. Use one STAMP per LATENCY.
 OCCLUDERS="${OCCLUDERS:-0}"; LOSS="${LOSS:-100}"; LATENCY="${LATENCY:-0}"
-rig_args() { [[ -n "${LIDAR_Z:-}" ]] && echo -n "--lidar-z $LIDAR_Z "; [[ -n "${REAR_CAM_X:-}" ]] && echo -n "--rear-camera-x $REAR_CAM_X "; [[ -n "$GAP_JITTER" ]] && echo -n "--spawn-gap-jitter $GAP_JITTER "; [[ -n "$FOV" ]] && echo -n "--camera-fov $FOV "; [[ -n "${CAM_RES:-}" ]] && echo -n "--camera-resolution $CAM_RES "; [[ -n "${LIDAR_DROPOFF:-}" ]] && echo -n "--lidar-dropoff $LIDAR_DROPOFF "; [[ -n "${TM:-}" ]] && echo -n "--tm-traffic $TM --tm-exclude ${TM_EXCLUDE:-tesla} "; [[ -n "${TM_KEEP_OUT:-}" ]] && echo -n "--tm-keep-out $TM_KEEP_OUT "; [[ -n "${DET_SIZE:-}" ]] && echo -n "--detector-input-size $DET_SIZE "; [[ "$GT_CAM" == 1 && "$1" != onboard && "$1" != gt_all ]] && echo -n "--gt-camera-coverage"; }
+rig_args() { [[ -n "${LIDAR_Z:-}" ]] && echo -n "--lidar-z $LIDAR_Z "; [[ -n "${REAR_CAM_X:-}" ]] && echo -n "--rear-camera-x $REAR_CAM_X "; [[ -n "$GAP_JITTER" ]] && echo -n "--spawn-gap-jitter $GAP_JITTER "; [[ -n "$FOV" ]] && echo -n "--camera-fov $FOV "; [[ -n "${CAM_RES:-}" ]] && echo -n "--camera-resolution $CAM_RES "; [[ -n "${LOCAL_COMPUTE:-}" ]] && echo -n "--local-compute $LOCAL_COMPUTE "; [[ -n "${LIDAR_DROPOFF:-}" ]] && echo -n "--lidar-dropoff $LIDAR_DROPOFF "; [[ -n "${TM:-}" ]] && echo -n "--tm-traffic $TM --tm-exclude ${TM_EXCLUDE:-tesla} "; [[ -n "${TM_KEEP_OUT:-}" ]] && echo -n "--tm-keep-out $TM_KEEP_OUT "; [[ -n "${DET_SIZE:-}" ]] && echo -n "--detector-input-size $DET_SIZE "; [[ "$GT_CAM" == 1 && "$1" != onboard && "$1" != gt_all ]] && echo -n "--gt-camera-coverage"; }
 # LEAD_JITTER=<s>: with SYNC_LAUNCH, the lead of each repetition is drawn within plus or minus this value (seeded).
 launch_env() { if [[ -n "$SYNC_LAUNCH" ]]; then echo "CROSS_TRIGGER_TTA=$SPEED:0 CROSS_SYNC_LAUNCH=$TTA:$SYNC_LAUNCH CROSS_SYNC_JITTER=${LEAD_JITTER:-0}"; else echo "CROSS_TRIGGER_TTA=$SPEED:$TTA"; fi; }
 arm_args() { case "$1" in

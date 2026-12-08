@@ -484,6 +484,21 @@ class VehicleManager(object):
                 debug_helper=self.client_metrics)
         logger.debug("PerceptionManager created")
 
+        # Local computation timing (sensing.perception.local_compute, ecav/core/common/local_compute.py).
+        # Unset: perception completes within its tick, as before.
+        self._local_compute = None
+        self._lc_predictions = []
+        _lc_cfg = percep_cfg.get('local_compute', None) if hasattr(percep_cfg, 'get') else None
+        if _lc_cfg:
+            from ecav.core.common.local_compute import LocalCompute
+            self._local_compute = LocalCompute(_lc_cfg, dt_ms=float(_lc_cfg.get('dt_ms', 50.0)))
+            if self._local_compute.gate.enabled:
+                # the vehicle-side tracker and predictor take one detection set per tick; with occupancy the
+                # sets come at irregular strides, which they do not handle yet
+                raise NotImplementedError("local_compute.occupancy is not supported by the vehicle-side tracker; set occupancy: false")
+            logger.info("[LOCAL COMPUTE] vehicle %s: delay %s, fixed_ms %.1f", self.vid, self._local_compute.mode,
+                        self._local_compute.fixed_ms)
+
         # map manager
         self.map_manager = MapManager(self.vehicle,
                                       self.carla_map,
@@ -736,8 +751,31 @@ class VehicleManager(object):
 
         # object detection
         start_time = time.time()
-        objects = self.perception_manager.detect(ego_pos)
-        t_detect_ms = (time.time() - start_time) * 1000
+        lc = self._local_compute
+        lc_new, lc_src = True, int(self.step_id or 0)
+        if lc is None:
+            objects = self.perception_manager.detect(ego_pos)
+            t_detect_ms = (time.time() - start_time) * 1000
+        else:
+            # Local computation timing: the detections of the frames of this tick become visible to the tracker
+            # and the planner at the first tick at or after the end of their processing. Until then the vehicle
+            # keeps the newest result it has (local_compute.py).
+            _tick = int(self.step_id or 0)
+            t_detect_ms = 0.0
+            _due = None
+            if lc.admit(_tick):
+                _objs = self.perception_manager.detect(ego_pos)
+                t_detect_ms = (time.time() - start_time) * 1000
+                _wait = float(getattr(self.perception_manager, 'sync_wait_ms', 0.0) or 0.0)
+                _due = lc.submit(_tick, _objs, t_detect_ms - _wait)
+            else:
+                self.perception_manager.ego_pos = ego_pos
+            _vis, lc_src, lc_new = lc.visible(_tick)
+            objects = ({k: list(v) for k, v in _vis.items()} if _vis is not None
+                       else {'vehicles': [], 'traffic_lights': []})
+            print("[LOCAL COMPUTE] v=%s tick=%d compute_ms=%.1f due=%s visible_source=%s new=%d age_ticks=%s vehicles=%d"
+                  % (self.vid, _tick, lc.invocations[-1][1] if (_due is not None) else -1.0, _due, lc_src, int(lc_new),
+                     (_tick - lc_src) if lc_src is not None else None, len(objects.get('vehicles', []))), flush=True)
         print(f"[VehicleManager update_info] localize={t_localize_ms:.0f}ms | "
               f"detect={t_detect_ms:.0f}ms | "
               f"total={t_localize_ms + t_detect_ms:.0f}ms", flush=True)
@@ -789,14 +827,28 @@ class VehicleManager(object):
         # self.edge_objects). Its output is the local-prediction list the
         # planner uses when edge_predictions is empty or stale.
         try:
-            ab3d_dets = vehicles_to_ab3dmot_dets(
-                objects.get('vehicles', []),
-                frame_idx=self.step_id or 0,
-                guid_provider=_next_vehicle_guid,
-            )
-            self.agent.local_predictions = self.local_tracker.process_detections(
-                ab3d_dets, tick=self.step_id or 0,
-            )
+            if lc is None:
+                ab3d_dets = vehicles_to_ab3dmot_dets(
+                    objects.get('vehicles', []),
+                    frame_idx=self.step_id or 0,
+                    guid_provider=_next_vehicle_guid,
+                )
+                self.agent.local_predictions = self.local_tracker.process_detections(
+                    ab3d_dets, tick=self.step_id or 0,
+                )
+            else:
+                # the tracker takes a result once, at the tick it becomes visible, with the tick of its frames.
+                # The forecasts are then re-indexed by their age, as edge forecasts are (forecast_age.py).
+                if lc_new and lc_src is not None:
+                    ab3d_dets = vehicles_to_ab3dmot_dets(
+                        objects.get('vehicles', []),
+                        frame_idx=lc_src,
+                        guid_provider=_next_vehicle_guid,
+                    )
+                    self._lc_predictions = self.local_tracker.process_detections(ab3d_dets, tick=lc_src)
+                from ecav.core.plan.forecast_age import reindex_forecast_by_age
+                self.agent.local_predictions = [reindex_forecast_by_age(p, int(self.step_id or 0))
+                                                for p in (self._lc_predictions or [])]
         except Exception:
             logger.exception("Vehicle-side tracker step failed; "
                              "planner will see empty local predictions")

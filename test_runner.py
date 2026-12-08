@@ -142,6 +142,11 @@ ap.add_argument("--camera-resolution", type=int, nargs=2, default=None, metavar=
                 help="Image size in pixels of every vehicle camera (perception.camera.image_width and image_height). "
                      "Unset: the scenario file's size. Recorded as config_camera_resolution; not part of the run "
                      "directory name.")
+ap.add_argument("--local-compute", default=None, metavar="MS|measured",
+                help="Local computation timing of every vehicle's perception (ecav/core/common/local_compute.py): the detections "
+                     "of a frame become visible to the tracker and the planner after this many milliseconds, rounded up to "
+                     "the step, or after the measured processing time of each call (measured). Unset: within the tick. "
+                     "Recorded as config_local_compute; not part of the run directory, so use one stamp per value.")
 ap.add_argument("--detector-input-size", type=int, default=None,
                 help="Input size in pixels (long side) of the YOLOv5 detector (ml_manager.yolo_input_size). Unset: "
                      "the model's default of 640. Recorded as config_detector_input_size; not part of the run "
@@ -649,6 +654,15 @@ def patch_yaml(d, latency_ms, speed_kmh, packet_loss, anchoring,
         d.setdefault("ml_manager", {})["yolo_input_size"] = int(args.detector_input_size)
         print(f"    detector input size {args.detector_input_size}")
 
+    if args.local_compute is not None:
+        lc = ({"delay": "measured", "occupancy": False} if str(args.local_compute).lower() == "measured"
+              else {"delay": "fixed", "fixed_ms": float(args.local_compute), "occupancy": False})
+        n_lc = 0
+        for edge in d.get("scenario", {}).get("edge_list", []):
+            for veh in edge.get("vehicles", []):
+                veh.setdefault("sensing", {}).setdefault("perception", {})["local_compute"] = dict(lc); n_lc += 1
+        print(f"    local computation timing {lc} on {n_lc} vehicles")
+
     if args.local_prediction_steps is not None:
         for edge in d.get("scenario", {}).get("edge_list", []):
             for veh in edge.get("vehicles", []):
@@ -916,6 +930,7 @@ def run_once(baseline, anchoring, lat_ms, spd_kmh, loss, gps_noise, gps_dropout,
     if args.camera_resolution is not None: metrics["config_camera_resolution"] = list(args.camera_resolution)
     if args.lidar_dropoff is not None: metrics["config_lidar_dropoff"] = list(args.lidar_dropoff)
     if args.detector_input_size is not None: metrics["config_detector_input_size"] = args.detector_input_size
+    if args.local_compute is not None: metrics["config_local_compute"] = args.local_compute
     if args.spawn_gap_jitter: metrics["config_spawn_gap_jitter"] = args.spawn_gap_jitter
     if args.gt_camera_coverage: metrics["config_gt_camera_coverage"] = True
     if args.perception_noise is not None: metrics["config_perception_noise"] = list(args.perception_noise)
