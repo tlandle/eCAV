@@ -1,0 +1,30 @@
+# Camera scaling benchmark, Dec 7 2026, one RTX 3080 Ti, CARLA 0.9.15, Town06, static cameras, synchronous 50 ms step
+# scripts/ispass/camera_scaling_bench.sh single | multi <k> [server flags], RES="w h"
+single  N    4  tick()     0.6 ms | after the tick: first    28.8 median    56.2 last    69.7 ms | 17.41 ms per camera | creation-order rank correlation 1.00
+single  N    8  tick()     0.7 ms | after the tick: first    16.8 median    63.6 last    97.9 ms | 12.24 ms per camera | creation-order rank correlation 1.00
+single  N   16  tick()     0.8 ms | after the tick: first    17.8 median   109.1 last   162.2 ms | 10.14 ms per camera | creation-order rank correlation 1.00
+single  N   32  tick()     0.8 ms | after the tick: first    19.0 median   185.0 last   342.1 ms | 10.69 ms per camera | creation-order rank correlation 1.00
+single  N   64  tick()    18.1 ms | after the tick: first    19.2 median   354.4 last   680.6 ms | 10.63 ms per camera | creation-order rank correlation 1.00
+---
+secondary 127.0.0.1:3000: fixed_delta_seconds 0.05
+multi1  N    4  tick()     0.7 ms | after the tick: first    44.4 median    72.3 last    85.6 ms | 21.41 ms per camera | creation-order rank correlation 1.00
+multi1  N    8  tick()     0.7 ms | after the tick: first    14.3 median    64.2 last   100.2 ms | 12.53 ms per camera | creation-order rank correlation 1.00
+multi1  N   16  tick()     0.7 ms | after the tick: first    15.0 median   107.2 last   162.0 ms | 10.12 ms per camera | creation-order rank correlation 1.00
+multi1  N   32  tick()     0.8 ms | after the tick: first    15.3 median   172.0 last   318.4 ms |  9.95 ms per camera | creation-order rank correlation 1.00
+multi1  N   64  tick()     1.1 ms | after the tick: first    28.9 median   340.6 last   649.6 ms | 10.15 ms per camera | creation-order rank correlation 1.00
+--- two secondaries on one GPU
+secondary 127.0.0.1:3010: fixed_delta_seconds 0.05
+multi2  N   16  tick()     1.6 ms | after the tick: first   954.3 median  1792.8 last  2549.3 ms | 159.33 ms per camera | creation-order rank correlation 0.46
+multi2  N   32  tick()     1.6 ms | after the tick: first  1169.9 median  2838.2 last  4427.7 ms | 138.37 ms per camera | creation-order rank correlation 0.96
+multi2  N   64  tick()     1.4 ms | after the tick: first  2762.6 median  6104.8 last  9606.4 ms | 150.10 ms per camera | creation-order rank correlation 0.99
+--- four secondaries on one GPU
+--- single, 320x240
+single  N   16  tick()     0.6 ms | after the tick: first    17.6 median   103.4 last   154.8 ms |  9.68 ms per camera | creation-order rank correlation 1.00
+single  N   64  tick()    11.4 ms | after the tick: first    15.6 median   309.0 last   595.4 ms |  9.30 ms per camera | creation-order rank correlation 1.00
+--- single, 1280x960
+single  N   32  tick()     0.9 ms | after the tick: first    21.3 median   214.8 last   393.3 ms | 12.29 ms per camera | creation-order rank correlation 1.00
+--- single, low quality
+single -quality-level=Low N   16  tick()     0.7 ms | after the tick: first    20.2 median   114.6 last   160.9 ms | 10.05 ms per camera | creation-order rank correlation 1.00
+single -quality-level=Low N   64  tick()    11.3 ms | after the tick: first    15.7 median   281.1 last   534.7 ms |  8.35 ms per camera | creation-order rank correlation 1.00
+
+# four secondaries on the 12 GB GPU delivered no frames (run aborted)

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Repeats of one seed with camera and LiDAR perception: what differs between the runs.
 
-    python scripts/ispass/repeat_set_reduce.py --root <checkout>/experiment_results/scp_colu60 --glob 'ispass_rpt*_onboard_n1' [--json out.json]
+    python scripts/ispass/repeat_set_reduce.py --root <checkout>/experiment_results/scp_colu60 --glob 'ispass_rpt*_onboard_n1' [--run 2] [--json out.json]
 
-Every stamp holds repetition 1 of one cell, run with SENSOR_FRAME_TRACE=1 and COLUMN_TRACE=1 (column_sweep.sh).
+Every stamp holds the same repetition (--run, default 1) of one cell, run with SENSOR_FRAME_TRACE=1 and COLUMN_TRACE=1 (column_sweep.sh).
 Sensor data, per detector call in order (the [SENSOR-TRACE] line: simulator frame and digest of each camera image, of
 the LiDAR sweep, and of the detector's boxes), every run against the first:
   current       all five sensor frames are of the simulator frame of the call
@@ -28,8 +28,8 @@ PAT = re.compile(r"\[SENSOR-TRACE\] id=(\S+) world_frame=(\d+) cams=(\[.*?\]) li
 DT = 0.05
 
 
-def load(stamp_dir):
-    f = glob.glob(os.path.join(stamp_dir, "**", "run_1", "runner_stdout.txt"), recursive=True)
+def load(stamp_dir, run=1):
+    f = glob.glob(os.path.join(stamp_dir, "**", "run_%d" % run, "runner_stdout.txt"), recursive=True)
     if not f:
         return None
     rd = os.path.dirname(f[0])
@@ -70,9 +70,10 @@ def main():
     ap.add_argument("--root", required=True)
     ap.add_argument("--glob", required=True)
     ap.add_argument("--json", default=None)
+    ap.add_argument("--run", type=int, default=1, help="repetition of every stamp to compare (default 1)")
     a = ap.parse_args()
     stamps = sorted(glob.glob(os.path.join(a.root, a.glob)))
-    runs = [(os.path.basename(s), load(s)) for s in stamps]
+    runs = [(os.path.basename(s), load(s, a.run)) for s in stamps]
     runs = [(n, r) for n, r in runs if r is not None]
     ref_name, ref = runs[0]
     npos = len(ref["trace"])
