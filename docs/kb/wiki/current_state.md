@@ -11363,3 +11363,29 @@ So the ground-truth path is equivalent in the two harnesses and the camera and L
 **Tools.** dense_wt/tmp/dense_az4.sh: one cell with sensors on the four hosts (not used yet). dense_wt/tmp/dense_a10_valid4.sh: runs with the corrected service, then the 32-vehicle ground-truth arms with the start-speed fix (dnh). Cost guard for the A10 moved to 13:30 (PID 1411029).
 
 **Hosts at 2026-12-08 11:27.** A10: last run of validation set 4. atlas: free. cetus: repeat set. The other nine VMs deallocated.
+
+## 2026-12-08 12:27 EST: block 67, why the camera arm brakes later under the distributed launcher (frame compression), 32 vehicles not valid yet, full sequential sets started
+
+**Cause of the later braking with the shared detection service: JPEG frames.** Camera and LiDAR, 8 vehicles, open junction, 600 ticks, A10 alone, leader's record of the first crossing car (per-call detection trace, PERC_TRACE=1 for the clients, scratchpad dec8/perc_first.py) and sustained brake onset after the car's launch:
+
+| Detection path | Frames to the detector | First detection | Detection flags of the first 12 calls in view | Detected calls between 60 and 15 m | Brake onset (ticks) |
+|---|---|---|---|---|---|
+| in process (sequential harness, ispass_dn4, dn5) | raw | call 159 at 46.3 m | 000111111111 | 68 of 77 | 42 to 45 (one run 57) |
+| service, JPEG quality 85, BGR to the model (dnvp, 5 runs) | 195 kB per request | | | | 59 to 62 |
+| service, JPEG 85, RGB (dnvq 2 runs, dnvr) | 195 kB | | | | 58, 61, 54 |
+| service, JPEG 85, RGB, car painted as in the sequential harness (dnvs 3 runs, dnvt) | 195 kB | call 161 at 44.0 m | 000001001100 | 20 of 34 | 57, 59, 56 |
+| service, JPEG quality 100, RGB, same paint (dnvu) | 865 kB | call 158 at 47.1 m | 001011011101 | 25 of 34 | 54 |
+| service, PNG (lossless), RGB, same paint (dnvw) | 1,544 kB | call 159 at 46.1 m | 000111111111 | 30 of 36 | 41 |
+
+With lossless frames the service reproduces the in-process detector call for call, and the brake onset returns to the sequential value. JPEG at quality 85 makes the detection of the car intermittent between 46 and 30 m, so the track and the brake come about 0.8 s later at 56 km/h. The colour order (fixed, see block 66) and the car's paint contribute a few ticks at most. Tick time at 8 vehicles on one host: 607 ms with PNG against 510 to 570 ms with JPEG 85.
+Car paint: the scenario runner draws the colour of the scenario file's car from the recommended list (137,0,0 in every run, seeded), the crossing-car stream spawns with the blueprint default (17,37,103). cross_stream.py now logs the colour of each car and takes CROSS_STREAM_COLOR for the cars it spawns (dense-scale 70df9b56, f6d2879b). In the sequential harness car 0 is red and the later cars are blue.
+Client options (dense-scale 9960516f, 7ebe8251): ECAV_YOLO_JPEG_QUALITY (default 85), ECAV_YOLO_FRAME_FORMAT=png. Helper options in dense_wt/tmp/dense_az.sh: ORCH_EXTRA, CLIENT_EXTRA.
+Consequences. (1) Behavioural runs under the distributed launcher need lossless frames to match the sequential harness and the detection pipeline validated in the paper's Section V-A. (2) The scale series of the paper ran with JPEG 85 and BGR order: their tick times are measurements of that configuration, and detection in them is weaker than in the validated pipeline. (3) The effect itself (compression of the frames sent to a shared detection service delays braking by 0.8 s) is a system-level result that the paper could report. All three are Tyler's decisions. None of these commits is on develop or multiedge.
+
+**32 vehicles with the start-speed fix (dnh, A10 alone, ground-truth arms, occluded junction, 1,000 ticks).** The speed is held on 16 of 32 vehicles and no vehicle leaves the road. Unrestricted ground truth: 15 of 32 through, the second car touches vehicle 2 (creeping), two vehicles on the bend touch each other. Ground truth in sensor view: 23 of 32 through, first car hit, second car not launched. The 32-vehicle cell is not valid: the reference arm does not flow. 16 vehicles is the largest valid size today. Open at 32 and 64: the bend, the crossing-car schedule with four and eight cars, vehicles that drive on after their destination, the radio model of the fourth arm (radio=traces is not applied by the late-fusion edge of the column).
+
+**Full sequential sets started 12:26:40 on atlas (dense_wt 7ebe8251, dense_wt/tmp/dense_full_seq_atlas.sh, log dense_wt/logs/dense_full_seq_atlas.log).** Occluded junction, 16 vehicles (700 ticks, cars for vehicles 0 and 12) then 8 vehicles (600 ticks, cars for vehicles 0 and 7). Arms: unrestricted ground truth, ground truth in sensor view, camera and LiDAR (stamp ispass_dnf), camera and LiDAR with sharing through the edge (stamp ispass_dnfa). Ten repetitions, interleaved over the arms. About 45 minutes per repetition at 16 vehicles and 20 at 8, end near 23:30. No code edit in dense_wt until it ends.
+
+**Azure.** edge-server deallocated 12:25, guard stopped. All ten VMs deallocated. Shutdown schedules untouched.
+
+**Hosts at 2026-12-08 12:27.** atlas: dense full sequential sets. cetus: repeat set. Azure: off.
