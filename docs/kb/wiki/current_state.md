@@ -11148,3 +11148,22 @@ Probe c5_two_n32 (16 servers, two per GPU, 32 vehicles): tick 797 ms, wait 356 m
 **Series restarted 03:16:39 (`dec8/az_series8.sh`, log `dec8/series8.log`, launcher 6d3aa837).** 8 rendering servers, 4 replicas from GPU 4, 300 ticks, tags c6_sensor_n512, n256, n128, n32, n8, then c6_int_n512 to n8 (radio=traces, compute_delay=measured, service_occupancy=on). The chain deallocates the four hosts at its end, expected near 08:30. Cost guard moved from 08:30 to 09:45 (`dec8/az_guard_dec8c.sh`, the 08:30 guard stopped by PID). Shutdown schedules untouched. Client host root disks 1.8 and 2.1 GB free at the start, the series needs about 1.25 GB per host, a run starts only with 300 MB free.
 
 **Other hosts at 2026-12-08 03:18.** atlas: timing chain (lct_wt), dense trial queued behind it (dense_wt). cetus: timing chain, repeat set queued.
+
+## 2026-12-08 05:02 EST: block 59, first run of the eight-server series, measured processing-time cells complete on both GPUs
+
+**Series c6 (8 rendering servers, 4 detection replicas on GPUs 4 to 7, 300 ticks, started 03:16).** c6_sensor_n512: 300 ticks, mean 8,908 ms (p50 8,955, p99 9,601), 151,040 frame sets with 5 sensors and of the current tick, frame wait 7,223 ms (81.1%), world tick 283 ms (3.2%), inference call 114 ms, perception rest 500 ms, edge step 388 ms, detection handler 70 ms and round trip 100 ms, GPU peak 16.8 to 17.8 GB, all clients started after 867 s, first tick after 1,541 s. Against c3_sensor_n512 on four servers (11,845 ms) the tick is 24.8% shorter. Three clients logged the interpolation ValueError of collision_check.linear_interp_trajectory (the known planner exception at 512 vehicles, two clients in c4_int_n512). The remaining nine runs follow, chain deallocates at the end, cost guard at 09:45. Record script scratchpad dec8/record_c6.sh (tested on the 512 run, addresses scrubbed).
+
+**Local computation timing, measured cells (10 runs per cell, collided of 10; atlas RTX 4080 SUPER, cetus RTX 3080 Ti).** In these runs every frame is processed and its result reaches the tracker at the first tick at or after the measured duration of its detection call (test_runner --local-compute measured sets occupancy False, so no frame is skipped).
+
+| Speed | 640x480 untimed, atlas / cetus | 640x480 measured | 1280x960 untimed | 1280x960 measured |
+|---|---|---|---|---|
+| 56 km/h | 3 / 2 | 2 / 2 | 0 / 0 | 0 / 0 |
+| 65 km/h | 10 / 10 | 10 / 10 | 0 / 0 | 1 / 0 |
+| 77 km/h | 10 / 10 | 10 / 10 | 4 / 4 | 9 / 9 |
+
+Processing time per call: 21.4 to 21.7 ms (atlas) and 33.5 to 34.0 ms (cetus) at 640x480, age 1 tick. 60.8 to 60.9 ms (atlas, age 2.00 ticks) and 94.8 to 96.2 ms (cetus, age 2.10 to 2.19, max 3) at 1280x960. Brake start at 1280x960 on atlas shifts by a median of 0.10 s in the paired runs (0.05 s at 640x480). Distance at the first predicted collision at 77 km/h: 25.9 m untimed, 22.5 m measured (atlas). 26.9 m and 24.4 m (cetus). Fisher's exact test at 77 km/h: 4 of 10 against 9 of 10, p = 0.057 per GPU, 8 of 20 against 18 of 20, p = 0.002 over both. Reading: at 77 km/h the processing time of the higher resolution removes most of its benefit (640x480 collides in 10 of 10), at 56 and 65 km/h the benefit stays (1 collision in 40 runs).
+Fixed delays at 640x480 on atlas (complete): no count changes (block 58). Fixed delays at 1280x960 run on cetus (started 04:13), then the repeat set. Reductions: lct_wt/tmp/lc_full_atlas.json.
+
+**Paper, not edited yet.** Four active sentences say that onboard computation latency is not modeled (requirements.tex 101 to 104, design.tex 64 to 68, perception.tex 86 to 88, discussion.tex 45 to 46, all written Dec 7 for the reviews). Patch scratchpad dec8/p_timing.py: paragraph "Single vehicle, processing time" in Section VII-A and the four sentences. Trial build in a scratch copy: page 9 is full (55 and 56 lines), the passage with three wording trims is 9 lines over. Plan: one pass with the Section VI update when c6 ends (Figure 4 regenerated, Section VI text), and the page budget settled there.
+
+**Hosts.** Azure: c6 series, second run. atlas: timing chain ended 04:56:59, dense column trial started 04:57:00 (gt_vis, 8 vehicles, 2 runs first). cetus: fixed delays at 1280x960, then the repeat set.
