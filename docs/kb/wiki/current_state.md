@@ -11312,3 +11312,32 @@ Result age at the tracker: 1 tick at 50 ms, 2 ticks at 100 ms, 4 ticks at 200 ms
 **Process error.** dense_wt/tmp/dense_az.sh was edited (new mode run1p) while the first repetition of the validation set was executing it. The running shell continued in the changed file and executed a log collection and a stop of the detection replicas (none were running) before a syntax error. The run's logs are complete (same row counts as repetition 2), its directory holds one extra old replica log. Repetitions 2 to 5 ran the complete script. Rule, already standing: no edit of a helper while a chain calls it.
 
 **Running.** A10: dnvp_onboard_n8_rep_1 (camera and LiDAR, one detection replica, started 09:02). atlas: dense trial 5. cetus: repeat set.
+
+## 2026-12-08 09:56 EST: block 65, dense column trial 5 (occluded junction, 16 vehicles), camera and LiDAR and assistance arms under the distributed launcher
+
+**Trial 5 with trial 4 (atlas, sequential harness, occluded junction, 16 vehicles, 700 ticks, cars for vehicles 0 and 12, dense_wt 431893d1).**
+
+| Arm | Runs | Runs with a contact | Cars launched / hit | Vehicles in contact with a car / with the column / any | Through the junction in 700 ticks |
+|---|---|---|---|---|---|
+| unrestricted ground truth | 1 | 0 | 2 / 0 | 0 / 0 / 0 | 15 of 16 |
+| ground truth in sensor view | 3 | 3 | 6 / 3 | 6 / 8 / 10 of 48 | 41 of 48 (85%) |
+| camera and LiDAR | 3 | 3 | 4 / 2, two cars not launched (junction occupied) | 4 / 8 / 11 of 48 | 39 of 48 (81%) |
+| camera and LiDAR with sharing through the edge | 3 | 0 | 6 / 0 | 0 / 0 / 0 | 30 of 48 (62%) |
+
+In run 3 of the camera and LiDAR arm no vehicle touches a car and two vehicles touch inside the column. The occluded junction separates the arms: only unrestricted ground truth and sharing avoid the hidden car, and sharing costs throughput.
+
+**Distributed launcher, one host (A10), 8 vehicles, 600 ticks, open junction, cars for vehicles 0 and 7 (reducer with the scale layout, scratch copy).**
+
+| Arm | Runs | Cars launched / hit | Vehicles in contact with a car / with the column | Through | Tick mean |
+|---|---|---|---|---|---|
+| ground truth in sensor view (dnvc) | 5 | 10 / 1 | 1 / 0 | 40 of 40 | 87 to 90 ms |
+| camera and LiDAR (dnvp_onboard) | 5 | 10 / 10 | 10 / 26 | 40 of 40 | 508 to 570 ms |
+| camera and LiDAR with sharing (dnvp_assist, run 1) | 1 | 2 / 0 | 0 / 0 | 8 of 8 | 548 ms |
+| sharing with service occupancy (dnvp_assistt, run 1) | 1 | 2 / 0 | 0 / 0 | 8 of 8 | 591 ms |
+
+Against the sequential harness at the same repetition: camera and LiDAR, first car launched at tick 128 against 129, contact at tick 200 against 204, second car contact at 269 against 273. Assistance: leader crosses at tick 246 in both, lane-2 leader at 277 against 278, both cars cleared in both. The distributed camera and LiDAR runs have more vehicles in a contact inside the column (26 of 40 in 5 runs against 4 of 16 in the 2 sequential runs of trial 2). Leader at tick 200: y 124.7 to 125.0 at 6.7 to 7.9 m/s in the 5 distributed runs, (119.9 m, 2.6 m/s) and (123.8 m, 10.0 m/s) in the 2 sequential runs. Two sequential runs do not settle whether the harnesses differ here: sequential repetitions 3 to 5 with 600 ticks are needed.
+Fourth arm (edge options latency_distribution=fixed radio=traces compute_delay=measured service_occupancy=on through the generator's --edge-kv): service occupancy is active (600 inputs offered, 589 admitted, execution 14 ms). The report shows no radio traces and 0 ms uplink, so radio=traces is not applied by the late-fusion edge of the column. The modeled communication of this arm is open.
+
+**Patch ready, not applied (scratchpad dec8/p_dense_occl.py, tested on a scratch copy, compiles).** cross_stream.py: class Occluders (OCCLUDERS=1, the five parked trucks of scenario_3_occluded.xml spawned at the first tick by the process that runs the scale scenario), hook in scale_town06.py. gen_dense_scale.py: with --perception off the roadside units get perception off, and vehicles with active perception are refused. dense_reduce.py: --scale for the layout of the distributed launcher. Applied when the validation set on the A10 ends.
+
+**Hosts at 2026-12-08 09:56.** A10: validation set 2, last two assistance runs (cost guard at 11:45, PID 1398811). atlas: free. cetus: repeat set.
