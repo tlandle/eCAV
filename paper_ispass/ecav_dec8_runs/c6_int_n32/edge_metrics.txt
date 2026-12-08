@@ -1,0 +1,3 @@
+edge: composed_delay={'mode': 'measured', 'lut_dl': False, 'n': 300, 'compute_ms_mean': 45.347274283279454, 'compute_ms_p95': 51.95942100181128, 'ul_ms_mean': 49.14366666666666, 'dl_ms_mean': 0.0, 'dl_ms_p95': 0.0, 'frames_superseded_in_transit': 0}
+edge: radio_model={'model': 'traces', 'entries': {'(32, 16896)': {'recorded_run': 2, 'offset': 506}}, 'dl_sent': 8000, 'dl_lost': 5996, 'dl_delivered': 1813, 'dl_superseded': 140, 'receivers': 32, 'receivers_none': 20, 'receivers_all': 0, 'delivered_ratio_min': 0.0, 'delivered_ratio_max': 0.732, 'dl_ms_mean': 312.74620758483036, 'dl_ms_p95': 561.8}
+edge: service_occupancy={'enabled': True, 'offered': 299, 'admitted': 251, 'superseded': 48, 'superseded_fraction': 0.1605351170568562}

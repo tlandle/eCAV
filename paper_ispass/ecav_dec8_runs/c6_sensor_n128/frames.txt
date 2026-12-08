@@ -1,0 +1,3 @@
+c6_sensor_n128: clients 128, ticks 294, tick mean 2284.2 ms p50 2316.0 p99 2827.0
+    sensor frames 37760: not 5 sensors 0, not of the current tick 0, wait mean 997 ms
+    images with a detection 129009 of 154112 (83.7%), request mean 221 kB min 184 kB, update_info mean 1196 ms

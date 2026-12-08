@@ -1,0 +1,11 @@
+c6_sensor_n256: 256 vehicle clients, 294 ticks, tick 4153 ms
+    world tick              125 ms   3.0 %
+    frame wait             3285 ms  79.1 %
+    inference call           95 ms   2.3 %
+    perception rest         108 ms   2.6 %
+    planning, control        75 ms   1.8 %
+    edge step               343 ms   8.3 %
+    messaging, rest         121 ms   2.9 %
+    all clients: frame wait 1981 ms, inference call 120 ms, perception rest 88 ms, planning 64 ms, client step 2307 ms
+    detection service: handler 83 ms, round trip at the clients 114 ms
+    GPU peak MiB [11480, 11348, 11281, 11214, 12173, 12158, 12207, 12452], rendering GPUs utilisation mean 22 % max 46 %, host peak GiB {'host': 72, 'c3': 136, 'c4': 137}

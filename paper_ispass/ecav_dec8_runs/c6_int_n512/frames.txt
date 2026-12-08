@@ -1,0 +1,3 @@
+c6_int_n512: clients 512, ticks 294, tick mean 8655.9 ms p50 8641.5 p99 9141.0
+    sensor frames 151040: not 5 sensors 0, not of the current tick 0, wait mean 4261 ms
+    images with a detection 533308 of 616448 (86.5%), request mean 233 kB min 190 kB, update_info mean 4594 ms

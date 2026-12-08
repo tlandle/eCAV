@@ -1,0 +1,13 @@
+run c6_sensor_n8
+ticks 300  sum 87.3 s (0.024 h, 1.5 min)  mean 290.9 ms  p50 272.5  p95 436.4  p99 576.2
+summary line: [SCALE_TOWN06] SUMMARY ticks=300 mean=289.8ms p50=273.0ms p99=575.9ms (first 5 ticks excluded)
+step limit reached: True  all vehicles reported done: False
+  ticks   0 to  99: mean    282.2 ms
+  ticks 100 to 199: mean    298.1 ms
+  ticks 200 to 299: mean    292.2 ms
+clients 8  arrived 0  first arrival tick None  last arrival tick None
+last tick seen per client: min 300 max 300
+edge logs: run_step failed 0  reported TICK_DONE 0  Traceback 0  out of memory 0
+client tracebacks 0  orchestrator Traceback 0  Caught exception 0
+launch: all clients started after 65 s; first tick after 89 s
+restarted clients: 0  stalled: 0

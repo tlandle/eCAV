@@ -5,7 +5,7 @@ hosts and, with perception, the inference service on a fourth; 1,024 vehicles: c
 mh3_mh4dense_n1024).
 
     python scripts/ispass/plot_scale_cmp.py            # writes paper_ispass/fig_scale_cmp.pdf
-    python scripts/ispass/plot_scale_cmp.py --one-gpu  # without the series with four rendering GPUs (fig_scale_cmp_1gpu.pdf)
+    python scripts/ispass/plot_scale_cmp.py --one-gpu  # without the series with eight rendering GPUs (fig_scale_cmp_1gpu.pdf)
 
 Values are mean tick times. eCAV: campaign mh3 (edge processes of at most 32 vehicles, sensor frame wait,
 experiment_results/ispass_scale/mh3_*, reduced with scale_breakdown.py). With perception on several hosts: the row
@@ -37,18 +37,19 @@ ON = {"OpenCDA": (N[:5], [1290, 2726, 5695, 12192, 26645]),
       "several hosts": (N[:5], [415, 721, 1288, 2377, 5619])}
 FOUR_GPU = "--one-gpu" not in sys.argv
 if FOUR_GPU:
-    # four hosts with the simulator on the eight-GPU host and the sensors rendered on four of its GPUs (CARLA primary
-    # and secondaries): c3_sensor_n8, n32, n128 and n256 of Dec 1 and c3_sensor_n512 of Dec 2 (300 ticks each,
-    # paper_ispass/ecav_dec1_runs)
-    ON["four rendering GPUs"] = ([8, 32, 128, 256, 512], [305, 836, 2640, 5159, 11845])
-    # the same four hosts with the radio delays played back from recorded ns-3 runs (edge option radio=traces) and
-    # the measured execution time of the edge service: c4_int_n8, n32, n128, n256 and n512 of Dec 7 (300 ticks each,
-    # paper_ispass/ecav_dec7_runs, reduced in paper_ispass/scale_series_dec7.json). The perception runs of that
-    # session, c4_sensor_n32 (842 ms) and c4_sensor_n128 (2667 ms), are within 1% of the series above
-    ON["with radio and edge delays"] = ([8, 32, 128, 256, 512], [326, 834, 2460, 5202, 12205])
+    # four hosts with the simulator on the eight-GPU host and the sensors rendered by eight CARLA secondaries, one per
+    # GPU, four of which share their GPU with a detection replica: c6_sensor_n8, n32, n128, n256 and n512 of Dec 8
+    # (300 ticks each, one session, paper_ispass/ecav_dec8_runs). The series on four rendering GPUs that this one
+    # replaces: 305, 836, 2640, 5159, 11845 ms (c3_sensor of Dec 1 and Dec 2, paper_ispass/ecav_dec1_runs)
+    ON["eight rendering GPUs"] = ([8, 32, 128, 256, 512], [290, 757, 2283, 4151, 8908])
+    # the same session with the radio delays played back from recorded ns-3 runs (edge option radio=traces) and the
+    # measured execution time of the edge service: c6_int_n8, n32, n128, n256 and n512 (300 ticks each,
+    # paper_ispass/ecav_dec8_runs, reduced in paper_ispass/scale_series_dec8.json). On four rendering GPUs: 326, 834,
+    # 2460, 5202, 12205 ms (c4_int of Dec 7, paper_ispass/scale_series_dec7.json)
+    ON["with radio and edge delays"] = ([8, 32, 128, 256, 512], [301, 757, 2119, 4084, 8656])
 STYLE = {"OpenCDA": dict(color="#6e6e6e", marker="x", ls="-"), "one host": dict(color="#2a78d6", marker="o", ls="-"),
          "several hosts": dict(color="#eb6834", marker="s", ls="--"),
-         "four rendering GPUs": dict(color="#1baf7f", marker="D", ls=":"),
+         "eight rendering GPUs": dict(color="#1baf7f", marker="D", ls=":"),
          "with radio and edge delays": dict(color="#8f5bd6", marker="^", ls="-.", markerfacecolor="white",
                                             markeredgewidth=0.7, linewidth=0.8)}
 plt.rcParams.update({"font.size": 7, "axes.labelsize": 7, "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 7,
@@ -58,9 +59,10 @@ plt.rcParams.update({"font.size": 7, "axes.labelsize": 7, "xtick.labelsize": 7, 
 # Linear axes on both sides (Tyler, Nov 29: a logarithmic time per tick reads oddly). Linear growth is a straight line.
 # Both panels share the y range, 0 to 30 s (review comment of Dec 7 in the caption: use the same y axis scale; before,
 # the panel without perception ended at 16 s). Each panel has its own x range: 1,024 vehicles without perception,
-# 128 vehicles (512 with the four-GPU series) with perception.
-# five legend entries take three rows: the figure is 0.06 in taller with them and the axes keep their height
-fig, axs = plt.subplots(1, 2, figsize=(3.45, 1.56 if FOUR_GPU else 1.5), sharey=True)
+# 128 vehicles (512 with the eight-GPU series) with perception.
+# five legend entries take three rows. The panel titles stand inside the axes, at the upper right where no series
+# runs, so the figure is 1.33 in tall (page limit of Dec 8; before, titles above the axes and 1.56 in)
+fig, axs = plt.subplots(1, 2, figsize=(3.45, 1.33 if FOUR_GPU else 1.5), sharey=True)
 for ax, data, ttl, top, step, xmax, xt in zip(axs, (OFF, ON), ("without perception", "cameras and LiDAR"), (30, 30), (10, 10),
                                               (1080, 540 if FOUR_GPU else 136),
                                               ([0, 256, 512, 1024], [0, 128, 256, 512] if FOUR_GPU else [0, 32, 64, 128])):
@@ -68,15 +70,19 @@ for ax, data, ttl, top, step, xmax, xt in zip(axs, (OFF, ON), ("without percepti
         ax.plot(x, [v / 1000 for v in y], label=("OpenCDA" if k == "OpenCDA" else "eCAV, " + k), **STYLE[k])
     ax.set_xlim(0, xmax); ax.set_xticks(xt); ax.set_ylim(0, top); ax.yaxis.set_major_locator(MultipleLocator(step))
     ax.tick_params(axis="x", pad=1.5); ax.grid(True); ax.set_axisbelow(True)
-    ax.set_title(ttl, pad=2); ax.set_xlabel("vehicles", labelpad=1)
+    if FOUR_GPU:
+        ax.text(0.98, 0.93, ttl, transform=ax.transAxes, ha="right", va="top")
+    else:
+        ax.set_title(ttl, pad=2)
+    ax.set_xlabel("vehicles", labelpad=1)
 axs[0].set_ylabel("time per tick (s)", labelpad=1)
 hl = {}
-for a in axs:                      # the four-GPU series exists in the right panel only
+for a in axs:                      # the eight-GPU series exists in the right panel only
     for hh, ll in zip(*a.get_legend_handles_labels()):
         hl.setdefault(ll, hh)
 fig.legend(list(hl.values()), list(hl.keys()), loc="upper center", ncol=2 if FOUR_GPU else 3, frameon=False,
            bbox_to_anchor=(0.54, 1.02 if FOUR_GPU else 1.01), columnspacing=1.0, handlelength=1.8, handletextpad=0.4,
            labelspacing=0.2)
-fig.subplots_adjust(left=0.105, right=0.985, bottom=0.2115 if FOUR_GPU else 0.22, top=0.654 if FOUR_GPU else 0.76, wspace=0.13)
+fig.subplots_adjust(left=0.105, right=0.985, bottom=0.248 if FOUR_GPU else 0.22, top=0.672 if FOUR_GPU else 0.76, wspace=0.13)
 out = os.path.join(ROOT, "paper_ispass", "fig_scale_cmp.pdf" if FOUR_GPU else "fig_scale_cmp_1gpu.pdf")
 fig.savefig(out); print("wrote", out)

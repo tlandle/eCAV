@@ -1,0 +1,11 @@
+c6_int_n8: 8 vehicle clients, 294 ticks, tick 301 ms
+    world tick               13 ms   4.4 %
+    frame wait              115 ms  38.2 %
+    inference call           54 ms  17.8 %
+    perception rest          29 ms   9.5 %
+    planning, control        27 ms   9.0 %
+    edge step                30 ms   9.9 %
+    messaging, rest          34 ms  11.2 %
+    all clients: frame wait 95 ms, inference call 55 ms, perception rest 21 ms, planning 28 ms, client step 215 ms
+    detection service: handler 42 ms, round trip at the clients 50 ms
+    GPU peak MiB [6237, 6103, 6160, 6115, 6736, 6764, 6544, 6596], rendering GPUs utilisation mean 6 % max 24 %, host peak GiB {'host': 72, 'c3': 5, 'c4': 5}
