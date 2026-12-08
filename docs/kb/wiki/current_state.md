@@ -11237,3 +11237,30 @@ This is the behaviour of the late-fusion edge pipeline at this density, not a sc
 **Paper update prepared in a scratch copy (dec8/paper_try2), paper repository untouched.** Patch scripts: dec8/p_scale8.py (Section VI methodology, Figure 4 caption, where a tick goes, full-system numbers, limits paragraph, introduction contribution sentence, numbers from a JSON), dec8/p_timing_short.py (one sentence on the measured processing time in Section VII-A, the four sentences on onboard computation), dec8/p_fig6_move.py (source block of Figure 6 moves to the start of Section VII-B2, float placement only). Fit with provisional numbers: 3 lines over, 0 over with Figure 4 at 1.33 in (panel titles inside the axes, scripts/ispass/plot_scale_cmp.py edited in the working tree, integrated list provisional, not committed). The long form of the processing-time paragraph does not fit.
 
 **Hosts at 2026-12-08 07:44.** Azure: c6_int_n128. atlas: dense trial 4. cetus: fixed delays at 1280x960 (speed 60 ended 06:11), then the repeat set.
+
+## 2026-12-08 08:16 EST: block 62, eight-server series complete, Section VI and the processing-time result in the paper
+
+**Series c6 complete (ended 08:08:27, one allocation, 300 ticks per run, 8 rendering servers, 4 detection replicas on GPUs 4 to 7).** The chain deallocated edge-server, carla-client3, carla-client4 and carla-ndm (all ten VMs of the subscription listed as deallocated at 08:11). Cost guard stopped by PID (it would have fired at 09:45). Shutdown schedules untouched.
+
+| Vehicles | Perception, tick mean ms | With radio and edge delays, tick mean ms | Frame wait share | World tick | Detection call ms | Frame wait per camera ms |
+|---|---|---|---|---|---|---|
+| 8 | 290 | 301 | 38.2% | 4.4% | 54 | 28.8 |
+| 32 | 757 | 757 | 49.2% | 3.3% | 78 | 23.2 |
+| 128 | 2,283 | 2,119 | 70.2% | 2.8% | 123 | 23.2 |
+| 256 | 4,151 | 4,084 | 81.9% | 3.5% | 87 | 26.1 |
+| 512 | 8,908 | 8,656 | 85.3% | 4.1% | 94 | 28.9 |
+
+Shares, world tick, detection call and per-camera wait are from the runs with radio and edge delays (scale_profile.py, wait of the last-reporting client divided by the cameras per server). Every run: 300 ticks, all frame sets with 5 sensors and of the current tick, no restart, no stalled client, no edge failure. c6_int_n128: one client (vehicle 36) logged the known ValueError of collision_check.linear_interp_trajectory and kept running (last tick 300 for every client). Edge service per run (scale_series_report.py, paper_ispass/scale_series_dec8.json): publications per second and edge 19.2, 16.7, 7.6, 7.9, 6.7 at 8, 32, 128, 256, 512. Admitted inputs 96.7, 83.9, 38.4, 40.1, 33.8%. Receivers without a forecast 0% at 8 and 62.5% from 32 to 512. Served receivers 19.2, 10.1, 5.0, 5.2, 4.3 forecasts per second. RTF at 512 with radio and edge delays 0.0058, 43.3 minutes for 300 ticks.
+Records: paper_ispass/ecav_dec8_runs (ten runs, addresses replaced), commit 71955445 with scripts/ispass/plot_scale_cmp.py and paper_ispass/fig_scale_cmp.pdf.
+
+**Paper (ecav_ispass_overleaf main 9a850b6, ecav_ispass master 8f7ce03, both pushed; no new overleaf branch before or after).** Nine pages, 0 lines over, page 9 ends with the conclusion.
+- Section VI: eight secondary servers in the methodology, the Figure 4 caption, "Where a tick goes" (wait shares 38, 49, 70, 82, 85%, detection call 54 to 123 ms, world tick below 5%, GPUs at most 23% on average, the effect of the number of servers: 8.6, 5.1, 4.1 s at 256 vehicles on 2, 4, 8 servers and 11.8 s on 4 against 8.9 s on 8 at 512, per-camera spacing 18 and 22 ms with four servers and 26 and 29 ms with eight), the full-system numbers (4.6x from 1.95 s to 8.9 s, 8.7 s with radio and edge delays, RTF 0.006, 43 minutes) and the limits paragraph (19.2, 16.7, 7.6, 6.7 publications, 10.1 and 4.3 forecasts per second).
+- Introduction, third contribution: eight rendering GPUs.
+- Section VII-A: one sentence on the measured processing time (61 and 96 ms at 1280x960 on two desktop GPUs raise collisions at 77 km/h from 4 to 9 of 10 on each GPU, p = 0.002 over both, every other count within one run). The methodology sentence that said the resolutions do not differ in processing latency is commented out. Sections III, IV-A and VIII: the three sentences on onboard computation reworded to match.
+- Figure 4: series on eight rendering GPUs, panel titles inside the axes, height 1.33 in (was 1.56 in).
+- Fit: the source block of Figure 6 moved to the start of Section VII-B2 (float placement), the closing sentence of Section VII-C shortened ("in closed-loop driving", the clause on simulation and execution combined is commented out).
+- Patch scripts in the scratchpad: dec8/p_scale8.py, dec8/p_timing_short.py, dec8/p_fig6_move.py, numbers dec8/nums_c6.json.
+
+**To tell Tyler.** The 11.8 s (four servers, Dec 2) and 8.9 s (eight servers, Dec 8) runs at 512 vehicles are from different allocations, the 256-vehicle sweep is within one. The ground-truth series of Figure 4 is from earlier allocations, as before. The long form of the processing-time paragraph (640x480 durations, counts at 56 and 65 km/h) did not fit. Overleaf needs "pull GitHub changes".
+
+**Hosts at 2026-12-08 08:16.** Azure: all deallocated. atlas: dense trial 4 (started 07:43). cetus: fixed delays at 1280x960, then the repeat set.
