@@ -11123,3 +11123,28 @@ By block at 2 vehicles: 7 of 30 (cetus, set of Dec 1), 13 of 30 (atlas, new). Se
 - Draft chain `dense_wt/tmp/dense_az.sh` (prep: hard-link copy `$HOME/dense_wt` of `$HOME/scale_wt` on every host plus `git archive` of the branch; run: one distributed cell with `-p shared`, hazard variables in `SCALE_ORCH_ENV`). Not run.
 - Azure probe `c5_two_n32` (32 vehicles, 16 rendering servers on 8 GPUs, 100 ticks): tick 796.8 ms, p99 3,070 ms. Matrix at 256 vehicles running since 01:25.
 - To check on the first Azure run: whether the rendering servers hide the signal assemblies (`HIDE_ENV_OBJECTS` is applied by the orchestrator on the primary; weather is not forwarded to secondaries), collision sensor events with a primary and secondaries, ground-truth arm against the sequential run of the same seed.
+
+### Block 58, 2026-12-08 03:18 EST: matrix of GPU splits at 256 vehicles, network ruled out as the bound, series restarted with 8 rendering servers
+
+**Matrix (one allocation, 256 vehicles, perception, 100 ticks, `dec7e/fix_rest.log`).** All runs: 24,320 frame sets with 5 sensors and of the current tick.
+
+| Run | Rendering servers | Detection replicas | Tick ms | Frame wait ms | Inference call ms | Handler / round trip ms |
+|---|---|---|---|---|---|---|
+| c5_r4i4_n256 | 4 | 4 on GPUs 4 to 7 (the paper's configuration) | 5,045 | 4,435 | 62 | 37 / 63 |
+| c5_r6i2_n256 | 6 | 2 on GPUs 6, 7 | 4,669 | 3,514 | 544 | 91 / 246 |
+| c5_r7i1_n256 | 7 | 1 on GPU 7 | 7,989 | 4,148 | 3,264 | 109 / 1,500 |
+| c5_r8s4_n256 | 8 | 4 sharing GPUs 4 to 7 | 4,141 | 3,445 | 81 | 84 / 116 |
+
+Probe c5_two_n32 (16 servers, two per GPU, 32 vehicles): tick 797 ms, wait 356 ms, inference call 155 ms, p99 3,070 ms. Reading: two replicas cannot carry 256 vehicles (the call grows from 62 to 544 ms), one cannot at all, and eight servers with four shared replicas repeat the evening's value (4,146 ms in p5_s8_n256). The split of the armed series (6 servers, 2 replicas) is 13% slower than 8 with 4.
+
+**Decision at 03:10.** The series had started c5_sensor_n512 with 6 servers and 2 replicas at 03:03:42. Stopped by PID (night.sh, az_fix.sh rest, helper, launcher), remote processes stopped with the launcher's own anchored patterns, replicas and simulator stopped, samplers stopped. The partial directory c5_sensor_n512 holds no ticks and is not a result.
+
+**Network of the simulator host is not the bound (direct measurement, idle hosts, 03:12, `dec8/net_tput.py`, 10 s, TCP, private addresses).** The sampler logs suggested a ceiling: the simulator host's send rate peaks at 537 to 586 MB/s per second in all four matrix runs and in the evening's runs (`dec8/net_rate.py`: mean 344, 369, 214, 416 MB/s, 1.72 GB per tick in every split), and accelerated networking is off on carla-ndm (on for the other three, the size supports it). Raw TCP from the simulator host to client host 1: 619 MB/s on 1 stream, 3,298 MB/s (26.4 Gbit/s) on 8 streams, 3,294 MB/s on 32. Client host 1 to client host 2: 3,804 MB/s. Client host 1 to the simulator host: 1,056 MB/s. Orchestrator host to client host 2: 4,834 MB/s. So the send path carries six times what the runs use, and no network setting was changed. Note for later reductions: on hosts with accelerated networking the byte counters of the synthetic interface and of the virtual function both count the traffic, so summing interfaces doubles the client hosts' receive rate.
+
+**What the samplers show instead (`dec8/thread_cpu.py`).** Simulator host CPU busy during the tick loop, 10th / 50th / 90th percentile / maximum: 32 / 42 / 89 / 93% with 4 servers, 38 / 60 / 89 / 97% with 6, 46 / 71 / 94 / 98% with 8 (40 cores, softirq below 1%). GPU utilisation 19 to 28% on rendering-only GPUs, 48 to 50% on GPUs with a replica. Per-sensor arrival offsets of the evening's runs (`dec8/per_sensor.py` on p5_s4_n256 and p5_s8_n256, [SENSOR RX] records): every sensor has a fixed place in the order (standard deviation 0.02 to 0.12 s over the steps), cameras arrive in creation order, 15.8 ms per camera and server with 4 servers and all four ending at 4.4 s. With 8 servers the last cameras arrive in bands between 2.7 and 3.4 s, so the servers run at 21 to 27 ms per camera: every server is slower than with four, and the slower ones are slower by up to a quarter. The mapping of a sensor to its server could not be recovered from the logs, so which servers are the slow ones (the four that share a GPU with a replica is the candidate) is not shown. The tonight's matrix has no [SENSOR RX] records (ECAV_SENSOR_TIMING was not set).
+
+**Stands.** More rendering servers on the one eight-GPU host give 18% at 256 vehicles and 24% at 512 (9,034 against 11,845 ms), not a multiple. Each server captures its cameras one after another, the per-camera time rises with the number of servers on the 40-core host, the GPUs and the network have headroom. A cause beyond that (CPU contention against GPU sharing with the replicas) is not separated by the runs in hand.
+
+**Series restarted 03:16:39 (`dec8/az_series8.sh`, log `dec8/series8.log`, launcher 6d3aa837).** 8 rendering servers, 4 replicas from GPU 4, 300 ticks, tags c6_sensor_n512, n256, n128, n32, n8, then c6_int_n512 to n8 (radio=traces, compute_delay=measured, service_occupancy=on). The chain deallocates the four hosts at its end, expected near 08:30. Cost guard moved from 08:30 to 09:45 (`dec8/az_guard_dec8c.sh`, the 08:30 guard stopped by PID). Shutdown schedules untouched. Client host root disks 1.8 and 2.1 GB free at the start, the series needs about 1.25 GB per host, a run starts only with 300 MB free.
+
+**Other hosts at 2026-12-08 03:18.** atlas: timing chain (lct_wt), dense trial queued behind it (dense_wt). cetus: timing chain, repeat set queued.
