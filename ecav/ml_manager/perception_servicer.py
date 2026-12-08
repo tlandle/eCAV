@@ -10,6 +10,7 @@ sharing the global YOLO model loaded by load_global_model().
 import concurrent.futures
 import os
 import queue
+import struct
 import threading
 import time
 import types
@@ -72,15 +73,18 @@ class PerceptionServicer(perception_pb2_grpc.PerceptionServiceServicer):
     def DetectYolo(self, request, context):
         t0 = time.time()
 
-        # Decode the JPEG frames (BGR in OpenCV) and hand the model RGB arrays: the YOLOv5 wrapper takes numpy
-        # images as RGB, and the in-process detector (ml_manager.detect) passes RGB. Until Dec 8 the frames went
-        # to the model as BGR, with red and blue swapped (YOLO_SERVICE_BGR=1 restores that for comparison).
-        images = [
-            cv2.imdecode(np.frombuffer(b, dtype=np.uint8), cv2.IMREAD_COLOR)
-            for b in request.jpeg_frames
-        ]
-        if os.environ.get("YOLO_SERVICE_BGR", "0") != "1":
-            images = [np.ascontiguousarray(im[:, :, ::-1]) for im in images]
+        # Request frames to RGB arrays, the input of the YOLOv5 wrapper for numpy images and of the in-process
+        # detector (ml_manager.detect). A raw frame (header RAW0, height, width) is RGB already. An encoded frame
+        # (PNG or JPEG) decodes to BGR in OpenCV and is converted. Until Dec 8 the decoded frames went to the model
+        # as BGR, with red and blue swapped (YOLO_SERVICE_BGR=1 restores that for comparison).
+        images = []
+        for b in request.jpeg_frames:
+            if b[:4] == b"RAW0":
+                h, w = struct.unpack("<HH", b[4:8])
+                images.append(np.frombuffer(b, dtype=np.uint8, offset=8).reshape(h, w, 3).copy())
+                continue
+            im = cv2.imdecode(np.frombuffer(b, dtype=np.uint8), cv2.IMREAD_COLOR)
+            images.append(im if os.environ.get("YOLO_SERVICE_BGR", "0") == "1" else np.ascontiguousarray(im[:, :, ::-1]))
         t_decoded = time.time()
 
         if self._batch:

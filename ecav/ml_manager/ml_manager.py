@@ -8,6 +8,7 @@ ML Manager supporting both local and distributed modes for model inference.
 
 import csv
 import os
+import struct
 import time
 from typing import Dict, Any, List, Optional
 
@@ -212,17 +213,22 @@ class MLManager(object):
         """Run YOLO via gRPC PerceptionService.DetectYolo."""
         t0 = time.time()
 
-        # RGB -> BGR for cv2 convention; the server decodes to BGR and converts to RGB for the model.
-        # The request frames are lossless PNG by default, so the service detects on the same pixels as the
-        # in-process detector (ml_manager.detect on the raw frames). With JPEG at quality 85, the format until
-        # Dec 8, a crossing car was detected intermittently between 46 and 30 m and the vehicle braked 0.8 s later.
-        # ECAV_YOLO_FRAME_FORMAT=jpg selects JPEG, ECAV_YOLO_JPEG_QUALITY its quality (default 85).
+        # Request frames. Default "raw": the RGB pixels as they are behind a header (RAW0, height, width), so the
+        # service detects on the same pixels as the in-process detector (ml_manager.detect) and neither side encodes.
+        # ECAV_YOLO_FRAME_FORMAT=png: lossless PNG (requests about 2.4 times smaller, about 25 ms of encoding per
+        # frame on the client). ECAV_YOLO_FRAME_FORMAT=jpg: JPEG at ECAV_YOLO_JPEG_QUALITY (default 85), the format
+        # until Dec 8. With JPEG a crossing car was detected intermittently between 46 and 30 m and the vehicle
+        # braked 0.8 s later than with the in-process detector.
+        _fmt = os.environ.get("ECAV_YOLO_FRAME_FORMAT", "raw").lower()
         _q = int(os.environ.get("ECAV_YOLO_JPEG_QUALITY", 85) or 85)
-        _png = os.environ.get("ECAV_YOLO_FRAME_FORMAT", "png").lower() != "jpg"
         jpeg_frames = []
         for img in rgb_images:
+            if _fmt == "raw":
+                _a = np.ascontiguousarray(img[:, :, :3], dtype=np.uint8)
+                jpeg_frames.append(b"RAW0" + struct.pack("<HH", _a.shape[0], _a.shape[1]) + _a.tobytes())
+                continue
             bgr = cv2.cvtColor(img, cv2.COLOR_RGB2BGR)
-            if _png:
+            if _fmt == "png":
                 success, buf = cv2.imencode('.png', bgr, [cv2.IMWRITE_PNG_COMPRESSION, 1])
             else:
                 success, buf = cv2.imencode('.jpg', bgr, [cv2.IMWRITE_JPEG_QUALITY, _q])
