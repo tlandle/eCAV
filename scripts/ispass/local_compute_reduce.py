@@ -7,8 +7,10 @@ A stamp cell is the directory name under the root, e.g. lct0_f50_onboard_n1. Per
 runner_stdout.txt ([LOCAL COMPUTE], [SYNC LAUNCH]), column_trace.csv and simulation_metrics.json:
   age of the visible detections in ticks (min, mean, max), processing time per call in ms (mean, 95th percentile, max),
   launch step and lead of the crossing car, brake start of the first vehicle (first of three consecutive ticks with
-  brake >= 0.5, seconds after the launch), collided (binary), and with --ref the largest position difference of the
-  first vehicle to the same run of the reference cell.
+  brake >= 0.5, seconds after the launch), the planner's first predicted collision after the launch ([PRED COLLISION]:
+  tick counted in [LOC] lines, ego position along the road, distance to the object), lowest speed after the launch,
+  collided (binary), and with --ref the largest position difference of the first vehicle to the same run of the
+  reference cell. The hazard columns are for runs with one vehicle (one process log).
 """
 import argparse
 import csv
@@ -20,6 +22,7 @@ import re
 import numpy as np
 
 DT = 0.05
+HZ = re.compile(r"\[PRED COLLISION\].*?TTC=([\d.]+)s dist=([\d.]+)m.*?ego_pos=\(([-\d.]+),([-\d.]+)\)")
 LC = re.compile(r"\[LOCAL COMPUTE\] v=(\S+) tick=(\d+) compute_ms=([-\d.]+) due=(\S+) visible_source=(\S+) new=(\d) age_ticks=(\S+) vehicles=(\d+)")
 
 
@@ -53,12 +56,26 @@ def runs(cell_dir):
             if b[i][1] >= 0.5 and b[i + 1][1] >= 0.5 and b[i + 2][1] >= 0.5:
                 brake = (b[i][0] - (launch or 0)) * DT
                 break
+        hz_tick = hz_y = hz_dist = hz_ttc = None
+        nloc, launched = 0, False
+        for line in log.splitlines():
+            if "[LOC]" in line:
+                nloc += 1
+            elif "[SYNC LAUNCH] step=" in line:
+                launched = True
+            elif launched and "[PRED COLLISION]" in line:
+                m = HZ.search(line)
+                if m:
+                    hz_tick, hz_ttc, hz_dist, hz_y = nloc, float(m.group(1)), float(m.group(2)), float(m.group(4))
+                    break
+        post = [v for s_, _, _, v, _ in first if launch is None or s_ >= launch]
         met = json.load(open(os.path.join(rd, "simulation_metrics.json")))
         a = [x for v in ages.values() for x in v]; c = [x for v in comp.values() for x in v]
         out[k] = dict(run=k, lead=float(ml.group(1)) if ml else None, launch=launch, brake_start_s=brake, collided=int(met.get("collision_count", 0) > 0),
                       config=met.get("config_local_compute"), age_min=min(a) if a else None, age_mean=float(np.mean(a)) if a else None, age_max=max(a) if a else None,
                       compute_ms_mean=float(np.mean(c)) if c else None, compute_ms_p95=float(np.percentile(c, 95)) if c else None,
-                      compute_ms_max=max(c) if c else None, calls=len(c), trace=first, error=("Traceback" in log))
+                      compute_ms_max=max(c) if c else None, calls=len(c), trace=first, error=("Traceback" in log),
+                      hazard_tick=hz_tick, hazard_ego_y=hz_y, hazard_dist_m=hz_dist, hazard_ttc_s=hz_ttc, min_speed_mps=min(post) if post else None)
     return out
 
 
@@ -87,8 +104,11 @@ def main():
         br = [r["brake_start_s"] for r in rows if r["brake_start_s"] == r["brake_start_s"]]
         ag = [r["age_mean"] for r in rows if r["age_mean"] is not None]
         cm = [r["compute_ms_mean"] for r in rows if r["compute_ms_mean"] is not None]
-        print("%-28s runs %2d collided %2d | brake start s: %s | age ticks mean %s (max %s) | compute ms mean %s p95 %s | errors %d%s"
-              % (cell, len(rows), coll, ("%.2f to %.2f" % (min(br), max(br))) if br else "none",
+        hz = [r for r in rows if r["hazard_tick"] is not None]
+        print("%-28s runs %2d collided %2d | first hazard tick %s ego y %s dist %s m | min speed %s | age ticks mean %s (max %s) | compute ms mean %s p95 %s | errors %d%s"
+              % (cell, len(rows), coll, ("%d to %d" % (min(r["hazard_tick"] for r in hz), max(r["hazard_tick"] for r in hz))) if hz else "none",
+                 ("%.1f" % np.mean([r["hazard_ego_y"] for r in hz])) if hz else "-", ("%.1f" % np.mean([r["hazard_dist_m"] for r in hz])) if hz else "-",
+                 ("%.1f" % np.mean([r["min_speed_mps"] for r in rows if r["min_speed_mps"] is not None])) if rows else "-",
                  ("%.2f" % np.mean(ag)) if ag else "-", max((r["age_max"] for r in rows if r["age_max"] is not None), default="-"),
                  ("%.1f" % np.mean(cm)) if cm else "-", ("%.1f" % np.mean([r["compute_ms_p95"] for r in rows if r["compute_ms_p95"] is not None])) if cm else "-",
                  sum(r["error"] for r in rows),
