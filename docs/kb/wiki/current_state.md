@@ -11423,3 +11423,38 @@ My reading of "we also should have collisions" (stated to Tyler, not confirmed):
 **Dense sets on atlas restarted 12:52:23 (dense_wt 5ac35b78, dense_wt/tmp/dense_full_seq2_atlas.sh, log dense_wt/logs/dense_full_seq2_atlas.log).** The set of 12:26 (stamps ispass_dnf) was stopped after 25 minutes by PID, the patched scenario file restored from its backup. New stamps: ispass_dnj (unrestricted ground truth, ground truth in sensor view, camera and LiDAR), ispass_dnja (camera and LiDAR, idealized sharing), ispass_dnjt (sharing with compute_delay=measured use_ns3_lut=true lut_dl=true lut_plus_configured=true service_occupancy=on). Every crossing car painted 137,0,0 (CROSS_STREAM_COLOR). 16 vehicles then 8, ten repetitions interleaved over the arms, about 60 minutes per repetition at 16 vehicles.
 
 **Hosts at 2026-12-08 13:14.** Azure: gate c8_sensor_n32. atlas: dense sets, repetition 1. cetus: free.
+
+## 2026-12-08 14:25 EST: block 70, raw request frames, small cells of the rerun, timed sharing arm, memory-backed worktree for the rest
+
+**Raw request frames (develop pushed, multiedge a0bffd49).** Gate c8_sensor_n32: 825.7 ms per tick (JPEG 757.0, PNG 909.9), request 3,686 kB, detection handler 72 ms (JPEG 74), round trip at the clients 126 ms (JPEG 94), images with a detection 87.6% (PNG 87.4%, JPEG 83.9%). Every frame set complete and current.
+
+**Rerun on the fixed launcher, cells at 8, 32 and 128 vehicles (dec8/az_series9b.sh, log dec8/series9b.log, 8 rendering servers, 4 replicas, 300 ticks, four hosts started together 12:54).**
+
+| Vehicles | Perception, c6 (JPEG) | Perception, c8 (raw) | With radio and edge delays, c6 | c8 |
+|---|---|---|---|---|
+| 8 | 290 ms | 335 ms (plus 15%) | 301 ms | 330 ms (plus 10%) |
+| 32 | 757 ms | 826 ms (plus 9%) | 757 ms | 806 ms (plus 6%) |
+| 128 | 2,283 ms | 2,395 ms (plus 5%) | 2,119 ms | 2,252 ms (plus 6%) |
+
+c8 detection call of the last client 74, 127, 188 ms (perception) and 74, 109, 164 ms (integrated). Frame wait 128, 351, 1,549 ms and 115, 363, 1,558 ms. Every run: all frame sets with 5 sensors and of the current tick.
+
+**Several-hosts series started 14:22:31 (dec8/az_series9c.sh, tags d2_mhpr4_n8 to n128, layout and run function of chains_nov29/a10_dec1d.sh).**
+
+**Disks.** After the small cells: edge-server 1,252 MB free on the root disk, carla-client3 359 MB, carla-client4 526 MB. The remaining runs would need about 1 GB per host. No answer yet on the cleanup permission asked at 13:00. Way without deleting anything: dec8/az_series9e.sh (queued behind the several-hosts series, PID 1440010) copies the scale worktree without logs and results to /dev/shm/scale/scale_wt on the four hosts (memory backed, 1.5 to 4.9 GB per host, 245 GiB or more of free memory, exec allowed) and runs with SCALE_WT set to that path: c8_sensor_n256, c8_sensor_n512, c8_int_n256, c8_int_n512, then the one-host series on the A10 (oh4_pr_n8 to n96, oh4w_pr_n128, oh4nw_pr_n8 to n64), then deallocation of the four hosts. The space check of the run function reads /dev/shm (4,000 MB). The one-host chain queued earlier (az_series9d.sh) was stopped while it waited.
+
+**Dense sets on atlas.** The timed sharing arm failed at start in repetition 1: with the edge options as --edge-kv pairs the run directory name was 292 bytes. Chain stopped at 13:40 by PID (scenario file restored from its backup), restarted at 13:41 as dense_wt/tmp/dense_full_seq3_atlas.sh with the same stamps (completed runs kept). The timed arm runs from the scenario files scp_denset_16ego.yaml and scp_denset_8ego.yaml (untracked, written from the dense files with compute_delay=measured, use_ns3_lut=true, lut_dl=true, lut_plus_configured=true, service_occupancy=on in the edge entry), results under experiment_results/scp_denset.
+Repetition 1 at 16 vehicles, occluded junction, every car painted 137,0,0:
+
+| Arm | Cars launched / hit | Vehicles in contact with a car / with the column | Through the junction |
+|---|---|---|---|
+| unrestricted ground truth | 2 / 0 | 0 / 0 | 15 of 16 |
+| ground truth in sensor view | 2 / 1 | 2 / 3 | 13 of 16 |
+| camera and LiDAR | 1 / 1 | 1 / 2 | 12 of 16 |
+| camera and LiDAR, idealized sharing | 2 / 0 | 0 / 0 | 11 of 16 |
+| camera and LiDAR, timed sharing | 2 / 2 | 3 / 4 | 10 of 16 |
+
+Age at use of the shared tracks (per_tick_age.csv, source edge): idealized p50 0 ms, p95 200 ms, p99 250 ms. Timed p50 300 ms, p95 900 ms, p99 1,150 ms, max 1,400 ms.
+
+**cetus.** ~/dense_wt created from ~/sec5_wt with hard links (logs, results and tmp excluded) plus the source files of dense-scale. Development worktree on atlas dense_dev_wt (branch dense-dev, f8291759: the sequential harness calls the shared start-speed rule). 32-vehicle baseline with the ground-truth arms running since 13:23 (stamp ispass_dk0, log ~/dense_wt/logs/dense32_gt_cetus.log).
+
+**Hosts at 2026-12-08 14:25.** Azure: several-hosts series, then the chain above. atlas: dense sets, repetition 2. cetus: 32-vehicle baseline.
