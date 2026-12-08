@@ -72,11 +72,15 @@ class PerceptionServicer(perception_pb2_grpc.PerceptionServiceServicer):
     def DetectYolo(self, request, context):
         t0 = time.time()
 
-        # Decode JPEG frames → BGR numpy arrays (YOLO expects BGR)
+        # Decode the JPEG frames (BGR in OpenCV) and hand the model RGB arrays: the YOLOv5 wrapper takes numpy
+        # images as RGB, and the in-process detector (ml_manager.detect) passes RGB. Until Dec 8 the frames went
+        # to the model as BGR, with red and blue swapped (YOLO_SERVICE_BGR=1 restores that for comparison).
         images = [
             cv2.imdecode(np.frombuffer(b, dtype=np.uint8), cv2.IMREAD_COLOR)
             for b in request.jpeg_frames
         ]
+        if os.environ.get("YOLO_SERVICE_BGR", "0") != "1":
+            images = [np.ascontiguousarray(im[:, :, ::-1]) for im in images]
         t_decoded = time.time()
 
         if self._batch:

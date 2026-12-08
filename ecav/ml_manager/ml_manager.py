@@ -212,11 +212,20 @@ class MLManager(object):
         """Run YOLO via gRPC PerceptionService.DetectYolo."""
         t0 = time.time()
 
-        # RGB -> BGR for cv2 convention; JPEG decode on server produces BGR for YOLO.
+        # RGB -> BGR for cv2 convention; the server decodes to BGR and converts to RGB for the model.
+        # The request frames are lossless PNG by default, so the service detects on the same pixels as the
+        # in-process detector (ml_manager.detect on the raw frames). With JPEG at quality 85, the format until
+        # Dec 8, a crossing car was detected intermittently between 46 and 30 m and the vehicle braked 0.8 s later.
+        # ECAV_YOLO_FRAME_FORMAT=jpg selects JPEG, ECAV_YOLO_JPEG_QUALITY its quality (default 85).
+        _q = int(os.environ.get("ECAV_YOLO_JPEG_QUALITY", 85) or 85)
+        _png = os.environ.get("ECAV_YOLO_FRAME_FORMAT", "png").lower() != "jpg"
         jpeg_frames = []
         for img in rgb_images:
             bgr = cv2.cvtColor(img, cv2.COLOR_RGB2BGR)
-            success, buf = cv2.imencode('.jpg', bgr, [cv2.IMWRITE_JPEG_QUALITY, 85])
+            if _png:
+                success, buf = cv2.imencode('.png', bgr, [cv2.IMWRITE_PNG_COMPRESSION, 1])
+            else:
+                success, buf = cv2.imencode('.jpg', bgr, [cv2.IMWRITE_JPEG_QUALITY, _q])
             if not success:
                 raise RuntimeError("cv2.imencode failed for YOLO request image")
             jpeg_frames.append(buf.tobytes())
