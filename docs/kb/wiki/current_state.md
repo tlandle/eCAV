@@ -11289,3 +11289,26 @@ Reading: at the occluded junction the first car is hit under both vehicle observ
 - Not available in the distributed path yet: the occluded junction. The parked trucks are spawned by the scenario class of the sequential harness (scenario_3.py, OCCLUDERS), and the scale runs use the fixed scale scenario class.
 
 **Hosts at 2026-12-08 08:35.** Azure: edge-server running the validation, the other nine VMs deallocated. atlas: dense trial 5. cetus: fixed delays at 1280x960, then the repeat set.
+
+## 2026-12-08 09:02 EST: block 64, fixed delays at 1280x960 on cetus, distributed harness validated for the ground-truth arm
+
+**Local computation timing, fixed delays at 1280x960 (cetus, RTX 3080 Ti, 10 runs per cell, collided of 10, chain ended 08:56:32).**
+
+| Speed | untimed | 50 ms | measured (96 ms) | 100 ms | 200 ms |
+|---|---|---|---|---|---|
+| 56 km/h | 0 | 0 | 0 | 0 | 0 |
+| 65 km/h | 0 | 0 | 0 | 1 | 1 |
+| 77 km/h | 4 | 4 | 9 | 9 | 10 |
+
+Result age at the tracker: 1 tick at 50 ms, 2 ticks at 100 ms, 4 ticks at 200 ms, 2.10 to 2.19 ticks with the measured duration (atlas, 61 ms: 2.00 ticks). At the 50 ms step the measured durations of both GPUs act as a delay of two ticks, the same as the fixed 100 ms, and one tick (50 ms) changes no count. Distance at the first predicted collision at 77 km/h: 26.9 m untimed, 25.6 m at 50 ms, 24.9 m at 100 ms, 22.9 m at 200 ms. Mean processing time over the 30 measured runs per resolution: atlas 60.8 ms (1280x960) and 21.5 ms (640x480), cetus 95.7 ms and 33.7 ms, the values of the paper's sentence (61 and 96 ms). Reduction on cetus: ~/lct_wt/tmp/lc_full_cetus.json. The repeat set (rpc_chain_cetus.sh) started at 08:56:33.
+
+**Distributed harness for the dense column, ground-truth arm (A10 host alone, every process on it, no sensors, 8 vehicles, 600 ticks, cars for vehicles 0 and 7).**
+- First run dnv_gt_vis_n8_rep_1 did not reach a first tick: the two roadside clients stop at start-up when their perception is active and the launcher runs without the detector (-p off). gen_dense_scale.py takes the roadside settings from the patched scenario file unchanged. For the validation the patched file was written with roadside perception off (tmp/patched/dense8_gt_vis_rsuoff.yaml). The generator has to do that for -p off (edit pending until no set runs from dense_wt).
+- dnvb_gt_vis_n8_rep_1: 600 ticks, 86.9 ms per tick, the three logs (column trace, crossing cars, contacts) present. The leader started 0.4 m behind the sequential leader, corrected with --lead-y -29.6 (start y -30.13 against -30.09).
+- dnvc_gt_vis_n8_rep_1 to 5 against the sequential runs 1 and 2 of ispass_dn1_gt_vis_n8 (scratchpad dec8/cmp_sets.py): the same lead per repetition (3.683 and 3.877 s in repetition 1, 3.792 and 3.945 s in repetition 2), launch ticks within 2 (128 and 201 against 129 and 203), lane-1 crossing ticks within 6 (307, 338, 360, 387 against 306, 334, 357, 381). The leader of lane 2 crosses either before the second car (tick 241 or 242) or after it (309 to 315) in both harnesses (sequential: after in repetition 1, before in repetition 2; distributed: before in repetitions 1 to 3, after in 4). Positions of the two runs of repetition 1 agree within 0.5 m up to the first stop at tick 200.
+- Repetition 5 distributed: the second car touched the leader of lane 2 at tick 276 while that vehicle crept forward at 1 to 4 m/s. The same kind of contact occurred in the sequential harness in trial 1 at 16 vehicles (second car and vehicle 6). Ground truth in sensor view is therefore not free of contacts in this scenario: a yielding vehicle creeps toward the crossing lane in pulses.
+- Tick time on the A10 at 8 vehicles without sensors: 87 to 90 ms.
+
+**Process error.** dense_wt/tmp/dense_az.sh was edited (new mode run1p) while the first repetition of the validation set was executing it. The running shell continued in the changed file and executed a log collection and a stop of the detection replicas (none were running) before a syntax error. The run's logs are complete (same row counts as repetition 2), its directory holds one extra old replica log. Repetitions 2 to 5 ran the complete script. Rule, already standing: no edit of a helper while a chain calls it.
+
+**Running.** A10: dnvp_onboard_n8_rep_1 (camera and LiDAR, one detection replica, started 09:02). atlas: dense trial 5. cetus: repeat set.
