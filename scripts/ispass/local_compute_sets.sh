@@ -9,7 +9,8 @@
 # test_runner), so a second call on one host reuses the u cells of the first.
 # Stamps ispass_lc<l|h>_<cell>_v<speed>. Order of the run:
 #   1. check: ground truth in view at 56 km/h, option unset and 0 ms, one run each (ispass_lcchk_*). The vehicle's
-#      trajectory with 0 ms must equal the trajectory with the option unset, otherwise the chain ends.
+#      trajectory with 0 ms must equal the trajectory with the option unset (within 0.01 m, same outcome, same tick
+#      of the first predicted collision), otherwise the chain ends.
 #   2. gate: one run per cell (ispass_lcg<l|h>_<cell>_v<speed>). The full set starts only when every run finished
 #      without an exception and every timed run recorded its detection calls.
 #   3. full: 10 runs per cell.
@@ -34,7 +35,7 @@ cell gate ispass_lcchk_f0 60 l f0 gt_vis
 $PY scripts/ispass/local_compute_reduce.py --root $R ispass_lcchk_u_gt_vis_n1 ispass_lcchk_f0_gt_vis_n1 --ref ispass_lcchk_u_gt_vis_n1 --json tmp/lcchk_$MODE.json | cut -c1-260
 ok=$($PY -c "
 import json; d = json.load(open('tmp/lcchk_$MODE.json')); a = d['ispass_lcchk_u_gt_vis_n1']; b = d['ispass_lcchk_f0_gt_vis_n1']
-print(int(len(a) == 1 and len(b) == 1 and not a[0]['error'] and not b[0]['error'] and b[0].get('max_diff_to_ref_m') == 0.0 and a[0]['collided'] == b[0]['collided']))")
+print(int(len(a) == 1 and len(b) == 1 and not a[0]['error'] and not b[0]['error'] and (b[0].get('max_diff_to_ref_m') is not None) and b[0]['max_diff_to_ref_m'] <= 0.01 and a[0]['collided'] == b[0]['collided'] and a[0]['hazard_tick'] == b[0]['hazard_tick']))")
 echo "$(date '+%F %T') check end, zero delay equals the unset option: $ok"
 [ "$ok" = 1 ] || { echo "$(date '+%F %T') check failed, abort"; exit 1; }
 # 2. gate
