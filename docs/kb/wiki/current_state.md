@@ -11608,3 +11608,11 @@ Age at use of the shared tracks (per_tick_age.csv, source edge): idealized p50 0
 **Consequence.** The Dec 7 sentence ("does not charge feature extraction at the sources of intermediate fusion or the planning step of cooperative planning, whose age is taken before the trajectory downlink, which favors both") describes this repository's managers. The export's tables contradict it for source extraction and for the downlink. The planning step cannot be settled from the CSV (at most about 4 ms visible there, 19 ms measured in this sandbox). The Dec 8 review's P0 rests on that sentence. No paper edit made. Decision put to Tyler: replace the sentence with the five parts the export counts.
 
 **Hosts at 2026-12-10 13:49.** atlas idle. Azure: no VM running. cetus idle (dense study ended 19:01 Dec 9: 16 and 8 vehicles, ten repetitions of five arms each, not reduced).
+
+### Block 79 (2026-12-10 13:59): Section VII-B sentence replaced on Tyler's yes
+
+Tyler answered "Sure" (message cut after "I") to the replacement put to him in block 78. `contents/enabled.tex`: the two Dec 7 sentences (what the comparison charges, what it does not) are commented out with a dated note, and the text now reads: "Every age contains five parts: the front end that produces what each source shares, tracking and prediction, serialization, the radio delay, and the wait until the vehicle consumes the result. For intermediate fusion, the front end is the feature extraction at the sources." The terms follow the safety envelope paper's stage table (frontend compute, tracking and prediction, serialization, network transfer, planner consumption). The planning step of cooperative planning is not mentioned (no column in the export). Table IV unchanged. Overleaf repo main f10fd64, second repo master pushed, no new overleaf branch. Overleaf needs "pull GitHub changes".
+
+**Page fit.** Build without the margin comments (`-jobname=main_fit` with `\ad` and `\tl` emptied): 4 lines of Section VIII on page 10 before the references (5 before the edit).
+
+**Open.** Section VI numbers from the scale series on the fixed launcher, dense column study reduction, nine-page pass, MEMORY.md index size.
