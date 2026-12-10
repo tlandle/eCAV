@@ -1,0 +1,14 @@
+== 8 vehicles
+arm                                    runs | cars launched hit | runs with car hit | veh: car col any | runs any contact | runs col contact | through junction | hard brake ticks/run
+ground truth, unrestricted               10 |   20       20   0 |                 0 |        0   0   0 |                0 |                0 |   80/80   100% |      963  ticks [600]
+ground truth in sensor view              10 |   20       20  20 |                10 |       16  36  38 |               10 |               10 |   80/80   100% |     1166  ticks [600]
+camera and LiDAR                         10 |   20       20  20 |                10 |       20  24  32 |               10 |                8 |   76/80    95% |     1275  ticks [600]
+camera and LiDAR, idealized sharing      10 |   20       20   0 |                 0 |        0   2   2 |                1 |                1 |   72/80    90% |     1254  ticks [600]
+camera and LiDAR, timed sharing          10 |   20       19  14 |                10 |       15  25  30 |               10 |                9 |   63/80    79% |     1497  ticks [600]
+== 16 vehicles
+arm                                    runs | cars launched hit | runs with car hit | veh: car col any | runs any contact | runs col contact | through junction | hard brake ticks/run
+ground truth, unrestricted               10 |   20       20   2 |                 2 |        2   0   2 |                2 |                0 |  141/160   88% |     2653  ticks [700]
+ground truth in sensor view              10 |   20       20  13 |                10 |       18  33  38 |               10 |               10 |  126/160   79% |     2958  ticks [700]
+camera and LiDAR                         10 |   20       11  11 |                10 |       20  39  51 |               10 |               10 |  142/160   89% |     3119  ticks [699, 700]
+camera and LiDAR, idealized sharing      10 |   20       20   0 |                 0 |        0   0   0 |                0 |                0 |  101/160   63% |     3448  ticks [700]
+camera and LiDAR, timed sharing          10 |   20       20  11 |                10 |       17  19  28 |               10 |                8 |  102/160   64% |     3455  ticks [700]
