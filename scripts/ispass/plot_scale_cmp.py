@@ -23,7 +23,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 N = [8, 16, 32, 64, 128, 256, 512, 1024]
 OFF = {"OpenCDA": (N[:6], [162, 378, 918, 2155, 4913, 14038]),
        "one host": (N[:6], [63, 101, 201, 395, 834, 1704]),
-       "several hosts": (N[3:], [307, 502, 817, 1516, 4512])}
+       "distributed hosts": (N[3:], [307, 502, 817, 1516, 4512])}
 # OpenCDA at 64 vehicles: results/matched_20261129 on the A10 host (Nov 29), 45 ticks. At 128 vehicles:
 # results/matched_full600_20261130 (Nov 30), 600 ticks, vehicles held at their destinations (26,890 ms over 35 ticks on Nov 29)
 # eCAV with perception on one host and on several hosts: runs of Dec 1 in one session of the A10 host, 300 ticks each
@@ -34,23 +34,23 @@ ON = {"OpenCDA": (N[:5], [1290, 2726, 5695, 12192, 26645]),
       # one host: oh2_pr_n8 to n96 and oh2w_pr_n128 (the inference service allocates its GPU memory before the cameras spawn)
       "one host": ([8, 16, 32, 64, 96, 128], [485, 933, 1687, 3407, 5393, 8057]),
       # several hosts: d1_mhpr4_n8 to n128
-      "several hosts": (N[:5], [415, 721, 1288, 2377, 5619])}
+      "distributed hosts": (N[:5], [415, 721, 1288, 2377, 5619])}
 FOUR_GPU = "--one-gpu" not in sys.argv
 if FOUR_GPU:
     # four hosts with the simulator on the eight-GPU host and the sensors rendered by eight CARLA secondaries, one per
     # GPU, four of which share their GPU with a detection replica: c6_sensor_n8, n32, n128, n256 and n512 of Dec 8
     # (300 ticks each, one session, paper_ispass/ecav_dec8_runs). The series on four rendering GPUs that this one
     # replaces: 305, 836, 2640, 5159, 11845 ms (c3_sensor of Dec 1 and Dec 2, paper_ispass/ecav_dec1_runs)
-    ON["eight rendering GPUs"] = ([8, 32, 128, 256, 512], [290, 757, 2283, 4151, 8908])
+    ON["8 rendering GPUs"] = ([8, 32, 128, 256, 512], [290, 757, 2283, 4151, 8908])
     # the same session with the radio delays played back from recorded ns-3 runs (edge option radio=traces) and the
     # measured execution time of the edge service: c6_int_n8, n32, n128, n256 and n512 (300 ticks each,
     # paper_ispass/ecav_dec8_runs, reduced in paper_ispass/scale_series_dec8.json). On four rendering GPUs: 326, 834,
     # 2460, 5202, 12205 ms (c4_int of Dec 7, paper_ispass/scale_series_dec7.json)
-    ON["with radio and edge delays"] = ([8, 32, 128, 256, 512], [301, 757, 2119, 4084, 8656])
+    ON["with system timing"] = ([8, 32, 128, 256, 512], [301, 757, 2119, 4084, 8656])
 STYLE = {"OpenCDA": dict(color="#6e6e6e", marker="x", ls="-"), "one host": dict(color="#2a78d6", marker="o", ls="-"),
-         "several hosts": dict(color="#eb6834", marker="s", ls="--"),
-         "eight rendering GPUs": dict(color="#1baf7f", marker="D", ls=":"),
-         "with radio and edge delays": dict(color="#8f5bd6", marker="^", ls="-.", markerfacecolor="white",
+         "distributed hosts": dict(color="#eb6834", marker="s", ls="--"),
+         "8 rendering GPUs": dict(color="#1baf7f", marker="D", ls=":"),
+         "with system timing": dict(color="#8f5bd6", marker="^", ls="-.", markerfacecolor="white",
                                             markeredgewidth=0.7, linewidth=0.8)}
 plt.rcParams.update({"font.size": 7, "axes.labelsize": 7, "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 7,
                      "axes.titlesize": 7, "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": 0.5,
@@ -60,10 +60,12 @@ plt.rcParams.update({"font.size": 7, "axes.labelsize": 7, "xtick.labelsize": 7, 
 # Both panels share the y range, 0 to 30 s (review comment of Dec 7 in the caption: use the same y axis scale; before,
 # the panel without perception ended at 16 s). Each panel has its own x range: 1,024 vehicles without perception,
 # 128 vehicles (512 with the eight-GPU series) with perception.
+# Labels as in the text of Section VI (Dec 13: ground-truth observations, sensor-derived perception, distributed hosts,
+# 8 rendering GPUs, with system timing for the perception configuration with system timing). The y label takes two lines.
 # five legend entries take three rows. The panel titles stand inside the axes, at the upper right where no series
 # runs, so the figure is 1.33 in tall (page limit of Dec 8; before, titles above the axes and 1.56 in)
 fig, axs = plt.subplots(1, 2, figsize=(3.45, 1.33 if FOUR_GPU else 1.5), sharey=True)
-for ax, data, ttl, top, step, xmax, xt in zip(axs, (OFF, ON), ("without perception", "cameras and LiDAR"), (30, 30), (10, 10),
+for ax, data, ttl, top, step, xmax, xt in zip(axs, (OFF, ON), ("ground-truth observations", "sensor-derived perception"), (30, 30), (10, 10),
                                               (1080, 540 if FOUR_GPU else 136),
                                               ([0, 256, 512, 1024], [0, 128, 256, 512] if FOUR_GPU else [0, 32, 64, 128])):
     for k, (x, y) in data.items():
@@ -75,7 +77,7 @@ for ax, data, ttl, top, step, xmax, xt in zip(axs, (OFF, ON), ("without percepti
     else:
         ax.set_title(ttl, pad=2)
     ax.set_xlabel("vehicles", labelpad=1)
-axs[0].set_ylabel("time per tick (s)", labelpad=1)
+axs[0].set_ylabel("wall-clock time\nper tick (s)", labelpad=1, linespacing=0.95)
 hl = {}
 for a in axs:                      # the eight-GPU series exists in the right panel only
     for hh, ll in zip(*a.get_legend_handles_labels()):
@@ -83,6 +85,6 @@ for a in axs:                      # the eight-GPU series exists in the right pa
 fig.legend(list(hl.values()), list(hl.keys()), loc="upper center", ncol=2 if FOUR_GPU else 3, frameon=False,
            bbox_to_anchor=(0.54, 1.02 if FOUR_GPU else 1.01), columnspacing=1.0, handlelength=1.8, handletextpad=0.4,
            labelspacing=0.2)
-fig.subplots_adjust(left=0.105, right=0.985, bottom=0.248 if FOUR_GPU else 0.22, top=0.672 if FOUR_GPU else 0.76, wspace=0.13)
+fig.subplots_adjust(left=0.135, right=0.985, bottom=0.248 if FOUR_GPU else 0.22, top=0.672 if FOUR_GPU else 0.76, wspace=0.13)
 out = os.path.join(ROOT, "paper_ispass", "fig_scale_cmp.pdf" if FOUR_GPU else "fig_scale_cmp_1gpu.pdf")
 fig.savefig(out); print("wrote", out)
