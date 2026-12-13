@@ -6,9 +6,10 @@ camera and LiDAR perception at two image sizes.
 
 (a) one vehicle: runs with a collision out of the ten runs of each configuration against the measured approach
 speed. (b) columns of 2, 4 and 8 vehicles at one speed: share of the runs in which a following vehicle collides,
-with the count over the runs of the configuration written at each point (one label where the two ground-truth
-sources coincide) (60 runs at 640 by 480, 10 with each
-ground-truth source). The brake start of (a)'s runs is printed and not drawn.
+one point per configuration with its Wilson 95% interval and the count over the runs of the configuration (one
+point and label where the two ground-truth sources coincide) (60 runs at 640 by 480, 10 with each ground-truth
+source). The points are not connected: the intervals of the three column lengths overlap. The brake start of (a)'s
+runs is printed and not drawn.
 Input: paper_ispass/three_level_open_runs.csv (per-run table of the open junction sets: LiDAR at 2.4 m, rear camera
 at x=-2.5 m, cameras of 100 degrees, 200 runs), paper_ispass/column_ext60_runs.csv (columns at 640 by 480) and
 paper_ispass/column_gap1p0_runs.csv (columns with ground truth). Drawn at column width with 7 pt text, included at
@@ -47,6 +48,16 @@ a.set_ylabel("runs with a collision", labelpad=1); a.set_ylim(-0.5, 10.8); a.set
 NS = [2, 4, 8]
 STYLE = {arm: (colr, mk, ls) for arm, _, colr, mk, ls in ARMS}
 COLS = [("gt_all", "column_gap1p0_runs.csv", "gt_all"), ("gt_vis", "column_gap1p0_runs.csv", "gt_vis"), ("onboard", "column_ext60_runs.csv", "onboard_640")]
+OFF = {"gt_all": -0.18, "gt_vis": -0.18, "onboard": 0.18}
+
+
+def wilson(x, n, z=1.959964):
+    """Wilson score interval of x successes in n runs, in percent."""
+    ph = x / n; d = 1 + z * z / n
+    c = (ph + z * z / (2 * n)) / d; h = z * np.sqrt(ph * (1 - ph) / n + z * z / (4 * n * n)) / d
+    return 100.0 * max(0.0, c - h), 100.0 * min(1.0, c + h)
+
+
 marks, kmh = {}, []
 for arm, fname, key in COLS:
     C = [r for r in csv.DictReader(open(os.path.join(ROOT, "paper_ispass", fname))) if r["arm"] == arm and r["valid"] == "1"]
@@ -54,16 +65,20 @@ for arm, fname, key in COLS:
     tot = [sum(1 for r in C if int(r["n"]) == n) for n in NS]
     kmh += [3.6 * float(r["lead_speed"]) for r in C if int(r["n"]) in NS]
     colr, mk, ls = STYLE[key]
-    b.plot(range(len(NS)), [100.0 * x / t for x, t in zip(k, tot)], color=colr, marker=mk, ls=ls, zorder=4 if arm == "gt_all" else 3,
-           markeredgewidth=0.9 if arm == "gt_all" else None)   # the two ground-truth sources coincide, so the cross is drawn on the disc
+    off = OFF[arm]                                      # the two ground-truth sources coincide, so the cross is drawn on the disc
+    pct = [100.0 * x / t for x, t in zip(k, tot)]
+    ci = [wilson(x, t) for x, t in zip(k, tot)]
+    b.errorbar([i + off for i in range(len(NS))], pct, yerr=[[p - lo for p, (lo, hi) in zip(pct, ci)], [hi - p for p, (lo, hi) in zip(pct, ci)]],
+               color=colr, marker=mk, ls="none", elinewidth=0.8, capsize=1.6, capthick=0.6, zorder=4 if arm == "gt_all" else 3,
+               markeredgewidth=0.9 if arm == "gt_all" else None)
     for i, (x, t) in enumerate(zip(k, tot)):
         marks.setdefault((i, x, t), []).append(arm)
-        print("column", arm, "vehicles", NS[i], "runs", t, "with a following-vehicle collision", x)
-for (i, x, t), arms in sorted(marks.items()):          # one count label per distinct point
-    b.annotate("%d/%d" % (x, t), (i, 100.0 * x / t), xytext=(0, 3.5 if x else -3.5), textcoords="offset points", ha="center",
-               va="bottom" if x else "top", fontsize=6.5, color="#333333")
-b.set_xlabel("vehicles in the column", labelpad=1); b.set_xlim(-0.4, len(NS) - 0.6); b.set_xticks(range(len(NS))); b.set_xticklabels([str(n) for n in NS])
-b.set_ylabel("collisions (% of runs)", labelpad=1); b.set_ylim(-4.6, 16.5); b.set_yticks([0, 5, 10, 15])
+        print("column", arm, "vehicles", NS[i], "runs", t, "with a following-vehicle collision", x, "Wilson 95%% interval %.1f to %.1f %%" % ci[i])
+for (i, x, t), arms in sorted(marks.items()):          # one count label per distinct point, above the upper end of its interval
+    b.annotate("%d/%d" % (x, t), (i + OFF[arms[0]], wilson(x, t)[1]), xytext=(0, 1.5), textcoords="offset points",
+               ha="center", va="bottom", fontsize=6.5, color="#333333")
+b.set_xlabel("vehicles in the column", labelpad=1); b.set_xlim(-0.5, len(NS) - 0.5); b.set_xticks(range(len(NS))); b.set_xticklabels([str(n) for n in NS])
+b.set_ylabel("collisions (% of runs)", labelpad=1); b.set_ylim(-2.5, 35.5); b.set_yticks([0, 10, 20, 30])
 b.set_title("(b) following vehicles", pad=2); print("columns: mean speed of the first vehicle %.1f km/h" % np.mean(kmh))
 for ax in (a, b):
     ax.grid(True); ax.set_axisbelow(True)

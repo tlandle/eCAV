@@ -1,0 +1,70 @@
+ 8 veh no delay             leads 20 | share of ticks with a forecast for the car: median  92.6 min  85.2 max  92.6 | window ticks median 81 [81, 81] ends {'cap80': 10} | ticks with a new generation step: median  86.4%
+      values: 85 85 85 85 93 93 93 93 93 93 93 93 93 93 93 93 93 93 93 93
+ 8 veh all terms            leads 20 | share of ticks with a forecast for the car: median  73.2 min  64.3 max  89.7 | window ticks median 71 [68, 76] ends {'contact': 10} | ticks with a new generation step: median  35.0%
+      values: 64 64 65 72 72 72 72 73 73 73 73 75 75 76 76 76 76 79 79 90
+ 8 veh execution+occupancy  leads 20 | share of ticks with a forecast for the car: median  66.2 min  44.4 max  74.6 | window ticks median 72 [70, 81] ends {'contact': 9, 'cap80': 1} | ticks with a new generation step: median  31.2%
+      values: 44 44 49 49 50 56 63 63 64 64 69 69 71 71 71 72 75 75 75 75
+ 8 veh radio                leads 20 | share of ticks with a forecast for the car: median  91.4 min  84.0 max  92.6 | window ticks median 81 [81, 81] ends {'cap80': 10} | ticks with a new generation step: median  86.4%
+      values: 84 84 85 85 90 90 91 91 91 91 91 91 93 93 93 93 93 93 93 93
+ 8 veh rank test, all terms against execution+occupancy: U=332 p=0.000
+16 veh no delay             leads 20 | share of ticks with a forecast for the car: median  92.6 min  85.2 max 100.0 | window ticks median 81 [81, 81] ends {'cap80': 10} | ticks with a new generation step: median  86.4%
+      values: 85 85 85 85 93 93 93 93 93 93 93 93 93 93 93 93 93 93 100 100
+16 veh all terms            leads 20 | share of ticks with a forecast for the car: median  26.0 min  21.4 max  32.9 | window ticks median 72 [70, 81] ends {'contact': 9, 'cap80': 1} | ticks with a new generation step: median   9.2%
+      values: 21 21 25 25 25 25 25 25 26 26 26 26 27 27 27 29 30 31 31 33
+16 veh execution+occupancy  leads 20 | share of ticks with a forecast for the car: median  24.3 min  19.7 max  31.0 | window ticks median 70 [69, 73] ends {'contact': 10} | ticks with a new generation step: median   9.9%
+      values: 20 20 21 22 22 22 24 24 24 24 24 25 26 27 27 28 28 28 30 31
+16 veh radio                leads 20 | share of ticks with a forecast for the car: median  91.4 min  82.7 max  91.4 | window ticks median 81 [81, 81] ends {'cap80': 10} | ticks with a new generation step: median  85.2%
+      values: 83 83 83 83 84 84 84 84 91 91 91 91 91 91 91 91 91 91 91 91
+16 veh rank test, all terms against execution+occupancy: U=258 p=0.116
+
+== 8 vehicles, per run
+arm        run     exec mean  p95   superseded%  window  generation steps seen  share of ticks with a forecast  first forecast tick per lead
+exec+occ   run_8      68.9  101.3      41.0      72         13.0                 44.4   [0, 0]
+exec+occ   run_3      63.3   92.7      43.7      81         15.0                 49.4   [0, 0]
+exec+occ   run_10     73.0  113.8      45.5      72         15.0                 52.8   [0, 0]
+exec+occ   run_9      70.2  106.9      45.0      71         19.5                 63.4   [0, 0]
+exec+occ   run_4      63.0   88.7      40.2      72         22.5                 63.9   [0, 0]
+all terms  run_7      67.4   96.0      45.1      70         20.0                 64.3   [0, 0]
+exec+occ   run_1      61.1   91.3      39.7      70         23.5                 68.6   [0, 0]
+exec+occ   run_6      59.4   88.7      38.0      70         23.0                 71.4   [0, 0]
+exec+occ   run_2      68.2  100.5      45.5      72         22.0                 71.5   [0, 0]
+all terms  run_2      62.3  101.8      35.6      72         25.0                 72.2   [0, 0]
+all terms  run_8      66.8  109.7      39.9      72         25.0                 72.2   [0, 0]
+all terms  run_1      64.3   96.0      38.1      70         24.0                 72.9   [0, 0]
+all terms  run_9      64.1  115.1      39.2      71         24.5                 73.2   [0, 0]
+all terms  run_5      66.3  113.9      37.4      71         25.0                 74.6   [0, 0]
+exec+occ   run_5      61.4   82.9      37.5      71         25.5                 74.6   [0, 0]
+exec+occ   run_7      61.4   92.6      38.0      71         24.5                 74.6   [0, 0]
+all terms  run_4      63.9   99.2      36.6      71         25.0                 76.1   [0, 0]
+all terms  run_3      63.4   95.0      42.2      76         27.0                 76.3   [0, 0]
+all terms  run_6      63.4   90.6      40.7      68         27.0                 77.2   [0, 0]
+all terms  run_10     63.1   99.9      36.4      75         27.5                 78.7   [0, 0]
+correlation of share with superseded%: -0.56
+correlation of share with mean execution time: -0.51
+== 16 vehicles, per run
+arm        run     exec mean  p95   superseded%  window  generation steps seen  share of ticks with a forecast  first forecast tick per lead
+exec+occ   run_1     160.7  233.1      72.7      71          7.0                 19.7   [0, 0]
+all terms  run_5     182.8  235.9      74.1      70          6.0                 21.4   [0, 0]
+exec+occ   run_5     171.3  227.7      73.7      70          5.0                 24.3   [0, 0]
+exec+occ   run_7     180.3  246.0      74.1      70          8.0                 24.3   [0, 0]
+exec+occ   run_10    172.2  244.3      72.9      69          7.0                 24.6   [0, 0]
+exec+occ   run_2     170.6  235.9      73.6      73          7.0                 24.7   [0, 0]
+all terms  run_8     161.3  229.7      71.4      76          7.0                 25.0   [0, 0]
+exec+occ   run_8     164.6  226.3      72.7      72          7.0                 25.0   [0, 0]
+exec+occ   run_9     171.3  261.4      72.9      70          6.5                 25.0   [0, 0]
+all terms  run_1     191.9  250.7      75.5      76          6.5                 25.7   [0, 0]
+all terms  run_4     149.3  218.2      69.0      76          6.5                 25.7   [0, 0]
+all terms  run_7     188.5  243.7      75.5      71          5.5                 26.1   [0, 0]
+exec+occ   run_4     178.4  243.4      74.7      71          6.5                 26.1   [0, 0]
+all terms  run_10    173.1  246.5      72.8      70          5.5                 26.4   [0, 0]
+exec+occ   run_6     192.3  241.8      75.9      70          8.0                 27.1   [0, 0]
+all terms  run_9     184.8  248.7      75.1      70          8.5                 27.9   [0, 0]
+all terms  run_3     173.0  250.0      72.5      71          8.0                 28.2   [0, 0]
+exec+occ   run_3     175.8  220.5      74.3      71          9.0                 28.2   [0, 0]
+all terms  run_6     221.4  277.3      78.4      81          9.5                 29.0   [0, 0]
+all terms  run_2     190.7  252.7      75.5      73          8.5                 30.8   [0, 0]
+correlation of share with superseded%: 0.4
+correlation of share with mean execution time: 0.49
+
+ 8 vehicles, 10 runs: slowest vehicle's perception step mean  138.9 ms [134.4, 143.8] | other vehicles mean  44.6 ms [35.0, 55.5] | charged execution time mean   65.0 ms | edge keys []
+16 vehicles, 10 runs: slowest vehicle's perception step mean  173.0 ms [170.9, 175.2] | other vehicles mean  45.4 ms [33.2, 57.9] | charged execution time mean  173.7 ms | edge keys []
