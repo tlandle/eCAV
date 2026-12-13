@@ -23,7 +23,7 @@ ARCHS = ["I2V object sharing", "V2X2V prediction", "intermediate fusion"]
 # panel titles use the names of the paper text. The key "V2X2V prediction" is the architecture name in the reduced table
 SHORT = {"I2V object sharing": "I2V object\nsharing", "V2X2V prediction": "prediction\nsharing", "intermediate fusion": "intermediate\nfusion"}
 CONDS = ["A", "B", "C", "D"]
-NAME = {"A": "idealized", "B": "compute", "C": "network", "D": "full"}
+NAME = {"A": "idealized", "B": "computation only", "C": "communication only", "D": "combined"}
 STYLE = {"A": dict(color="#52514e", ls="-", marker="o", mfc="#52514e"),
          "B": dict(color="#2f6fb0", ls="--", marker="s", mfc="white"),
          "C": dict(color="#d0801f", ls="-.", marker="^", mfc="white"),
@@ -108,7 +108,7 @@ def draw(ax, xs, cell_of, cond):
 def fig_sweep(cell, lats, panels, path):
     plt = setup()
     from matplotlib.lines import Line2D
-    fig, axes = plt.subplots(1, len(panels), figsize=(3.3, 1.55), sharey=True, squeeze=False)
+    fig, axes = plt.subplots(1, len(panels), figsize=(3.3, 1.68), sharey=True, squeeze=False)   # 0.13 in taller: the legend takes two rows
     axes = axes[0]
     for ax, pn in zip(axes, panels):
         for c in CONDS:
@@ -117,23 +117,23 @@ def fig_sweep(cell, lats, panels, path):
             ax.set_title(SHORT[pn[0]], pad=2, linespacing=0.95)
         else:   # second title line of a live panel; the architecture name spans the group below
             d = delivered(cell, pn, lats)
-            ax.set_title("all delivered" if d > 0.995 else f"{100 * d:.0f}% delivered", pad=2)
+            ax.set_title(f"{100 * d:.0f}% delivery", pad=2)   # share of downlink messages delivered to the receiver
         ax.set_xlim(-0.14, max(lats) / 1000.0 + 0.14); ax.set_ylim(-0.05, 1.05)
         ax.set_xticks([0, 1, 2]); ax.set_xticks([x / 1000.0 for x in lats], minor=True)
         ax.grid(True, lw=0.3, color="#d9d8d2"); ax.tick_params(width=0.5, length=2, pad=1.5)
         ax.tick_params(which="minor", width=0.4, length=1.2)
     axes[0].set_ylabel(YLAB); axes[0].set_yticks([0, 0.5, 1.0])
-    fig.supxlabel("configured delay (s)", fontsize=7, y=0.005)
+    fig.supxlabel("additional delivery delay (s)", fontsize=7, y=0.005)
     h = [Line2D([], [], lw=1.1, ms=3.2, mew=0.8, mec=STYLE[c]["color"], label=NAME[c], **STYLE[c]) for c in CONDS]   # the paper names the conditions, no letters
-    fig.legend(handles=h, loc="upper center", ncol=4, frameon=False, handlelength=2.3, columnspacing=0.9,
+    fig.legend(handles=h, loc="upper center", ncol=2, frameon=False, handlelength=2.3, columnspacing=1.6, labelspacing=0.2,
                handletextpad=0.4, borderaxespad=0.1, bbox_to_anchor=(0.5, 1.0))
-    fig.subplots_adjust(left=0.115, right=0.985, top=0.70, bottom=0.215, wspace=0.12)
+    fig.subplots_adjust(left=0.115, right=0.985, top=0.646, bottom=0.198, wspace=0.12)   # the plot area keeps its size in inches
     # one architecture name over the panels of its sender slots
     for a in ARCHS:
         grp = [ax for ax, pn in zip(axes, panels) if pn[0] == a and pn[1] is not None]
         if grp:
             x0 = grp[0].get_position().x0; x1 = grp[-1].get_position().x1; y1 = grp[0].get_position().y1
-            fig.text((x0 + x1) / 2, y1 + 0.105, a, ha="center", va="bottom", fontsize=7)
+            fig.text((x0 + x1) / 2, y1 + 0.097, a, ha="center", va="bottom", fontsize=7)
     fig.savefig(path); plt.close(fig); print("wrote", path)
 
 

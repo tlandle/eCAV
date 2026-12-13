@@ -1,0 +1,23 @@
+recorded first-contact partner of the first vehicle | runs | min centre distance to the car | car displaced > 0.5 m | history of 30 entries | Tesla in history
+none       122 | 3.76 to 11.06 m |   0 (0.01 to 0.02 m) |   0 |   0
+crossing   110 | 2.56 to 4.04 m | 110 (1.07 to 30.49 m) |   0 | 110
+column       8 | 2.67 to 3.15 m |   8 (5.59 to 16.96 m) |   8 |   0
+
+runs in which the second vehicle collides (13):
+N=2 run 48: recorded partner of the first vehicle crossing | closest to the car 2.97 m at step 206 (first vehicle at 3.7 m/s) | car displaced 17.5 m | second vehicle within 4.7 m of the first from step 309 | history 3 entries, Tesla in it: True
+N=2 run 53: recorded partner of the first vehicle column   | closest to the car 3.06 m at step 204 (first vehicle at 4.9 m/s) | car displaced 13.9 m | second vehicle within 4.7 m of the first from step 252 | history 30 entries, Tesla in it: False
+N=4 run 10: recorded partner of the first vehicle column   | closest to the car 2.67 m at step 206 (first vehicle at 4.4 m/s) | car displaced 15.9 m | second vehicle within 4.7 m of the first from step 257 | history 30 entries, Tesla in it: False
+N=4 run 37: recorded partner of the first vehicle column   | closest to the car 3.03 m at step 203 (first vehicle at 4.7 m/s) | car displaced 17.0 m | second vehicle within 4.7 m of the first from step 268 | history 30 entries, Tesla in it: False
+N=4 run 41: recorded partner of the first vehicle column   | closest to the car 3.02 m at step 205 (first vehicle at 4.1 m/s) | car displaced 13.2 m | second vehicle within 4.7 m of the first from step 256 | history 30 entries, Tesla in it: False
+N=4 run 58: recorded partner of the first vehicle crossing | closest to the car 2.89 m at step 206 (first vehicle at 3.8 m/s) | car displaced 20.0 m | second vehicle within 4.7 m of the first from step 309 | history 3 entries, Tesla in it: True
+N=8 run 6: recorded partner of the first vehicle column   | closest to the car 3.07 m at step 205 (first vehicle at 5.2 m/s) | car displaced 5.6 m | second vehicle within 4.7 m of the first from step 256 | history 30 entries, Tesla in it: False
+N=8 run 7: recorded partner of the first vehicle column   | closest to the car 3.02 m at step 205 (first vehicle at 4.8 m/s) | car displaced 11.6 m | second vehicle within 4.7 m of the first from step 256 | history 30 entries, Tesla in it: False
+N=8 run 13: recorded partner of the first vehicle column   | closest to the car 3.15 m at step 204 (first vehicle at 4.9 m/s) | car displaced 6.7 m | second vehicle within 4.7 m of the first from step 252 | history 30 entries, Tesla in it: False
+N=8 run 21: recorded partner of the first vehicle crossing | closest to the car 3.01 m at step 205 (first vehicle at 4.8 m/s) | car displaced 11.6 m | second vehicle within 4.7 m of the first from step 307 | history 10 entries, Tesla in it: True
+N=8 run 55: recorded partner of the first vehicle crossing | closest to the car 3.05 m at step 205 (first vehicle at 4.8 m/s) | car displaced 3.2 m | second vehicle within 4.7 m of the first from step 254 | history 19 entries, Tesla in it: True
+N=8 run 58: recorded partner of the first vehicle column   | closest to the car 2.95 m at step 206 (first vehicle at 4.1 m/s) | car displaced 11.0 m | second vehicle within 4.7 m of the first from step 255 | history 30 entries, Tesla in it: False
+N=8 run 60: recorded partner of the first vehicle crossing | closest to the car 3.00 m at step 205 (first vehicle at 5.1 m/s) | car displaced 13.1 m | second vehicle within 4.7 m of the first from step 324 | history 6 entries, Tesla in it: True
+N=1: first vehicle recorded with the crossing car 30 | crossing car displaced > 0.5 m 30 | of 60
+N=2: first vehicle recorded with the crossing car 19 | crossing car displaced > 0.5 m 20 | of 60
+N=4: first vehicle recorded with the crossing car 34 | crossing car displaced > 0.5 m 37 | of 60
+N=8: first vehicle recorded with the crossing car 27 | crossing car displaced > 0.5 m 31 | of 60

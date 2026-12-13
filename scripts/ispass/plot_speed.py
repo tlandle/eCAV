@@ -23,8 +23,8 @@ import matplotlib.pyplot as plt
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 R = [r for r in csv.DictReader(open(os.path.join(ROOT, "paper_ispass", "three_level_open_runs.csv"))) if r["bad"] == "0"]
 SPEEDS = [40, 50, 60, 70, 80]
-ARMS = [("gt_all", "ground truth, unrestricted", "#8a8a8a", "x", ":"), ("gt_vis", "ground truth in sensor view", "#003057", "o", "-"),
-        ("onboard_1280", "camera and LiDAR, 1280$\\times$960", "#2a9d8f", "^", "-."), ("onboard_640", "camera and LiDAR, 640$\\times$480", "#eb6834", "s", "--")]
+ARMS = [("gt_all", "unrestricted ground truth", "#8a8a8a", "x", ":"), ("gt_vis", "ground truth in sensor view", "#003057", "o", "-"),
+        ("onboard_1280", "perception, 1280$\\times$960 images", "#2a9d8f", "^", "-."), ("onboard_640", "perception, 640$\\times$480 images", "#eb6834", "s", "--")]
 plt.rcParams.update({"font.size": 7, "axes.labelsize": 7, "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 7,
                      "axes.titlesize": 7, "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": 0.5,
                      "grid.color": "#e3e3e3", "grid.linewidth": 0.4, "lines.linewidth": 1.0, "lines.markersize": 3,
@@ -42,7 +42,7 @@ for arm, lab, colr, mk, ls in ARMS:
         print(arm, s, "km/h measured %.0f" % xs[-1], "runs", len(c), "collided", col[-1], "brake start median %.2f min %.2f max %.2f" % (md[-1], on.min(), on.max()))
     a.plot(xs, col, color=colr, marker=mk, ls=ls, label=lab)
 a.set_xlabel("approach speed (km/h)", labelpad=1); a.set_xlim(33, 81); a.set_xticks([40, 50, 60, 70, 80])
-a.set_ylabel("runs with a collision", labelpad=1); a.set_ylim(-0.5, 10.8); a.set_yticks([0, 2, 4, 6, 8, 10]); a.set_title("(a) one vehicle", pad=2)
+a.set_ylabel("runs with a collision", labelpad=1); a.set_ylim(-0.5, 10.8); a.set_yticks([0, 2, 4, 6, 8, 10]); a.set_title("(a) individual AV", pad=2)
 
 # (b) columns: runs in which a following vehicle collides, by column length
 NS = [2, 4, 8]
@@ -77,9 +77,9 @@ for arm, fname, key in COLS:
 for (i, x, t), arms in sorted(marks.items()):          # one count label per distinct point, above the upper end of its interval
     b.annotate("%d/%d" % (x, t), (i + OFF[arms[0]], wilson(x, t)[1]), xytext=(0, 1.5), textcoords="offset points",
                ha="center", va="bottom", fontsize=6.5, color="#333333")
-b.set_xlabel("vehicles in the column", labelpad=1); b.set_xlim(-0.5, len(NS) - 0.5); b.set_xticks(range(len(NS))); b.set_xticklabels([str(n) for n in NS])
-b.set_ylabel("collisions (% of runs)", labelpad=1); b.set_ylim(-2.5, 35.5); b.set_yticks([0, 10, 20, 30])
-b.set_title("(b) following vehicles", pad=2); print("columns: mean speed of the first vehicle %.1f km/h" % np.mean(kmh))
+b.set_xlabel("AVs in the column", labelpad=1); b.set_xlim(-0.5, len(NS) - 0.5); b.set_xticks(range(len(NS))); b.set_xticklabels([str(n) for n in NS])
+b.set_ylabel("runs with a follower\ncollision (%)", labelpad=1, linespacing=0.95); b.set_ylim(-2.5, 35.5); b.set_yticks([0, 10, 20, 30])
+b.set_title("(b) interacting AVs", pad=2); print("columns: mean speed of the first vehicle %.1f km/h" % np.mean(kmh))
 for ax in (a, b):
     ax.grid(True); ax.set_axisbelow(True)
 h, l = a.get_legend_handles_labels()
