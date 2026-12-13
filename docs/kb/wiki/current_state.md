@@ -11711,3 +11711,30 @@ Repetitions 2 to 10 started Dec 11 13:08 (`logs/dense_split_full.log`), about 67
 **Hosts at 2026-12-11 23:17.** atlas idle. cetus idle (set ended 23:13, GPU at 0%). Azure: no VM running.
 
 **Open.** Page cut (32 lines over, question put to Tyler again per his answer "No cut yet"). Abstract registration Dec 11 AoE (Dec 12 07:00 EST), Tyler's to do on the submission site.
+
+### Block 83 (2026-12-13 15:15): page cut question asked again, Tyler's answer "No cut yet"
+
+**Trial builds (scratchpad `dec8/cut_trials.py`, build without margin comments, nothing written to the paper repository).** Base: 32 lines over nine pages. Items: (1) paragraph "Occluded junction and roadside tracks", (2) Section VII-C "Research applications using eCAV" with the two sentences of the Section VII opening that point to it, (3) the mixed result in "Interacting vehicles" (perception in the first vehicle only against the following vehicles only), (4) five secondary numbers (first track publication under each ground truth source, first detection range at 640x480 up to 56 km/h, fixed delays on the second GPU, median brake delay of the second vehicle, 8 of 13 follower collisions without a first-vehicle contact).
+
+| removed | lines over |
+|---|---|
+| nothing | 32 |
+| 1 | 24 |
+| 3 | 24 |
+| 2 | 19 |
+| 1 + 2 | 11 |
+| 1 + 3 | 16 |
+| 2 + 4 | 11 |
+| 1 + 3 + 4 (all inside Section VII-A) | 7 |
+| 1 + 2 + 4 | 0 |
+| 1 + 2 + 3 | 0 |
+| 2 + 3 + 4 | 0 |
+| 1 + 2 + 3 + 4 | fits, references start on page 9 |
+
+Single small cuts save nothing on their own because the heading of Section VII-C stays at the top of page 10 until 8 or more lines are gone. `landle2026sec` is also cited in Section VII-B (enabled.tex line 210), so removing Section VII-C does not remove the citation.
+
+**Tyler's decision (dialog, answered by Dec 13): "No cut yet".** Options put to him: items 1 + 2 + 4 (recommended), 1 + 2 + 3, 2 + 3 + 4, no cut. The paper stays 32 lines over. Paper deadline Dec 18 AoE.
+
+**Abstract registration.** The deadline (Dec 12 07:00 EST) passed while the dialog was open. Whether the abstract was registered is not visible from here.
+
+**Hosts at 2026-12-13 15:15.** atlas idle. cetus idle. Azure: all eight VMs deallocated. Overleaf repo main 4840d5f, no new overleaf branch.
