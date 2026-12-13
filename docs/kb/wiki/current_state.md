@@ -11907,3 +11907,21 @@ All four runs have their full length and both cars launched. The check script pa
 **Pages.** Build without margin comments: 13 pages, references start in the right column of page 12, about 308 lines over nine pages. Page-count work is deferred to one pass after Sections VII and VIII are reviewed.
 
 **Hosts at 2026-12-13 17:28.** atlas idle. cetus: dense rerun, repetitions 2 to 10 (end about 04:30 on Dec 14).
+
+### Block 93 (2026-12-13 17:33): Section VI fact check complete, three sentences corrected
+
+**Fact check (agent, read-only, scratch scripts under scratchpad agentD).**
+- GPU utilization. The paper's earlier "at most 23%" was the mean of the four rendering-only GPUs over the loaded samples of the 256 and 512 vehicle runs (`scale_profile.py`, 23.2 and 22.9%). The numbers of block 92 (16 to 18% and 32%) were means over the whole sampler file, of which 39% precedes the first tick. Tick loop, 512 vehicles with system timing: 21.3 to 23.3% on GPUs 0 to 3 (render only), 46.4 to 46.7% on GPUs 4 to 7 (render and inference). 256 vehicles: 16.9 to 19.9% and 46.1 to 48.0%.
+- Resolution benchmark ("sixteenfold larger image"): a separate benchmark of Dec 7 on one desktop GPU and one server (`scripts/ispass/camera_scaling_bench.py`, `paper_ispass/camera_scaling_bench_dec7.txt`): time from the return of the world tick to the arrival of the last camera frame, divided by the cameras: 9.68 and 9.30 ms at 320x240 (16 and 64 cameras), 12.29 ms at 1280x960 (32 cameras), a ratio of 1.27 to 1.32. The two resolutions were measured at different camera counts.
+- Sequential delivery: client-side arrival timestamps. Rank correlation of creation order and arrival order 1.00 on one server (4 to 64 cameras), 0.97 to 1.00 pooled over servers in the scale runs with arrival logging. The order per server in multi-server runs is not verified (the sensor-to-server mapping is not in the logs).
+- Wait per camera: last-reporting client's wait (all five sensors) divided by the cameras per server. Four servers from series c4 (18.1, 22.0 ms; c3 gives 17.2 to 17.3 and 21.2 to 21.8), eight from c6 (26.1, 28.9).
+- 90% GPU memory at 128 vehicles: whole-GPU memory in use on the simulator host's GPU (22,112 of 24,512 MiB), in the four-host runs with the CARLA server only.
+- OpenCDA at 128 vehicles: complete 600-tick run, 15,987 s of tick loop (4.44 h), peak 22,108 of 24,512 MiB (90.2%).
+- Edge groups: spatial groups of the start positions (`gen_scale_town06.py split_groups`), consecutive indices, membership fixed for the run. Each RSU joins the edge of the nearest group (at 512 vehicles 14 of 16 edges receive no RSU observations). One independently seeded trace playback per edge process, no coupling between cells.
+- Tracks per publication, c6 with system timing: 9.6, 30.3, 56.0, 54.5, 50.9 pooled at 8 to 512 vehicles (per-edge means 32.5 to 84.7 at 512). Orchestration host CPU busy 1.6 to 1.9% up to 256 vehicles, 48.1% at 512 (192 vehicle clients on that host).
+- Trajectory agreement: maximum planar difference 0.00 m at 0.01 m resolution, 16 vehicles, 300 ticks, mh3_eqxsh_n16 against mh3_eqxmh_n16. With GNSS noise the two deployments differ (noise sequence depends on start-up order).
+- Core counts: vCPUs (36 and 40 recorded with their instance types, the two 64-vCPU client hosts by the jiffies of the guests).
+
+**Paper (Overleaf main 3336a28, second repo b57952e).** Section VI: tick-loop utilization "21 to 23% ... and 46 to 47%", the resolution benchmark named as a separate benchmark on one rendering server with "about 30%", and one sentence on how groups, RSUs and radio cells map to the edge services.
+
+**Hosts at 2026-12-13 17:33.** atlas idle. cetus: dense rerun, repetitions 2 to 10.
