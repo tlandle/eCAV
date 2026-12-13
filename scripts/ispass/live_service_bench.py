@@ -49,7 +49,7 @@ from pathlib import Path
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[2]
-FRAME_MS = 50.0
+FRAME_MS = float(os.environ.get("LSB_FRAME_MS", "50.0"))   # input period; live_service_slowdown.py paces it per slowed step
 UL_BYTES = 16896
 DL_BYTES = 2400
 HDR = struct.Struct("<iiq")          # client id, capture seq, capture time ns

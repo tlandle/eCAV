@@ -151,6 +151,7 @@ class Pipeline:
         m.vehicle_manager_list = []
         m.anchoring = False
         m.cfg = {"edge_dt": 0.05}
+        m._trk_step_s = None      # no measured stride on a bare instance: the manager uses cfg edge_dt (attribute added after this bench)
         self._ab_cfg = edict(dict(vis=False, save_path=None, use_3d_iou=False, thres=2.0, output_dir=None,
                                   min_hits=3, max_age=3, ego_com=None, affi_pro=False, dataset="KITTI",
                                   det_name="deprecated", anchoring=False, dup_x_max=8.0, dup_y_max=2.0,

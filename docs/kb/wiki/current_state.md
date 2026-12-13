@@ -11763,3 +11763,22 @@ Single small cuts save nothing on their own because the heading of Section VII-C
 **Open for Tyler.** Page cut, abstract results paragraph, open-source sentence, Figure 1 labels, whether to run the wall-clock experiment of the second note, whether the dense column keeps its measured time as stated. Abstract registration status unknown. Disclosure under the venue's AI policy is his call.
 
 **Hosts at 2026-12-13 16:00.** atlas idle, cetus idle, Azure all deallocated.
+
+### Block 85 (2026-12-13 16:19): Tyler's decisions on the Dec 13 review, dense rerun with the detector timed alone (cetus), wall-clock experiment (atlas)
+
+**Decisions (dialogs of Dec 13).** Page cut: "No cut yet" (third time; the trial builds of block 84 stand). Dense column timing: "Rerun with isolated timing". Wall-clock experiment of the second CADET note: "Run it now". Abstract: keep the current last paragraph. Open source: replace all three statements. Figure 1: one caption sentence. Third note of Dec 13 (CADET is over-indexed, lead with the deployment problem, reconsider Section VII-C): introduction "No change", Section VII-C "Keep it removed". No planner change (Tyler's question of the afternoon on the brake-then-creep runs got the recommendation not to fix before the deadline and no instruction to fix).
+
+**Paper (Overleaf main dc4d615, second repo fab89c7).** "a platform" in the abstract and the introduction, "The evaluated version of eCAV and its experimental configurations will be made available upon acceptance." at the end of the introduction, Figure 1 caption: "The radio plane models vehicular communication and is separate from the host network that carries simulator data." Build without margin comments: 46 lines over nine pages.
+
+**Dense column rerun (cetus, branch dense-scale code in the file copy, started 16:08).**
+- Code (dense_wt, not yet committed, commit after the gate): `ecav/ml_manager/ml_manager.py` saves the input of every n-th in-process detector call when `ECAV_DETECT_DUMP_DIR` is set. Late fusion edge manager: edge option `detector_ms_file`, with which the detector term of the charged execution time is the slowest of one draw per source from the recorded list. The tracker and predictor time stays measured in the run. Metrics: `composed_delay.detector_term` and `detector_ms_mean`. New `scripts/ispass/detector_alone_bench.py`.
+- Frame dump: one 8-vehicle run of 300 ticks (stamp ispass_dnjdump), 430 calls saved (every seventh call, 3 or 4 images of 640x480).
+- Detector alone on the RTX 3080 Ti, no other compute process: 1,290 timed calls, mean 16.3 ms, median 16.8, p95 17.4, max 17.6 (`tmp/detector_alone_ms.json`). In the earlier sets the charged time was 65 and 174 to 182 ms.
+- Arms: `ispass_dnjti` (scp_denseti_<N>ego: all timing terms) and `ispass_dnjci` (scp_denseci_<N>ego: execution time and occupancy), scenario files from `tmp/gen_dense_iso.py` (differ from scp_denset and scp_densec in `detector_ms_file` and the name only). The radio arm has no execution time and is not rerun. Launcher `tmp/dense_iso_cetus.sh`, gate repetition 1 running, `tmp/dense_iso_continue.sh` checks the gate (`tmp/dense_iso_gatecheck.py`) and then runs repetitions 2 to 10 (`logs/dense_iso_full.log`), about 11 hours.
+
+**Wall-clock experiment (atlas, develop).**
+- `scripts/ispass/live_service_bench.py`: FRAME_MS from the environment variable LSB_FRAME_MS (default 50). `scripts/ispass/live_service_pipeline.py`: `m._trk_step_s = None` on the bare manager instance (attribute added to the manager after Nov 11, the bench failed without it). New `scripts/ispass/live_service_slowdown.py`: wall-clock arm is the live service with its clients paced at one input per 50*k ms, simulated-time arm is the barrier model at the 50 ms step, before and after.
+- Gate (stamp slow_gate, 8 contributors, full pipeline, 10 simulated seconds): simulated time 6.6 updates per simulated second, age p50 / p95 200 / 250 ms, service 113 ms, before and after. Wall clock at real time 8.5, 200 / 250 ms. Wall clock 10 times slower 20.0, 50 / 50 ms, no input superseded.
+- Full run started 16:15 (stamp slow_full, slowdowns 1, 2, 10, 50, 30 simulated seconds each), about 35 minutes. Results under `experiment_results/ispass_timing_slowdown/`.
+
+**Hosts at 2026-12-13 16:19.** atlas: wall-clock experiment. cetus: dense rerun, gate repetition. Azure: all deallocated.
