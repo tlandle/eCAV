@@ -1,0 +1,6 @@
+16:15:36 N= 8 simulated time (before)            updates per simulated s   6.6 | age p50/p95  200/ 250 ms | service 108.9 ms | superseded 67.0%
+16:16:13 N= 8 wall clock,    1x slower than real time updates per simulated s   8.6 | age p50/p95  200/ 250 ms | service 116.6 ms | superseded 57.2%
+16:17:21 N= 8 wall clock,    2x slower than real time updates per simulated s  16.5 | age p50/p95  100/ 200 ms | service 121.2 ms | superseded 17.5%
+16:22:46 N= 8 wall clock,   10x slower than real time updates per simulated s  20.0 | age p50/p95   50/  50 ms | service 119.1 ms | superseded  0.0%
+16:49:31 N= 8 wall clock,   50x slower than real time updates per simulated s  20.0 | age p50/p95   50/  50 ms | service 121.1 ms | superseded  0.0%
+16:49:56 N= 8 simulated time (after )            updates per simulated s   6.6 | age p50/p95  200/ 250 ms | service 112.0 ms | superseded 67.0%

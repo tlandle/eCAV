@@ -1,0 +1,29 @@
+{
+ "stamp": "slow_full",
+ "ns": [
+  8
+ ],
+ "slowdowns": [
+  1.0,
+  2.0,
+  10.0,
+  50.0
+ ],
+ "sim_seconds": 30.0,
+ "warm_sim_seconds": 2.0,
+ "workload": "full",
+ "step_ms": 50.0,
+ "hardware": {
+  "host": "atlas-workstation",
+  "python": "3.10.19",
+  "torch": "2.9.1+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 4080 SUPER",
+  "kernel": "6.8.0-151-generic",
+  "cpu": "Intel(R) Core(TM) i9-14900KF",
+  "cores": 32,
+  "nvidia_smi": "NVIDIA GeForce RTX 4080 SUPER, 565.77, 16376 MiB",
+  "git": "823cbce40de8c95ed90969f791e2037ec687f03e"
+ },
+ "started": "2026-12-13 16:15:12"
+}
