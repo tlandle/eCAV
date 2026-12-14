@@ -78,6 +78,11 @@ for ax, data, ttl, top, step, xmax, xt in zip(axs, (OFF, ON), ("ground-truth obs
         ax.set_title(ttl, pad=2)
     ax.set_xlabel("vehicles", labelpad=1)
 axs[0].set_ylabel("wall-clock time\nper tick (s)", labelpad=1, linespacing=0.95)
+if FOUR_GPU:
+    # the two headline measurements are named at their points (reading pass of Dec 14, the time axis stays linear)
+    note = dict(fontsize=6.5, color="#333333", ha="right", va="bottom")
+    axs[0].annotate("1,024 AVs: 4.5 s", (1024, OFF["distributed hosts"][1][-1] / 1000), xytext=(0, 3), textcoords="offset points", **note)
+    axs[1].annotate("512 AVs: 8.7 s", (512, ON["with system timing"][1][-1] / 1000), xytext=(0, 3), textcoords="offset points", **note)
 hl = {}
 for a in axs:                      # the eight-GPU series exists in the right panel only
     for hh, ll in zip(*a.get_legend_handles_labels()):
