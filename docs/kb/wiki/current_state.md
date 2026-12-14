@@ -12118,3 +12118,34 @@ All four runs have their full length and both cars launched. The check script pa
 **Open.** Zero page slack in the nine-page build. Overlap of the corridor numbers and of the Section VI-B values is Tyler's. Branch dense-scale exists on atlas only.
 
 **Hosts at 2026-12-14 12:25.** No run in progress on atlas or cetus.
+
+### Block 105 (2026-12-14 14:43): related-work review and readability review of the nine-page draft applied, nine pages hold, local commits
+
+**Inputs (both pasted Dec 14, review of `main_fit(10).pdf`).** (1) Related work too thin: replacement text for Section II, Table I precision, extensibility in Section III-B, controls in Section VI-B, space from four categories. (2) Readability pass: context before mechanism, fewer measurements per paragraph, replacement text for the introduction's observation paragraph, Sections III, IV-A, IV-B, IV-C, V, VI-A to VI-D and the conclusion, priorities for what to cut.
+
+**Decisions (dialog, Dec 14).** Introduction, observation paragraph (Overleaf wording): the review's version. Section IV-A results (Overleaf wording): the review's version (three occlusion classes and the 40 to 50 m pair, the 10 to 40 m values and the time to first detection leave the text). Section VI-B driving situations: the review's version (prediction sharing only, the comparison of intermediate feature fusion with prediction sharing at the left turn and its test leave the text).
+
+**Source check of the Section II claims (subagent, primary sources, not re-read by me).**
+- B5GCyberTestV2X (VNC 2026, the cited paper): abstract only, closed access. CARLA with OMNeT++/Simu5G. Intermediate fusion misses a 100 ms latency requirement at "medium densities (10 vehicles)" with 3.2 times the near-miss events of late fusion. The review's "relatively small vehicle populations" and "contention" are not the source's words. Text follows the abstract.
+- CADET (arXiv 2606.04072): modules across vehicles, RSUs, edge nodes and cloud servers (experiments span vehicle, RSU, cloud), network emulation on Mininet, hardware-in-the-loop as a stated capability, asynchronous simulation, latency under 5 to 10 concurrent clients. The source does not use the term wall-clock. Text: "experiments measure the latency of offloaded perception under concurrent clients while the simulation advances asynchronously".
+- Pylot: the control command is held back by the measured pipeline runtime in simulated time (pseudo-asynchronous mode). D3 uses that mode (artifact configuration). Both evaluate one AV.
+- V2Xverse: bandwidth, latency and pose error, in closed loop. MOSAIC: traffic simulation (SUMO) with OMNeT++, ns-3 and its own network models, so the group sentence says "driving or traffic simulation".
+
+**Applied (`dec14/patch34.py`, `patch35.py`, `patch36.py`, previous text as comments).**
+- Abstract: "that the delay a cooperative driving architecture tolerates depends on the driving situation" (follows the Section VI-B decision).
+- Introduction: the two paragraphs of the review. The sentence on the control loop left the introduction (Section III states it). Contribution 3: "1,024 vehicles without perception".
+- Section II: five paragraphs with the comparisons (frameworks, computation timing and distributed execution, communication modeling, dataset-based evaluation, full-system evaluation), about three quarters of a column.
+- Table I: communication cell of Pylot and D3 "not modeled". The four "not in sim. time" cells unchanged (block 102 evidence).
+- Section III: architecture in the order of the information flow. Edge-service timing opens with the 50 ms and 130 ms example, one statement of the admission rule removed. Deployment and extensibility: how architectures are compared, launcher, a new algorithm or service by interface and registered name "without modifying the orchestration runtime" (registries by name in `ecav/core/application/edge/edge_manager/__init__.py`, `ecav/core/tracking/__init__.py`, `ecav/core/application/edge/fusion/__init__.py`, looked up in `sim_api.py` and `ecav2/edge_process.py`). Timing replay: one sentence with the pointer to Section IV-D.
+- Section IV-A: visibility classes defined in the methodology, results in the review's wording. IV-B: opening names the two investigations, transition after the slowdown experiment, age results by importance. IV-C: unequal delivery first.
+- Section V: headings Hardware configuration, Driving environment, Evaluated workloads. Sensor-derived perception: 38% and 85%, CARLA under 5%, rendering servers two to eight 8.6 to 4.1 s. Shared services: "Limiting the number of contributors per edge service does not necessarily bound its computational workload." first.
+- Section VI-A: sensor view against detection errors. VI-B: driving situations as decided, the three architectures' shared parts stated with the fixed-delay experiment, the mechanism sentence (a median of 32 against 60 or 61 distinct forecasts). VI-C: computation as the dominant constraint from Table IV, detector call "timed without other workloads on the GPU". VI-D: first paragraph on what geographic scaling introduces, corridor sentences unchanged.
+- Conclusion: the research problem and the use of the platform, the list of findings removed.
+
+**Removed from the text for the nine pages (restorable from comments).** Section V roadmap sentence, detector request times 54 to 123 ms, sensor wait shares at 32, 128 and 256 vehicles, rendering servers at 512 vehicles and the four-server value, the sentence on separate scaling dimensions, the receiver-trace sentence of the shared services paragraph, "eCAV also runs the edge processes and the RSUs". Section IV-B: slowdown values at 2 times, the 25 ms bound of the full pipeline and the bounds of fusion and detection. Section VI-A opening sentence. Section VI-B: intermediate feature fusion at the left turn and the straight crossing, the McNemar test, the highway merge values. Section VI-D: 77 to 376 ms. Section III: what replay reproduces (in IV-D), the table and trace rationale (in IV-C), the pointer to the validation after result delivery.
+
+**Not adopted.** A cause for the different effect of the 25 ms step on the two workloads (none verified). "Rather than rely on a single encounter" (prose rule). The review's "relatively small vehicle populations" for B5GCyberTestV2X. Corridor sentences (Tyler: keep as is).
+
+**Paper (local, not pushed).** Overleaf repo main 5e657ca, second repo b84e743. `main_fit.pdf` 10 pages, references start at the top of page 10, no overfull box, no undefined reference. `main.pdf` 11 pages. Five live advisor markers. Overleaf-written lines changed in this pass: only the introduction paragraph and the IV-A results, both by the dialog.
+
+**Hosts at 2026-12-14 14:43.** No run in progress on atlas or cetus.
