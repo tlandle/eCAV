@@ -12062,3 +12062,23 @@ All four runs have their full length and both cars launched. The check script pa
 **Open.** Dense column: Table IV and its paragraph carry the values of before the rerun (cetus still running). Figure 4 axes unchanged: the review asks for logarithmic axes, the script records Tyler's decision of Nov 29 against a logarithmic time axis. Table I unchanged. Abstract registration and AI-use disclosure as before.
 
 **Hosts at 2026-12-13 23:55.** atlas idle. cetus: dense rerun in progress.
+
+### Block 102 (2026-12-14 00:12): final reading pass of the nine-page draft, PDFs in the repository directory
+
+**Tyler, Dec 13 to 14.** "I still see the mainpdf at 16 pages": the files `main.pdf` and `main_fit.pdf` in `~/repos/ecav_ispass_overleaf/` were the build of 20:46, because every build of the evening went to the scratchpad only. Both are now copied there after every build (build.sh does it).
+
+**Input (pasted Dec 14).** Final reading pass of `main_fit(8).pdf`: keep the nine-page structure, 23 edits, priorities (definitions of update rate and ground truth, Figure 2 delivery semantics, dense column results, overlap). Eleven of its edits replace sentences with Overleaf wording that had been restored the same night.
+
+**Decisions (dialog, Dec 14).** Overleaf sentences: the review's wording in four of them only (the clocks sentence of the introduction, distributed execution, trajectory agreement, the OpenCDA comparison with the times notation kept), ground truth defined, the other seven keep the Overleaf wording. Corridor result of Section VI-D: keep as is. Push the first commit now.
+
+**Checked before applying.**
+- Delivery: the edge manager stamps a result with admission tick plus ceil((execution + downlink) / step) and releases it in the edge step of that tick. A planner that runs inside the edge step (`_update_agents`: deliver, then `vm.run_step()`) uses it in the same tick. A vehicle client in its own process receives it with the next tick (`ecav/ecav2/edge_process.py`: push the tick, wait for the actors, run the edge step, store the forecasts). Section III-A now states the bound for the scheduled delivery and both cases of consumption, and Figure 2 says "becomes available at t+150, at an age of 150 ms".
+- Update rate: the bench counts results delivered to the consumer per second (`live_service_bench.py`, update_hz), the slowdown experiment multiplies by the slowdown. The text defines the update rate once and says "delivers".
+- Time gap, not headway, in the column experiment. The longer execution time of the live service is stated without a cause.
+- Table I, computation timing of four platforms (subagent, sources read: the papers and the public repositories, not re-read by me): ms-van3t-CARLA and OpenCAMS state synchronous stepping in the paper, Coopernaut and EI-Drive run CARLA in synchronous mode in their code, Coopernaut reports a model latency of 90 ms measured outside the simulation, EI-Drive has a configurable transmission latency that its paper says can stand in for processing latency. The four cells "not in sim. time" are unchanged. Possible refinement for Tyler: Coopernaut as "measured separately".
+
+**Paper.** Pushed: Overleaf main 1fbe654, second repo cb9fc06 (definitions of update rate and p95, delivery statement and Figure 2 label, "Dataset-based evaluation" heading, shared GPU inference purpose, radio cells of 32 vehicles, success defined first with the two arms of the test, the two receivers sentence, Conductor "can extend", abstract and conclusion "executing perception only in the evaluated AV", Figure 4 with the two headline values named). Local, not pushed: the four technical fixes, "We refer to this exact information as ground truth.", Table I labels (AV pipeline, Communication, Reported population, sim.). Build: content ends at the bottom of page 9, references start at the top of page 10, no slack.
+
+**Open.** Dense column values (rerun on cetus in progress). Push of the second commit on Tyler's word. Overlap of the corridor numbers and of the Section VI-B values is Tyler's.
+
+**Hosts at 2026-12-14 00:12.** atlas idle. cetus: dense rerun in progress.
