@@ -1,0 +1,27 @@
+== openscenario_3
+  exact state           0 ms: 50/50 = 1.00, age 146.420, reps 50 distinct | 200 ms: 46/50 = 0.92, age 347.810, reps 50 distinct
+  intermediate fusion   0 ms: 50/50 = 1.00, age 224.930, reps 50 distinct | 200 ms: 38/50 = 0.76, age 425.174, reps 50 distinct
+  prediction sharing    0 ms: 48/50 = 0.96, age 176.542, reps 50 distinct | 200 ms: 46/50 = 0.92, age 375.232, reps 50 distinct
+  cooperative planning  0 ms: 48/50 = 0.96, age 175.298, reps 50 distinct | 200 ms: 45/50 = 0.90, age 376.468, reps 50 distinct
+  I2V object sharing    0 ms: 45/50 = 0.90, age 167.798, reps 50 distinct | 200 ms: 30/50 = 0.60, age 369.812, reps 50 distinct
+== scp
+  exact state           0 ms: 50/50 = 1.00, age 151.173, reps 50 distinct | 200 ms: 30/50 = 0.60, age 351.149, reps 50 distinct
+  intermediate fusion   0 ms: 46/50 = 0.92, age 227.299, reps 50 distinct | 200 ms: 14/50 = 0.28, age 425.262, reps 50 distinct
+  prediction sharing    0 ms: 46/50 = 0.92, age 176.007, reps 50 distinct | 200 ms: 23/50 = 0.46, age 376.497, reps 50 distinct
+  cooperative planning  0 ms: 48/50 = 0.96, age 176.973, reps 50 distinct | 200 ms: 25/50 = 0.50, age 373.271, reps 50 distinct
+  I2V object sharing    0 ms: 43/50 = 0.86, age 170.887, reps 50 distinct | 200 ms: 16/50 = 0.32, age 368.852, reps 50 distinct
+== blind_overtake
+   12.0 m/s | exact state: 1.00(50/50) 1.00(50/50) 0.98(49/50) | prediction sharing: 0.98(49/50) 0.96(48/50) 0.96(48/50)
+   20.0 m/s | exact state: 1.00(50/50) 0.98(49/50) 0.84(42/50) | prediction sharing: 1.00(50/50) 0.98(49/50) 0.76(38/50)
+   28.0 m/s | exact state: 0.98(49/50) 0.74(37/50) 0.04(2/50) | prediction sharing: 0.96(48/50) 0.64(32/50) 0.02(1/50)
+== highway_merge
+    4.0 m/s | exact state: 1.00(50/50) 0.98(49/50) 0.96(48/50) | prediction sharing: 1.00(50/50) 1.00(50/50) 1.00(50/50)
+    6.0 m/s | exact state: 1.00(50/50) 0.98(49/50) 1.00(50/50) | prediction sharing: 0.98(49/50) 1.00(50/50) 0.98(49/50)
+    8.0 m/s | exact state: 0.98(49/50) 0.98(49/50) 1.00(50/50) | prediction sharing: 1.00(50/50) 0.96(48/50) 0.98(49/50)
+   10.0 m/s | exact state: 0.96(48/50) 1.00(50/50) 1.00(50/50) | prediction sharing: 0.98(49/50) 1.00(50/50) 1.00(50/50)
+   12.0 m/s | exact state: 0.98(49/50) 0.98(49/50) 0.96(48/50) | prediction sharing: 0.94(47/50) 0.96(48/50) 0.94(47/50)
+   14.0 m/s | exact state: 1.00(50/50) 1.00(50/50) 0.32(16/50) | prediction sharing: 1.00(50/50) 0.96(48/50) 0.18(9/50)
+   16.0 m/s | exact state: 1.00(50/50) 0.62(31/50) 0.00(0/50) | prediction sharing: 0.98(49/50) 0.48(24/50) 0.00(0/50)
+architecture_age columns: ['architecture', 'N', 'rep', 'frontend_ms', 'tracking_prediction_ms', 'serialization_ms', 'network_ms', 'planner_wait_ms', 'p99_age_ms']
+{'architecture': ['CIP planning', 'Exact-state reference', 'I2V objects', 'Intermediate feature fusion', 'V2X2V prediction'], 'N': ['16', '24', '31', '4', '8']}
+encounter_validation columns: ['geom', 'speed', 'rep', 'measured_kmh', 'freeflow_collision', 'no_coop_collision', 'zero_age_ref_success'] 120 rows
