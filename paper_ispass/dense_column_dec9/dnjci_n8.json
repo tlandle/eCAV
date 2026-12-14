@@ -1,0 +1,582 @@
+{
+ "ispass_dnjci_onboard_n8": {
+  "4": {
+   "vehicles": 8,
+   "ticks": 600,
+   "cars": 2,
+   "launched": 2,
+   "not_launched": [],
+   "car_contacts": 1,
+   "cleared": 0,
+   "contact_with_car": [
+    0
+   ],
+   "contact_with_column": [
+    0,
+    1,
+    4
+   ],
+   "contact_any": [
+    0,
+    1,
+    4
+   ],
+   "passed": 6,
+   "not_passed": [
+    6,
+    7
+   ],
+   "last_cross_tick": 551,
+   "hard_brake_ticks": 1837,
+   "car_events": {
+    "0": [
+     [
+      38,
+      "placed_adopted"
+     ],
+     [
+      129,
+      "launched"
+     ],
+     [
+      200,
+      "contact_109"
+     ],
+     [
+      300,
+      "removed"
+     ]
+    ],
+    "1": [
+     [
+      147,
+      "placed_spawned"
+     ],
+     [
+      582,
+      "launched"
+     ]
+    ]
+   }
+  },
+  "3": {
+   "vehicles": 8,
+   "ticks": 600,
+   "cars": 2,
+   "launched": 2,
+   "not_launched": [],
+   "car_contacts": 1,
+   "cleared": 1,
+   "contact_with_car": [
+    0
+   ],
+   "contact_with_column": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "contact_any": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "passed": 7,
+   "not_passed": [
+    3
+   ],
+   "last_cross_tick": 571,
+   "hard_brake_ticks": 1370,
+   "car_events": {
+    "0": [
+     [
+      39,
+      "placed_adopted"
+     ],
+     [
+      130,
+      "launched"
+     ],
+     [
+      200,
+      "contact_109"
+     ],
+     [
+      300,
+      "removed"
+     ]
+    ],
+    "1": [
+     [
+      148,
+      "placed_spawned"
+     ],
+     [
+      354,
+      "launched"
+     ],
+     [
+      488,
+      "cleared"
+     ]
+    ]
+   }
+  },
+  "2": {
+   "vehicles": 8,
+   "ticks": 600,
+   "cars": 2,
+   "launched": 2,
+   "not_launched": [],
+   "car_contacts": 1,
+   "cleared": 1,
+   "contact_with_car": [
+    0
+   ],
+   "contact_with_column": [
+    0,
+    1,
+    4
+   ],
+   "contact_any": [
+    0,
+    1,
+    4
+   ],
+   "passed": 8,
+   "not_passed": [],
+   "last_cross_tick": 567,
+   "hard_brake_ticks": 1569,
+   "car_events": {
+    "0": [
+     [
+      39,
+      "placed_adopted"
+     ],
+     [
+      128,
+      "launched"
+     ],
+     [
+      199,
+      "contact_109"
+     ],
+     [
+      299,
+      "removed"
+     ]
+    ],
+    "1": [
+     [
+      145,
+      "placed_spawned"
+     ],
+     [
+      456,
+      "launched"
+     ],
+     [
+      585,
+      "cleared"
+     ]
+    ]
+   }
+  },
+  "7": {
+   "vehicles": 8,
+   "ticks": 600,
+   "cars": 2,
+   "launched": 2,
+   "not_launched": [],
+   "car_contacts": 1,
+   "cleared": 1,
+   "contact_with_car": [
+    0,
+    4
+   ],
+   "contact_with_column": [],
+   "contact_any": [
+    0,
+    4
+   ],
+   "passed": 6,
+   "not_passed": [
+    3,
+    7
+   ],
+   "last_cross_tick": 578,
+   "hard_brake_ticks": 1441,
+   "car_events": {
+    "0": [
+     [
+      39,
+      "placed_adopted"
+     ],
+     [
+      131,
+      "launched"
+     ],
+     [
+      205,
+      "contact_170"
+     ],
+     [
+      305,
+      "removed"
+     ]
+    ],
+    "1": [
+     [
+      149,
+      "placed_spawned"
+     ],
+     [
+      438,
+      "launched"
+     ],
+     [
+      572,
+      "cleared"
+     ]
+    ]
+   }
+  },
+  "9": {
+   "vehicles": 8,
+   "ticks": 600,
+   "cars": 2,
+   "launched": 2,
+   "not_launched": [],
+   "car_contacts": 1,
+   "cleared": 1,
+   "contact_with_car": [
+    0
+   ],
+   "contact_with_column": [
+    0,
+    4,
+    5
+   ],
+   "contact_any": [
+    0,
+    4,
+    5
+   ],
+   "passed": 6,
+   "not_passed": [
+    3,
+    7
+   ],
+   "last_cross_tick": 587,
+   "hard_brake_ticks": 1407,
+   "car_events": {
+    "0": [
+     [
+      38,
+      "placed_adopted"
+     ],
+     [
+      130,
+      "launched"
+     ],
+     [
+      200,
+      "contact_109"
+     ],
+     [
+      300,
+      "removed"
+     ]
+    ],
+    "1": [
+     [
+      148,
+      "placed_spawned"
+     ],
+     [
+      442,
+      "launched"
+     ],
+     [
+      575,
+      "cleared"
+     ]
+    ]
+   }
+  },
+  "10": {
+   "vehicles": 8,
+   "ticks": 600,
+   "cars": 2,
+   "launched": 2,
+   "not_launched": [],
+   "car_contacts": 0,
+   "cleared": 2,
+   "contact_with_car": [],
+   "contact_with_column": [],
+   "contact_any": [],
+   "passed": 8,
+   "not_passed": [],
+   "last_cross_tick": 554,
+   "hard_brake_ticks": 1243,
+   "car_events": {
+    "0": [
+     [
+      39,
+      "placed_adopted"
+     ],
+     [
+      131,
+      "launched"
+     ],
+     [
+      265,
+      "cleared"
+     ]
+    ],
+    "1": [
+     [
+      149,
+      "placed_spawned"
+     ],
+     [
+      430,
+      "launched"
+     ],
+     [
+      564,
+      "cleared"
+     ]
+    ]
+   }
+  },
+  "6": {
+   "vehicles": 8,
+   "ticks": 600,
+   "cars": 2,
+   "launched": 2,
+   "not_launched": [],
+   "car_contacts": 0,
+   "cleared": 2,
+   "contact_with_car": [],
+   "contact_with_column": [],
+   "contact_any": [],
+   "passed": 8,
+   "not_passed": [],
+   "last_cross_tick": 548,
+   "hard_brake_ticks": 1171,
+   "car_events": {
+    "0": [
+     [
+      38,
+      "placed_adopted"
+     ],
+     [
+      170,
+      "launched"
+     ],
+     [
+      304,
+      "cleared"
+     ]
+    ],
+    "1": [
+     [
+      187,
+      "placed_spawned"
+     ],
+     [
+      352,
+      "launched"
+     ],
+     [
+      487,
+      "cleared"
+     ]
+    ]
+   }
+  },
+  "8": {
+   "vehicles": 8,
+   "ticks": 600,
+   "cars": 2,
+   "launched": 2,
+   "not_launched": [],
+   "car_contacts": 1,
+   "cleared": 1,
+   "contact_with_car": [
+    0
+   ],
+   "contact_with_column": [
+    0,
+    1,
+    4
+   ],
+   "contact_any": [
+    0,
+    1,
+    4
+   ],
+   "passed": 7,
+   "not_passed": [
+    3
+   ],
+   "last_cross_tick": 542,
+   "hard_brake_ticks": 1680,
+   "car_events": {
+    "0": [
+     [
+      39,
+      "placed_adopted"
+     ],
+     [
+      128,
+      "launched"
+     ],
+     [
+      199,
+      "contact_109"
+     ],
+     [
+      299,
+      "removed"
+     ]
+    ],
+    "1": [
+     [
+      146,
+      "placed_spawned"
+     ],
+     [
+      398,
+      "launched"
+     ],
+     [
+      529,
+      "cleared"
+     ]
+    ]
+   }
+  },
+  "1": {
+   "vehicles": 8,
+   "ticks": 600,
+   "cars": 2,
+   "launched": 2,
+   "not_launched": [],
+   "car_contacts": 1,
+   "cleared": 0,
+   "contact_with_car": [
+    0
+   ],
+   "contact_with_column": [
+    0,
+    4
+   ],
+   "contact_any": [
+    0,
+    4
+   ],
+   "passed": 6,
+   "not_passed": [
+    3,
+    7
+   ],
+   "last_cross_tick": 492,
+   "hard_brake_ticks": 1504,
+   "car_events": {
+    "0": [
+     [
+      38,
+      "placed_adopted"
+     ],
+     [
+      130,
+      "launched"
+     ],
+     [
+      200,
+      "contact_109"
+     ],
+     [
+      300,
+      "removed"
+     ]
+    ],
+    "1": [
+     [
+      147,
+      "placed_spawned"
+     ],
+     [
+      495,
+      "launched"
+     ]
+    ]
+   }
+  },
+  "5": {
+   "vehicles": 8,
+   "ticks": 600,
+   "cars": 2,
+   "launched": 2,
+   "not_launched": [],
+   "car_contacts": 1,
+   "cleared": 1,
+   "contact_with_car": [
+    0
+   ],
+   "contact_with_column": [
+    0,
+    4,
+    5
+   ],
+   "contact_any": [
+    0,
+    4,
+    5
+   ],
+   "passed": 7,
+   "not_passed": [
+    3
+   ],
+   "last_cross_tick": 571,
+   "hard_brake_ticks": 1330,
+   "car_events": {
+    "0": [
+     [
+      38,
+      "placed_adopted"
+     ],
+     [
+      130,
+      "launched"
+     ],
+     [
+      200,
+      "contact_109"
+     ],
+     [
+      300,
+      "removed"
+     ]
+    ],
+    "1": [
+     [
+      148,
+      "placed_spawned"
+     ],
+     [
+      380,
+      "launched"
+     ],
+     [
+      509,
+      "cleared"
+     ]
+    ]
+   }
+  }
+ }
+}

@@ -12082,3 +12082,29 @@ All four runs have their full length and both cars launched. The check script pa
 **Open.** Dense column values (rerun on cetus in progress). Push of the second commit on Tyler's word. Overlap of the corridor numbers and of the Section VI-B values is Tyler's.
 
 **Hosts at 2026-12-14 00:12.** atlas idle. cetus: dense rerun in progress.
+
+### Block 103 (2026-12-14 03:34): dense column set with the detector timed alone complete, Table IV updated in a local commit
+
+**Set (cetus, gate 16:16 to 17:22 on Dec 13, repetitions 2 to 10 from 17:22 to 03:25 on Dec 14).** Two arms at 8 and 16 vehicles, 10 runs each, all at full length (600 and 700 ticks): `ispass_dnjti` (execution time, service occupancy and the radio tables, the paper's combined configuration) and `ispass_dnjci` (execution time and service occupancy, the paper's computation only configuration). The detector term of the charged execution time comes from calls recorded with the detector alone on the GPU (mean 16.3 ms). The other five arms of Table IV have no execution time term and keep the values of the sets of Dec 9 and Dec 11.
+
+| configuration | runs with a collision with a crossing car, 8 / 16 AVs | forecast availability, median, 8 / 16 AVs | charged execution time mean, 8 / 16 AVs | frames superseded, 8 / 16 AVs |
+|---|---|---|---|---|
+| computation only, this set | 8 / 10 of 10 | 74.6 / 24.3% | 53.6 / 157.1 ms | 25.6 / 70.2% |
+| computation only, earlier set | 9 / 10 | 66.2 / 24.3% | 65.0 / 173.7 ms | |
+| combined, this set | 7 / 10 of 10 | 74.8 / 25.7% | 53.0 / 165.3 ms | 26.4 / 70.9% |
+| combined, earlier set | 10 / 10 | 73.2 / 26.0% | 64.5 / 181.7 ms | |
+
+- Age at use of the crossing car's state at the lane leads, median: combined 200 and 388 ms, computation only 150 and 300 ms at 8 and 16 vehicles. New states of the car per second: 7.2 and 1.7 (combined), 7.0 and 1.7 (computation only), 17.3 with idealized sharing.
+- Combined, 8 vehicles: the three runs without a collision are runs 1, 9 and 10, with both cars launched in each and availability of 91, 85 and 83%. The four cars that were not launched belong to runs 3, 5, 6 and 8, each after a collision with the first car, so the count of runs with a collision does not depend on them.
+- Rank test of availability, combined against computation only: p = 0.118 at 8 vehicles, 0.075 at 16.
+- Uplink and downlink of the combined arm: 16.3 and 10.2 ms at 8 vehicles, 24.8 and 28.4 ms at 16.
+
+**Paper (local, not pushed).** Overleaf repo main 4db243a on top of 488972b, second repo e14e26f on top of 4e5d635. Table IV: computation only 8, 10, 75, 24 and combined 7, 10, 75, 26. Paragraph: mean execution time 53 and 165 ms, "an AV collides in seven and ten of the ten runs at 8 and 16 AVs", availability from 75% to 26%. No other sentence of the paper cites these values. Build: `main_fit.pdf` 10 pages with the references at the top of page 10, `main.pdf` 11 pages, no overfull box, both copied to the repository directory. The description of the execution time in the paragraph is unchanged.
+
+**Records (`paper_ispass/dense_column_dec9/`).** `dnjti_n8.json`, `dnjti_n16.json`, `dnjci_n8.json`, `dnjci_n16.json` (per-run outcomes), `table_runs_iso.txt`, `dense_iso_timing.txt`, `dense_iso_availability.txt`, `dense_iso_runs.txt`, `dense_iso_age.txt`, `dense_iso_rate.txt`, `detector_alone_ms.json`, the launcher and gate files (`dense_iso_cetus.sh`, `dense_iso_continue.sh`, `dense_iso_gatecheck.py`, `gen_dense_iso.py`) and the reducers `dense_iso_*.py`, which are the `dense_split_*.py` reducers with the result roots and stamps of the two arms. Raw runs stay on cetus under `~/dense_wt/experiment_results/scp_denseti` and `scp_denseci`.
+
+**Code.** The study's code is branch dense-scale (worktree `dense_wt` on atlas, head 43fb21ce, 14 commits not on the remote).
+
+**Open.** Push of the two local paper commits on Tyler's word. Overlap of the corridor numbers and of the Section VI-B values is Tyler's.
+
+**Hosts at 2026-12-14 03:34.** atlas idle. cetus idle (no simulator process, GPU memory 122 MiB).
