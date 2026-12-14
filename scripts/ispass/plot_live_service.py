@@ -106,8 +106,8 @@ def main():
     rs = [r for r in summary if r["workload"] == a.workload]
     ns = [r["n"] for r in rs]
     fig, ax = plt.subplots(1, 3, figsize=(7.0, 1.75), constrained_layout=True)
-    styles = [("live", "live service", "k", "o", "-"), ("barrier50", "barrier, 50 ms", "C0", "s", "--"),
-              ("barrier25", "barrier, 25 ms", "C1", "^", ":")]
+    styles = [("live", "live service", "k", "o", "-"), ("barrier50", "timing model, 50 ms", "C0", "s", "--"),
+              ("barrier25", "timing model, 25 ms", "C1", "^", ":")]
     for arm, lab, c, mk, ls in styles:
         if f"{arm}.age_p95" not in rs[0]:
             continue
@@ -116,12 +116,12 @@ def main():
     ax[0].set_xlabel("contributors N"); ax[0].set_ylabel("p95 age at use (ms)")
     ax[1].set_xlabel("contributors N"); ax[1].set_ylabel("update rate (Hz)")
     ax[1].axhline(20, color="0.6", lw=0.5)
-    ax[0].legend(frameon=False, handlelength=2.2)
+    ax[1].legend(frameon=False, handlelength=2.2, loc="upper right", bbox_to_anchor=(1.0, 0.93))
     steps = [s for s in (50, 25) if f"barrier{s}.age_p95" in rs[0]]
     err = [float(np.mean([abs(r[f"barrier{s}.err.age_p95"]) for r in rs])) for s in steps]
     cost = [float(np.mean([r[f"barrier{s}.wall_per_sim_s"] for r in rs])) for s in steps]
     ax[2].bar([str(s) for s in steps], err, width=0.45, color="C0")
-    ax[2].set_xlabel("barrier step (ms)"); ax[2].set_ylabel("mean |p95 age error| (ms)")
+    ax[2].set_xlabel("simulation step (ms)"); ax[2].set_ylabel("mean |p95 age error| (ms)")
     ax2 = ax[2].twinx()
     ax2.plot([str(s) for s in steps], cost, color="C3", marker="o")
     ax2.set_ylabel("wall s per simulated s", color="C3")
