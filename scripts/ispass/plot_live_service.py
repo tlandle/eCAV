@@ -41,6 +41,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("stamp")
     ap.add_argument("--workload", default="full")
+    ap.add_argument("--layout", default="slowdown", choices=["slowdown", "step"],
+                    help="slowdown: (a) update rate of a wall-clock service against the slowdown of the simulation, "
+                         "(b) age, (c) rate. step: (a) age, (b) rate, (c) age error and cost against the step")
+    ap.add_argument("--slowdown", default=str(REPO / "paper_ispass" / "timing_slowdown_dec13" / "slow_full_results.json"))
     a = ap.parse_args()
     root = REPO / "experiment_results" / "ispass_timing_live" / a.stamp
     res = json.load(open(root / "results.json"))
@@ -105,26 +109,43 @@ def main():
                          "lines.linewidth": 1.0, "lines.markersize": 3})
     rs = [r for r in summary if r["workload"] == a.workload]
     ns = [r["n"] for r in rs]
-    fig, ax = plt.subplots(1, 3, figsize=(7.0, 1.75), constrained_layout=True)
     styles = [("live", "live service", "k", "o", "-"), ("barrier50", "timing model, 50 ms", "C0", "s", "--"),
               ("barrier25", "timing model, 25 ms", "C1", "^", ":")]
+    if a.layout == "slowdown":
+        fig, ax = plt.subplots(1, 3, figsize=(7.0, 1.42), constrained_layout=True)
+        slow = json.load(open(a.slowdown))
+        wall = sorted([r for r in slow if r["arm"] == "wall clock"], key=lambda r: r["slowdown"])
+        model = [r["update_per_sim_s"] for r in slow if r["arm"] == "simulated time"]
+        xs = range(len(wall))
+        ax[0].plot(xs, [r["update_per_sim_s"] for r in wall], color="k", marker="o", ls="-", label="wall-clock service")
+        ax[0].axhline(float(np.mean(model)), color="C0", ls="--", label="timing model")
+        ax[0].axhline(20, color="0.6", lw=0.5)
+        ax[0].set_xticks(list(xs)); ax[0].set_xticklabels(["%g" % r["slowdown"] for r in wall])
+        ax[0].set_xlabel("slowdown of the simulation (times real time)"); ax[0].set_ylabel("update rate (Hz)")
+        ax[0].set_ylim(0, 22.5); ax[0].legend(frameon=False, handlelength=2.2, loc="center right", bbox_to_anchor=(1.0, 0.52))
+        print("slowdown panel: wall clock", [(r["slowdown"], r["update_per_sim_s"]) for r in wall], "timing model", model)
+        age_ax, rate_ax = ax[1], ax[2]
+    else:
+        fig, ax = plt.subplots(1, 3, figsize=(7.0, 1.75), constrained_layout=True)
+        age_ax, rate_ax = ax[0], ax[1]
     for arm, lab, c, mk, ls in styles:
         if f"{arm}.age_p95" not in rs[0]:
             continue
-        ax[0].plot(ns, [r[f"{arm}.age_p95"] for r in rs], color=c, marker=mk, ls=ls, label=lab)
-        ax[1].plot(ns, [r[f"{arm}.update_hz"] for r in rs], color=c, marker=mk, ls=ls, label=lab)
-    ax[0].set_xlabel("contributors N"); ax[0].set_ylabel("p95 age at use (ms)")
-    ax[1].set_xlabel("contributors N"); ax[1].set_ylabel("update rate (Hz)")
-    ax[1].axhline(20, color="0.6", lw=0.5)
-    ax[1].legend(frameon=False, handlelength=2.2, loc="upper right", bbox_to_anchor=(1.0, 0.93))
-    steps = [s for s in (50, 25) if f"barrier{s}.age_p95" in rs[0]]
-    err = [float(np.mean([abs(r[f"barrier{s}.err.age_p95"]) for r in rs])) for s in steps]
-    cost = [float(np.mean([r[f"barrier{s}.wall_per_sim_s"] for r in rs])) for s in steps]
-    ax[2].bar([str(s) for s in steps], err, width=0.45, color="C0")
-    ax[2].set_xlabel("simulation step (ms)"); ax[2].set_ylabel("mean |p95 age error| (ms)")
-    ax2 = ax[2].twinx()
-    ax2.plot([str(s) for s in steps], cost, color="C3", marker="o")
-    ax2.set_ylabel("wall s per simulated s", color="C3")
+        age_ax.plot(ns, [r[f"{arm}.age_p95"] for r in rs], color=c, marker=mk, ls=ls, label=lab)
+        rate_ax.plot(ns, [r[f"{arm}.update_hz"] for r in rs], color=c, marker=mk, ls=ls, label=lab)
+    age_ax.set_xlabel("contributors N"); age_ax.set_ylabel("p95 age at use (ms)")
+    rate_ax.set_xlabel("contributors N"); rate_ax.set_ylabel("update rate (Hz)")
+    rate_ax.axhline(20, color="0.6", lw=0.5)
+    rate_ax.legend(frameon=False, handlelength=2.2, loc="upper right", bbox_to_anchor=(1.0, 0.93))
+    if a.layout == "step":
+        steps = [s for s in (50, 25) if f"barrier{s}.age_p95" in rs[0]]
+        err = [float(np.mean([abs(r[f"barrier{s}.err.age_p95"]) for r in rs])) for s in steps]
+        cost = [float(np.mean([r[f"barrier{s}.wall_per_sim_s"] for r in rs])) for s in steps]
+        ax[2].bar([str(s) for s in steps], err, width=0.45, color="C0")
+        ax[2].set_xlabel("simulation step (ms)"); ax[2].set_ylabel("mean |p95 age error| (ms)")
+        ax2 = ax[2].twinx()
+        ax2.plot([str(s) for s in steps], cost, color="C3", marker="o")
+        ax2.set_ylabel("wall s per simulated s", color="C3")
     for x, t in zip(ax, "abc"):
         x.set_title(f"({t})", loc="left", fontsize=7, pad=2)
     out = root / "fig_live_service.pdf"
