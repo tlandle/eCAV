@@ -12207,3 +12207,20 @@ All four runs have their full length and both cars launched. The check script pa
 **Paper (local, not pushed).** Overleaf repo main e99dcf9, second repo 0d563c2 (also carries the `\KR` macro in `main.tex`). `main_fit.pdf` 10 pages, body fills nine pages, references start at the top of page 10, no free line, no overfull box. `main.pdf` 11 pages. PDFs in the repository directory at 22:25. Five live `\ad` markers and one live `\KR` marker. Overleaf-written lines changed: the three decided replacements and the abstract line with the advisor comment. `dec13/build.sh` hides `\KR` in the fit build.
 
 **Hosts at 2026-12-14 22:26.** No run started in this block.
+
+### Block 109 (2026-12-14 22:37): review of the change report applied and pushed on Tyler's word, OpenCDA at 64 vehicles for 300 ticks running on the A10 host
+
+**Inputs (Dec 14).** Pasted review of the change report of block 108: the abstract sentence must name what incurs the cost (advisor comment), run OpenCDA at 64 vehicles for 300 ticks, keep the highway-merge measurement with its delay explicit, keep the check on recorded traces and the distinction between scheduled delivery and consumption by the planner, do not compress the restored explanations, remove redundant numbers first. Tyler: "did you push the changes" (answer: no, local), "push after finishing the review", "and make sure to address kishore's comment".
+
+**Checked.** Highway merge in the export (prediction sharing, 0 / 200 / 400 ms): 12 m/s 47, 48, 47 of 50; 16 m/s 49, 24, 0 of 50. "None at 16 m/s" holds at 400 ms only, so the sentence names the delay.
+
+**Applied (`dec15/patch39.py` steps main and s1; previous text as comments).**
+- Abstract: "Accounting for these effects requires rendering sensor observations and executing vehicle and infrastructure software, increasing the computational cost of evaluation as the number of participants grows." The advisor comment stays live after the sentence with a reply marker.
+- Section VI-B: "In the highway merge at 400 ms, success falls from at least 47 of 50 runs at closing speeds up to 12 m/s to none at 16 m/s."
+- Section IV-B: "Across 92 recorded traces, the implementation reproduces the model's admission and delivery schedules for all 54,534 invocations."
+- Section III-A: "The planner consumes the result at that tick or, when the vehicle client executes before the edge service, at the next tick."
+- Space, numbers that a figure shows or that repeat: time per tick of the three scaling points of Figure 4 (1.7, 1.5, 4.5 s), median and p95 of the 512-vehicle run, the two OpenCDA ratios in one sentence. Seven trims of two to four words at short paragraph endings (age at use definition, perception latency, Conductor paragraph, limitation on cells).
+
+**Paper (pushed).** Overleaf repo main 0e928af (e99dcf9 comparative reading pass, 0e928af this block), second repo master 39c308c (0d563c2, 39c308c). Both in sync with their remotes. No new `overleaf-*` branch. `main_fit.pdf` 10 pages, body fills nine pages, references start at the top of page 10, no overfull box. `main.pdf` 11 pages. Five live `\ad` markers, one live `\KR` marker. Overleaf needs a pull from GitHub.
+
+**OpenCDA rerun (A10 host edge-server, started 22:33 EST, script `~/competitors/opencda_dec14_n64.sh`, copy in the scratchpad `dec15/a10/`, output `~/competitors/results/matched_n64_300_20261214`, log `~/competitors/logs/opencda_dec14_n64.log`).** Same sweep script and bench as the 600-tick run of Nov 30, matched cameras, dense layout. Gate at 8 vehicles, 60 ticks: 1,270 ms per tick (1,295 on Nov 23, 1,343 on Nov 29). Then 64 vehicles, 300 ticks, budget 7,200 s. Root disk of the host has 790 MB free, the run writes about 30 MB. The VM was deallocated before the run and has to be deallocated after it. Open: read the result, replace the 64-vehicle point of Figure 4 and the run-length sentence of Section V, recompute the ratio with perception at 8 to 64 vehicles.
