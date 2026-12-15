@@ -24,13 +24,14 @@ N = [8, 16, 32, 64, 128, 256, 512, 1024]
 OFF = {"OpenCDA": (N[:6], [162, 378, 918, 2155, 4913, 14038]),
        "one host": (N[:6], [63, 101, 201, 395, 834, 1704]),
        "distributed hosts": (N[3:], [307, 502, 817, 1516, 4512])}
-# OpenCDA at 64 vehicles: results/matched_20261129 on the A10 host (Nov 29), 45 ticks. At 128 vehicles:
+# OpenCDA at 64 vehicles: results/matched_n64_300_20261214 on the A10 host (Dec 14), 300 ticks, 11,694.5 ms per tick
+# (paper_ispass/opencda_dec14; 12,192 ms over 45 ticks on Nov 29, results/matched_20261129). At 128 vehicles:
 # results/matched_full600_20261130 (Nov 30), 600 ticks, vehicles held at their destinations (26,890 ms over 35 ticks on Nov 29)
 # eCAV with perception on one host and on several hosts: runs of Dec 1 in one session of the A10 host, 300 ticks each
 # (paper_ispass/ecav_dec1_runs). The step of the simulator on that host differs by about 10% between sessions, so the
 # two series are taken from one session. Earlier runs: one host 435, 812, 1559 (mh3_pdense, Nov 23) and 3028 ms
 # (onehost_pr_n64, Nov 30); several hosts 354, 657, 1190, 2131 (mh3_mhpr4, Nov 23) and 4760 ms (f600_mhpr4_n128, Nov 30).
-ON = {"OpenCDA": (N[:5], [1290, 2726, 5695, 12192, 26645]),
+ON = {"OpenCDA": (N[:5], [1290, 2726, 5695, 11695, 26645]),
       # one host: oh2_pr_n8 to n96 and oh2w_pr_n128 (the inference service allocates its GPU memory before the cameras spawn)
       "one host": ([8, 16, 32, 64, 96, 128], [485, 933, 1687, 3407, 5393, 8057]),
       # several hosts: d1_mhpr4_n8 to n128

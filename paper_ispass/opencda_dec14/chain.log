@@ -1,0 +1,10 @@
+2026-12-15 03:33:51 chain start
+2026-12-15 03:34:20 opencda_dense_n8_percon_mapon_cam640 ticks=60
+2026-12-15 03:36:57 opencda_dense_n8_percon_mapon_cam640 exit 0 
+2026-12-15 03:36:57 sweep end
+2026-12-15 03:37:25 opencda_dense_n64_percon_mapon_cam640 ticks=300
+2026-12-15 04:40:35 opencda_dense_n64_percon_mapon_cam640 exit 0 
+2026-12-15 04:40:35 sweep end
+7795 MiB, 24512 MiB
+/dev/root         252864 252154       695 100% /
+2026-12-15 04:40:35 opencda n64-300 end
