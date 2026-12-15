@@ -12149,3 +12149,21 @@ All four runs have their full length and both cars launched. The check script pa
 **Paper (local, not pushed).** Overleaf repo main 5e657ca, second repo b84e743. `main_fit.pdf` 10 pages, references start at the top of page 10, no overfull box, no undefined reference. `main.pdf` 11 pages. Five live advisor markers. Overleaf-written lines changed in this pass: only the introduction paragraph and the IV-A results, both by the dialog.
 
 **Hosts at 2026-12-14 14:43.** No run in progress on atlas or cetus.
+
+### Block 106 (2026-12-14 20:30): Section II carries the review's statements about prior work, nine pages hold, local commits
+
+**Input (Tyler, Dec 14, after the report of block 105).** "trust the review on the information that it gave you....". The report had listed the places where the Section II text followed a source check in place of the review's sentences.
+
+**Applied (`dec14/patch37.py` step a, previous text as comments, file `contents/requirements.tex`).**
+- V2Xverse: "under communication constraints" (was "under bandwidth, latency, and pose-error constraints").
+- Pylot and D3: "represents measured execution times of AV software components in simulated time", "Their evaluations focus on individual AV pipelines."
+- CADET: "distributes AV software across heterogeneous vehicle, roadside, edge, and cloud computing resources, using network emulation and hardware-in-the-loop execution to evaluate deployment configurations. Its wall-clock experiments characterize computation and communication costs under concurrent workloads." Followed by the review's sentence on preserving these costs when simulation throughput decreases, the sentence of the readability review on shared services, and the review's closing sentence ("limits the frequency at which vehicles receive updated information").
+- Communication modeling: the four co-simulation platforms "integrate driving or traffic simulation with communication models". B5GCyberTestV2X "demonstrates that communication contention can negate the benefits of sharing richer sensor observations, even at relatively small vehicle populations." The platform sentence reads "complements these capabilities by accounting for measured edge-service execution times alongside modeled communication, because both determine when shared information reaches a planner."
+
+**Not in the text.** The review's sentence "Researchers can select statistical models, receiver traces, or live network simulation ..." adds four lines past page nine (step b, tested and reverted). Section III-C states the choice. Section IV-B: the review asks for a cause of the different effect of the 25 ms step and supplies none, unchanged. Table I: the review's item on the "not in sim. time" cells names no platform, cells unchanged.
+
+**Paper (local, not pushed).** Overleaf repo main fc812e8, second repo 6552960, each two commits ahead of its remote (5e657ca and b84e743 of block 105 below them). `main_fit.pdf` 10 pages, references start at the top of page 10, no overfull box. `main.pdf` 11 pages. Both PDFs copied to the repository directory at 20:29. Five live advisor markers.
+
+**Memory.** `feedback_pasted_reviews_cumulative.md`: statements a pasted review supplies about prior work go into the paper as the review words them (interpretation of the instruction above).
+
+**Hosts at 2026-12-14 20:30.** No run started in this block.
