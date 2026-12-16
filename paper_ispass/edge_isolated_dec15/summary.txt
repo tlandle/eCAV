@@ -1,0 +1,10 @@
+Isolated edge-service benchmark, Dec 15 (A10 host, one host with perception, edge options radio=traces compute_delay=measured service_occupancy=on input_dump).
+Replay: scripts/ispass/edge_replay_bench.py, 3 repetitions, first 20 invocations per edge left out (5 in the gate). Means weighted by invocations.
+
+run          ticks  ms/tick  edges  invocations  published tracks  live tracks  isolated track+predict (ms)  in the run track+predict (ms)  run/isolated
+iso_gate_n8     60    464.5      1           53               8.5          9.6   5.9 + 1.4 =   7.3            6.8 +  0.6 =   7.4            1.012
+iso_n32        300   1597.2      1          178              33.7         41.6  42.2 + 6.4 =  48.6           46.6 + 11.5 =  58.1            1.196
+iso_n128       300   7157.1      4          285              53.1         84.8 112.4 + 7.4 = 119.8          146.1 + 12.3 = 158.4            1.322
+
+iso_n128 per edge (isolated total, in the run total, published tracks): edge0 103.6 158.6 53.6 | edge1 170.9 238.0 48.8 | edge2 93.7 113.9 53.6 | edge3 133.6 160.2 54.9
+Isolated totals by repetition agree within 2 ms per edge. The tracker's live track count is equal in the run and in the replay for every edge.

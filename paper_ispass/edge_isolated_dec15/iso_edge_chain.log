@@ -1,0 +1,21 @@
+2026-12-15 20:16:01 chain start
+2026-12-15 20:16:01 iso_gate_n8 start (8 vehicles, 60 ticks)
+2026-12-15 20:19:42 iso_gate_n8: 2026-12-15 20:19:42 iso_gate_n8 exit 0: [SCALE_TOWN06] SUMMARY ticks=60 mean=464.5ms p50=460.2ms p99=733.6ms (first 5 ticks excluded)
+59
+edge0: 53 invocations | live tracks run 9.6 replay 9.6, published 8.5, detections per frame 15.5 | isolated tracking 5.9 + prediction 1.4 = 7.3 ms (p95 7.5) | in the run 6.8 + 0.6 = 7.4 ms (p95 9.3)
+2026-12-15 20:19:49 iso_n32 start (32 vehicles, 300 ticks)
+2026-12-15 20:34:27 iso_n32: 2026-12-15 20:34:27 iso_n32 exit 0: [SCALE_TOWN06] SUMMARY ticks=300 mean=1597.2ms p50=1620.5ms p99=1894.0ms (first 5 ticks excluded)
+2026-12-15 20:34:27 replay iso_n32:
+199
+edge0: 178 invocations | live tracks run 41.6 replay 41.6, published 33.7, detections per frame 62.3 | isolated tracking 42.2 + prediction 6.4 = 48.6 ms (p95 86.8) | in the run 46.6 + 11.5 = 58.1 ms (p95 67.7)
+2026-12-15 20:35:05 iso_n128 start (128 vehicles, 300 ticks)
+2026-12-15 21:47:29 iso_n128: 2026-12-15 21:47:29 iso_n128 exit 0: [SCALE_TOWN06] SUMMARY ticks=300 mean=7157.1ms p50=7087.6ms p99=7817.5ms (first 5 ticks excluded)
+2026-12-15 21:47:29 replay iso_n128:
+92
+edge0: 71 invocations | live tracks run 82.3 replay 82.3, published 53.6, detections per frame 78.3 | isolated tracking 98.6 + prediction 5.0 = 103.6 ms (p95 133.8) | in the run 146.4 + 12.2 = 158.6 ms (p95 198.8)
+edge1: 49 invocations | live tracks run 112.3 replay 112.3, published 48.8, detections per frame 81.8 | isolated tracking 164.8 + prediction 6.1 = 170.9 ms (p95 336.4) | in the run 228.8 + 9.2 = 238.0 ms (p95 458.7)
+edge2: 91 invocations | live tracks run 68.8 replay 68.8, published 53.6, detections per frame 81.1 | isolated tracking 83.5 + prediction 10.2 = 93.7 ms (p95 139.9) | in the run 102.9 + 11.0 = 113.9 ms (p95 136.5)
+edge3: 74 invocations | live tracks run 88.6 replay 88.6, published 54.9, detections per frame 84.6 | isolated tracking 126.5 + prediction 7.2 = 133.6 ms (p95 305.8) | in the run 144.1 + 16.1 = 160.2 ms (p95 369.1)
+2026-12-15 21:50:14 edge-server deallocated
+running: 
+2026-12-15 21:50:20 chain end
