@@ -1,0 +1,7 @@
+2026-12-15 21:02:00 gate ended, check:
+ 8 vehicles, all timing terms              : runs 1 | detector term recorded_alone at arrival mean 17.4 ms | execution mean 56.7 p95 103.6 ms | occupancy mean 36.6 p95 76.4 ms, over 50 ms 9.8% | uplink 15.5 downlink 9.7 ms | superseded 14.9% | ticks 600 | cars launched 2 of 2 | vehicles hit by a car [] | pass
+ 8 vehicles, execution time and occupancy  : runs 1 | detector term recorded_alone at arrival mean 17.3 ms | execution mean 52.9 p95 69.1 ms | occupancy mean 34.9 p95 47.8 ms, over 50 ms 4.7% | uplink 0.0 downlink 0.0 ms | superseded 11.2% | ticks 600 | cars launched 2 of 2 | vehicles hit by a car [] | pass
+16 vehicles, all timing terms              : runs 1 | detector term recorded_alone at arrival mean 17.4 ms | execution mean 141.0 p95 197.2 ms | occupancy mean 114.6 p95 177.1 ms, over 50 ms 95.6% | uplink 24.3 downlink 27.8 ms | superseded 64.1% | ticks 700 | cars launched 2 of 2 | vehicles hit by a car [0, 1] | pass
+16 vehicles, execution time and occupancy  : runs 1 | detector term recorded_alone at arrival mean 17.4 ms | execution mean 141.5 p95 209.1 ms | occupancy mean 115.4 p95 188.2 ms, over 50 ms 99.2% | uplink 0.0 downlink 0.0 ms | superseded 64.8% | ticks 700 | cars launched 2 of 2 | vehicles hit by a car [0, 1, 4] | pass
+2026-12-15 21:02:00 gate check passed, repetitions 2 to 10 start
+2026-12-16 07:02:11 full set ended

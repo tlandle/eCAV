@@ -1,0 +1,23 @@
+arm        run     exec mean  p95   superseded%  window  generation steps seen  share of ticks with a forecast  first forecast tick per lead
+exec+occ   run_10    165.9  239.7      68.4      81          6.5                 19.1   [0, 0]
+exec+occ   run_8     147.5  219.0      67.0      76          7.0                 19.7   [0, 0]
+all terms  run_1     141.0  197.2      64.1      70          6.5                 22.1   [0, 0]
+exec+occ   run_7     134.5  219.3      62.8      70          5.5                 22.1   [0, 0]
+all terms  run_4     164.2  214.3      70.4      71          7.0                 22.5   [0, 0]
+exec+occ   run_4     155.6  211.4      67.4      71          8.0                 22.5   [0, 0]
+all terms  run_5     184.2  248.8      71.2      70          6.0                 22.9   [0, 0]
+exec+occ   run_5     176.5  234.3      71.7      70          5.0                 22.9   [0, 0]
+all terms  run_6     164.1  236.0      69.4      71          6.5                 23.2   [0, 0]
+all terms  run_9     147.8  193.4      66.1      81          9.5                 24.1   [0, 0]
+exec+occ   run_1     141.5  209.1      64.8      70          7.0                 24.3   [0, 0]
+all terms  run_8     140.5  200.3      64.7      72          7.5                 24.3   [0, 0]
+all terms  run_7     144.1  205.6      63.2      69          6.0                 24.6   [0, 0]
+exec+occ   run_9     170.9  224.6      70.8      70          8.5                 25.0   [0, 0]
+exec+occ   run_2     137.6  218.1      62.8      73          7.5                 25.3   [0, 0]
+all terms  run_2     141.6  202.5      62.9      73          8.0                 26.0   [0, 0]
+all terms  run_10    180.9  242.5      72.4      71          7.0                 28.2   [0, 0]
+exec+occ   run_3     149.6  242.9      66.0      70          9.0                 28.6   [0, 0]
+exec+occ   run_6     139.8  221.3      63.8      70          8.0                 28.6   [0, 0]
+all terms  run_3     154.4  214.3      67.4      70          9.0                 31.4   [0, 0]
+correlation of share with superseded%: -0.09
+correlation of share with mean execution time: -0.08

@@ -1,0 +1,8 @@
+I2V object sharing   B computation only  Nov 20: 10/10/10  10/10/10  10/10/10  10/9/10  10/10/10  0/0/10  0/0/10 | threshold 1800 (success 1800) | execution 17.8 ms, detector 0.0, occupancy 0.0, superseded nan%
+I2V object sharing   B computation only  Dec 15: 10/10/10  10/10/10  10/10/10  10/10/10  10/10/10  0/0/10  0/0/10 | threshold 1800 (success 1800) | execution 16.2 ms, detector 13.1, occupancy 3.4, superseded 0.3%
+I2V object sharing   D combined          Nov 20: 10/9/10  10/10/10  10/10/10  10/10/10  10/10/10  0/0/10  0/0/10 | threshold 1800 (success 1800) | execution 17.8 ms, detector 0.0, occupancy 0.0, superseded nan%
+I2V object sharing   D combined          Dec 15: 10/10/10  10/10/10  10/10/10  10/10/10  10/10/10  0/0/10  0/0/10 | threshold 1800 (success 1800) | execution 16.1 ms, detector 13.0, occupancy 3.3, superseded 0.4%
+prediction sharing   B computation only  Nov 20: 10/7/10  10/10/10  10/10/10  10/10/10  10/10/10  0/0/10  0/0/10 | threshold 1800 (success 1800) | execution 19.4 ms, detector 0.0, occupancy 0.0, superseded nan%
+prediction sharing   B computation only  Dec 15: 10/10/10  10/10/10  10/10/10  10/10/10  10/10/10  3/2/10  0/0/10 | threshold 1800 (success 1800) | execution 17.0 ms, detector 12.6, occupancy 4.8, superseded 0.5%
+prediction sharing   D combined          Nov 20: 10/7/10  10/10/10  10/10/10  10/10/10  10/10/10  2/2/10  0/0/10 | threshold 1800 (success 1800) | execution 19.9 ms, detector 0.0, occupancy 0.0, superseded nan%
+prediction sharing   D combined          Dec 15: 10/9/10  10/10/10  10/10/10  10/10/10  10/10/10  0/0/10  0/0/10 | threshold 1800 (success 1800) | execution 17.0 ms, detector 12.6, occupancy 4.8, superseded 0.5%

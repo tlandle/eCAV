@@ -1,0 +1,88 @@
+diff --git a/ecav/core/application/edge/edge_manager/edge_manager_prediction_late_fusion_ab3dmot_linear_predictor.py b/ecav/core/application/edge/edge_manager/edge_manager_prediction_late_fusion_ab3dmot_linear_predictor.py
+index 172d8407..1035b74b 100644
+--- a/ecav/core/application/edge/edge_manager/edge_manager_prediction_late_fusion_ab3dmot_linear_predictor.py
++++ b/ecav/core/application/edge/edge_manager/edge_manager_prediction_late_fusion_ab3dmot_linear_predictor.py
+@@ -379,6 +379,16 @@ class PredictionLateFusionEdge(AB3DMOTStateTransferMixin, _BaseEdgeManager):
+             self._det_alone_rng = random.Random()
+             logger.info("detector term from %d recorded calls of %s (mean %.1f ms)", len(self._det_alone_ms),
+                         _det_file, float(np.mean(self._det_alone_ms)))
++        #   detector_term: where the detector term of compute_delay=measured is charged under service_occupancy=on.
++        #     'occupancy' (default, every set before Dec 15): the invocation occupies the service for the detector,
++        #     tracker and predictor time. 'arrival': the sources detect on their own hardware, so the frame reaches
++        #     the edge after the slowest source's detector call and the uplink, and the service is occupied for its
++        #     own tracker and predictor time only.
++        self._det_term_at = str(cfg.get("detector_term", "occupancy")).lower()
++        if self._det_term_at not in ("occupancy", "arrival"):
++            raise ValueError("detector_term must be occupancy or arrival, got %r" % self._det_term_at)
++        self._last_det_ms = 0.0
++        self._occ_charge_ms: list = []
+         self._dl_sampler = _get_lut_sampler() if self._lut_dl else None
+         self._cav_world_ref = cav_world
+         self._last_edge_compute_ms = 0.0
+@@ -837,11 +847,11 @@ class PredictionLateFusionEdge(AB3DMOTStateTransferMixin, _BaseEdgeManager):
+                 extra_ms += cfg_ms
+             ul_ticks = int(math.ceil((ul_ms + extra_ms) / self._sim_dt_ms))
+             arrival = frame_idx + ul_ticks
+-            net_arrival = frame_idx + int(math.ceil((ul_ms + cfg_ms) / self._sim_dt_ms))
++            net_arrival = frame_idx + int(math.ceil((self._det_at_arrival_ms() + ul_ms + cfg_ms) / self._sim_dt_ms))
+         else:
+             arrival = self.latency_model.stamp(frame_idx)
+-            net_arrival = arrival
+             service_ms = self._composed_extra_ms(frame_idx, objects, 0.0, replay=_rep)
++            net_arrival = arrival + int(math.ceil(self._det_at_arrival_ms() / self._sim_dt_ms))
+             arrival += int(math.ceil(service_ms / self._sim_dt_ms))
+         self._after_uplink_collect(objects, beacons, frame_idx)
+         if self._occupancy.enabled:
+@@ -861,10 +871,24 @@ class PredictionLateFusionEdge(AB3DMOTStateTransferMixin, _BaseEdgeManager):
+         f = self._occupancy.admit(tick, arrived)
+         if f is None:
+             return
+-        self._occupancy.occupy(tick, self._last_composed_compute_ms)
++        charge_ms = self._last_composed_compute_ms
++        det_ms = self._det_at_arrival_ms()
++        if det_ms:
++            # the detector term has delayed the arrival: the service runs its tracker and predictor only
++            charge_ms = max(0.0, charge_ms - det_ms)
++            service_ms = max(0.0, service_ms - det_ms)
++        self._occupancy.occupy(tick, charge_ms)
++        self._occ_charge_ms.append(charge_ms)
+         self._jitter_buffer.push(
+             f[0], tick + int(math.ceil(service_ms / self._sim_dt_ms)), f[1])
+ 
++    def _det_at_arrival_ms(self):
++        """Detector term of the newest frame when it is charged to the sources (detector_term=arrival under
++        service occupancy), else 0."""
++        if self._det_term_at == "arrival" and self._occupancy.enabled:
++            return float(self._last_det_ms)
++        return 0.0
++
+     # ------------------------------------------------------------------
+     def _composed_extra_ms(self, frame_idx, objects, ul_ms, replay=None):
+         """Measured compute and table downlink added to a frame's stamp
+@@ -874,6 +898,7 @@ class PredictionLateFusionEdge(AB3DMOTStateTransferMixin, _BaseEdgeManager):
+             compute_ms = float(replay.get("compute_ms", 0.0))
+             dl_ms = float(replay.get("dl_ms", 0.0))
+             self._last_composed_compute_ms = compute_ms
++            self._last_det_ms = 0.0     # a replayed stamp carries the sum only
+             if compute_ms or dl_ms or ul_ms:
+                 self._composed_rows.append((int(frame_idx), compute_ms, float(ul_ms), dl_ms))
+             return compute_ms + dl_ms
+@@ -892,6 +917,7 @@ class PredictionLateFusionEdge(AB3DMOTStateTransferMixin, _BaseEdgeManager):
+                 # hardware: the slowest of the last call per source
+                 det_ms = max(float(r.get("total_e2e_ms", 0.0)) for r in rows[-n_src:])
+             self._det_term_ms.append(det_ms)
++            self._last_det_ms = det_ms
+             compute_ms = det_ms + self._last_edge_compute_ms
+         dl_ms = 0.0
+         if self._dl_sampler is not None:
+@@ -2182,6 +2208,10 @@ class PredictionLateFusionEdge(AB3DMOTStateTransferMixin, _BaseEdgeManager):
+                 'frames_superseded_in_transit': int(self._frames_superseded),
+                 'detector_term': 'recorded_alone' if self._det_alone_ms else 'calls_of_this_run',
+                 'detector_ms_mean': float(np.mean(self._det_term_ms)) if self._det_term_ms else 0.0,
++                'detector_term_at': self._det_term_at,
++                'occupancy_ms_mean': float(np.mean(self._occ_charge_ms)) if self._occ_charge_ms else 0.0,
++                'occupancy_ms_p95': float(np.percentile(self._occ_charge_ms, 95)) if self._occ_charge_ms else 0.0,
++                'occupancy_over_50ms': float(np.mean(np.asarray(self._occ_charge_ms) > 50.0)) if self._occ_charge_ms else 0.0,
+             }
+         if getattr(self, '_occupancy', None) is not None and self._occupancy.enabled:
+             metrics['service_occupancy'] = self._occupancy.metrics()

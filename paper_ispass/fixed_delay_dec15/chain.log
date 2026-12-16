@@ -1,0 +1,15 @@
+2026-12-15 20:40:53 chain start, 5b4fd4b5 with 3 modified files
+2026-12-15 20:53:09 gate ended, check:
+ispass_fid13ref prediction sharing B lat    0: occupancy off | detector at occupancy mean 13.3 ms | execution 18.2 (p95 22.0) ms | occupancy charge 0.0 (p95 0.0) ms | superseded 0.0% | collisions 0 | s_op 1 | pass
+ispass_fid13ref prediction sharing B lat 1800: occupancy off | detector at occupancy mean 13.0 ms | execution 17.3 (p95 21.3) ms | occupancy charge 0.0 (p95 0.0) ms | superseded 0.0% | collisions 0 | s_op 1 | pass
+ispass_fid13gate i2v                B lat    0: occupancy on | detector at arrival mean 12.8 ms | execution 16.1 (p95 19.7) ms | occupancy charge 3.3 (p95 6.8) ms | superseded 0.3% | collisions 0 | s_op 1 | pass
+ispass_fid13gate i2v                D lat    0: occupancy on | detector at arrival mean 12.9 ms | execution 16.2 (p95 20.0) ms | occupancy charge 3.3 (p95 6.9) ms | superseded 0.3% | collisions 0 | s_op 1 | pass
+ispass_fid13gate i2v                B lat 1800: occupancy on | detector at arrival mean 12.7 ms | execution 15.5 (p95 19.1) ms | occupancy charge 3.2 (p95 6.9) ms | superseded 0.3% | collisions 0 | s_op 1 | pass
+ispass_fid13gate i2v                D lat 1800: occupancy on | detector at arrival mean 12.9 ms | execution 15.9 (p95 20.3) ms | occupancy charge 3.4 (p95 7.2) ms | superseded 0.3% | collisions 0 | s_op 1 | pass
+ispass_fid13gate prediction sharing B lat    0: occupancy on | detector at arrival mean 12.8 ms | execution 17.7 (p95 21.6) ms | occupancy charge 5.0 (p95 8.5) ms | superseded 0.3% | collisions 0 | s_op 1 | pass
+ispass_fid13gate prediction sharing D lat    0: occupancy on | detector at arrival mean 13.4 ms | execution 18.7 (p95 22.3) ms | occupancy charge 5.4 (p95 8.5) ms | superseded 1.1% | collisions 0 | s_op 1 | pass
+ispass_fid13gate prediction sharing B lat 1800: occupancy on | detector at arrival mean 13.2 ms | execution 17.5 (p95 22.0) ms | occupancy charge 4.8 (p95 8.9) ms | superseded 0.3% | collisions 0 | s_op 1 | pass
+ispass_fid13gate prediction sharing D lat 1800: occupancy on | detector at arrival mean 13.3 ms | execution 17.9 (p95 22.8) ms | occupancy charge 5.2 (p95 9.1) ms | superseded 0.3% | collisions 0 | s_op 1 | pass
+2026-12-15 20:53:09 gate check passed, full set starts
+2026-12-16 02:30:43 full set ended
+2026-12-16 02:30:43 chain end
