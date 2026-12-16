@@ -489,6 +489,21 @@ class PredictionLateFusionEdge(AB3DMOTStateTransferMixin, _BaseEdgeManager):
             self.mot_cfg.vel_window = cfg.get('vel_window')
         self.mot_category = 'Car'
         self.tracker = AB3DMOT(self.mot_cfg, self.mot_category)
+        # input_dump=<directory> (edge option, default off): per invocation, the detections handed to the tracker,
+        # the trajectories handed to the predictor and the measured tracker and predictor times are written to
+        # <directory>/edge<k>/t<tick>.pkl, so that scripts/ispass/edge_replay_bench.py can run the same tracker
+        # and predictor on them without the simulation (isolated service time).
+        self._input_dump_dir = None
+        self._input_dump_frames: list = []
+        _dump = cfg.get("input_dump", None)
+        if _dump:
+            self._input_dump_dir = os.path.join(str(_dump), "edge%s" % os.environ.get("ECAV_EDGE_INDEX", "0"))
+            os.makedirs(self._input_dump_dir, exist_ok=True)
+            with open(os.path.join(self._input_dump_dir, "config.pkl"), "wb") as _f:
+                pickle.dump({"mot_cfg": dict(self.mot_cfg), "mot_category": self.mot_category,
+                             "prediction_steps": int(getattr(self, "_pred_steps", 25)),
+                             "vehicles": len(getattr(self, "vehicle_manager_list", []) or []),
+                             "rsus": len(getattr(self, "rsu_manager_list", []) or [])}, _f)
 
         # Jitter buffer: detections are stamped with per-packet arrival
         # times and drained in source-tick order (Apollo/Autoware pattern).
@@ -921,6 +936,16 @@ class PredictionLateFusionEdge(AB3DMOTStateTransferMixin, _BaseEdgeManager):
             self._dl_bytes_by_src.pop(old, None)
 
     # ------------------------------------------------------------------
+    def _dump_bytes(self, obj):
+        """Pickled copy of a service input for input_dump. A failure turns the dump off and never stops the run."""
+        try:
+            return pickle.dumps(obj)
+        except Exception as e:      # an input that does not pickle: no record, the run continues
+            logger.warning("input_dump disabled: %s", e)
+            self._input_dump_dir = None
+            return None
+
+    # ------------------------------------------------------------------
     def _composed_extra_ms(self, frame_idx, objects, ul_ms, replay=None):
         """Measured compute and table downlink added to a frame's stamp
         (zero unless compute_delay=measured or lut_dl is set). replay: the
@@ -1096,6 +1121,8 @@ class PredictionLateFusionEdge(AB3DMOTStateTransferMixin, _BaseEdgeManager):
                     # the yield point for 98 publishes and the ego's own copy
                     # was published back to it).
                     self._apply_pending_rotations(tick)
+                    if self._input_dump_dir:
+                        self._input_dump_frames.append((int(source_tick), self._dump_bytes(dets_all)))
                     _t0 = time.perf_counter()
                     _n_trk_before = len(self.tracker.trackers)
                     tracks, _ = self.tracker.track(dets_all, source_tick)
@@ -1224,6 +1251,7 @@ class PredictionLateFusionEdge(AB3DMOTStateTransferMixin, _BaseEdgeManager):
                 geom_dup_tracks=tick_record.geom_dup_tracks,
             )
 
+            _dump_trajs = self._dump_bytes(self.tracked_trajectories) if self._input_dump_dir else None
             with frame.time("prediction"):
                 t0 = time.perf_counter()
                 # On a tick with no newly drained frame the published state is
@@ -1249,6 +1277,14 @@ class PredictionLateFusionEdge(AB3DMOTStateTransferMixin, _BaseEdgeManager):
                 # edge-side service time of this step (tracker + predictor),
                 # consumed by the next frame's stamp when compute_delay=measured
                 self._last_edge_compute_ms = float(self._step_track_ms) + float(predict_ms)
+                if self._input_dump_dir and _dump_trajs is not None:
+                    with open(os.path.join(self._input_dump_dir, "t%06d.pkl" % int(tick)), "wb") as _f:
+                        pickle.dump({"tick": int(tick), "source_tick": latest_source_tick,
+                                     "frames": self._input_dump_frames, "trajs": _dump_trajs,
+                                     "track_ms": float(self._step_track_ms), "predict_ms": float(predict_ms),
+                                     "trackers": len(self.tracker.trackers), "tracks": int(num_tracks),
+                                     "predictions": int(num_predictions)}, _f)
+                    self._input_dump_frames = []
 
                 # Compute tracking metrics
                 track_metrics = self._compute_tracking_metrics(
