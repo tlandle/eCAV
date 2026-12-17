@@ -92,7 +92,7 @@ run () { local site="$1" tag="$2"; shift 2; local R="$WT/evaluation_outputs/${OU
   # gates recorded, not fatal (Dec 16): every khonsu/top1 run gets one line in _gates.txt
   case "$tag" in *_khonsu_*|*_top1_*)
     local fired=no; grep -q "\[FIREROW\].*rule=\(theta\|top1\)" "$log" 2>/dev/null && fired=yes
-    echo "$tag trigger_fired=$fired diversity=\"$(python3 scripts/diag/check_mode_diversity.py "$log" 2>&1 | tail -1)\"" >> "$R/_gates.txt" ;;
+    echo "$tag trigger_fired=$fired diversity=\"$(python3 "$MAIN/scripts/diag/check_mode_diversity.py" "$log" 2>&1 | tail -1)\"" >> "$R/_gates.txt" ;;
   esac; }
 arm_env () { case "$1" in
     khonsu)    echo "MIGRATION_MODE=warm TRIGGER_MODE=mtr" ;;
