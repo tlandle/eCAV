@@ -12676,3 +12676,24 @@ At lower density (t400, t1600, five seeds) the tuned proximity trigger reaches 9
 - Not merged into khonsu-dist yet; the carla-ndm agent is working from khonsu-dist with w4a and w5.
 
 **Block 123 (ISPASS follow-up review), dialog and push (2026-12-17 11:45).** Tyler's answers in the dialog: "Push now" and "Do not cite" for the public eCAV preprint (arXiv 2506.16535). The ISPASS manuscript is the full version of that preprint under a different title, so no citation of it is added. Pushed: Overleaf repo main 8852c73, second repo master 9dba46f. No Overleaf edit since b4dd536. Overleaf needs a pull from GitHub. The Conductor citation stays in the third person, as the pasted note on the ISPASS policy confirms. Still Tyler's: AI-use disclosure, abstract registration and the tool checkbox in HotCRP.
+
+### Block 129 (2026-12-17 16:27): ISPASS limitations name the dense-column experiment (table delays without loss), committed locally
+
+**Input.** Tyler pasted one remaining clarification: III-A says the multi-AV configurations retain contributions whose uplinks are modeled as lost, Section VII states it for the 512-vehicle experiment only; if the same holds for the dense column of VI-C, the limitations should name both. No experiment requested. No Overleaf commit since 8852c73.
+
+**What the code and the records say.**
+- The dense column (prediction-sharing manager, radio=table) draws uplink and downlink delays with Ns3LutSampler.sample_ms, which draws no loss (sample_with_loss is not called): edge_manager_prediction_late_fusion_ab3dmot_linear_predictor.py lines 846 and 975. Every message is delivered after its sampled delay, in both directions.
+- Delivery ratio of the tables (ns3_uplink_lut.csv, ns3_downlink_lut.csv): 1.00 at 8 transmitters for every payload. At 16 transmitters 0.942 uplink and 0.971 downlink at 1 KB, 1.00 and 0.983 at 16.9 KB, interpolated in log payload.
+- Message size of the runs: the recorded mean downlink delay at 16 AVs is 28.3 ms (ispass_dnjta_n16, 27.7 to 30.6 per run), which the table gives at about 6.1 KB (96 B plus 48 B per object, about 125 objects in the merged list). At that size the delivery ratio is 0.979 on both links, about 2% loss. At 8 AVs: 9.9 ms, about 3.2 KB, delivery ratio 1.00.
+- Fixed-delay experiment of VI-B (tables for 24 transmitters, messages of 0.3 to 0.5 KB): delivery ratio 1.00 on both links, so no loss is omitted there.
+- 512-vehicle experiments (traces): unchanged, about 5% of uplink messages modeled as lost, contributions stay, downlink loss applied per receiver.
+
+**Applied (local commits 2ff2fe6 in ~/repos/ecav_ispass_overleaf, b2ac84c in ~/repos/ecav_ispass, not pushed).**
+- VII, Communication modeling: "The dense-column experiment applies statistical-table delays but not the losses, approximately 2% at 16 transmitters."
+- III-A: "In the evaluated multi-AV configurations, uplink loss does not remove a contribution from the input (Section VII)."
+- VI-C: "with delays from the statistical tables for 8 and 16 transmitters", and "whereas none occurs when accounting only for communication delays".
+- Nine pages hold without a cut: the last column had two free lines, and a slack test (extra lines after the conclusion) shows it is now exactly full. main_fit.pdf 10 pages, main.pdf 11 pages, five live \ad, one live \KR, Overleaf-written lines unchanged.
+
+**Open, Tyler's.** Push of 2ff2fe6 and b2ac84c. AI-use disclosure, abstract registration and the tool checkbox in HotCRP.
+
+**Tooling.** Scratchpad dec17/patch46.py, backup dec17/bak46.
