@@ -12697,3 +12697,5 @@ At lower density (t400, t1600, five seeds) the tuned proximity trigger reaches 9
 **Open, Tyler's.** Push of 2ff2fe6 and b2ac84c. AI-use disclosure, abstract registration and the tool checkbox in HotCRP.
 
 **Tooling.** Scratchpad dec17/patch46.py, backup dec17/bak46.
+
+**Block 129 (ISPASS limitation on table delays without loss), push (2026-12-17 16:29).** Tyler's dialog answer "Push now": Overleaf repo main 2ff2fe6, second repo master b2ac84c. No Overleaf edit since 8852c73. Overleaf needs a pull from GitHub.
