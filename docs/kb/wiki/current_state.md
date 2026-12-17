@@ -12559,3 +12559,34 @@ Khonsu lead sweep on pNEUMA (1, 2, 3, 4 s): 99.3, 93.3, 84.9, 76.8; wrong destin
 **A10 gate.** Site k4, seed 1, six arms, started 22:38 (03:38 UTC on the VM), outputs /mnt/khonsu/idfix_wt/evaluation_outputs/branch_2e_k4, log /mnt/khonsu/branch_2e_k4.log.
 
 **Azure client (carla-client3).** 32 physical cores. Its /mnt is erased at the 01:00 shutdown. Reprioritized at 22:36: round-1 seed sweep stopped (the parameter sweep covers its policies), round-2 seed sweep continues, parameter sweep restarted in priority order (pNEUMA slots, then seed 1 of t1600, t3623, t400, then further seeds). Two set-up fixes there: libXrender and libatomic for duarouter under /mnt/khonsu/syslibs, pyproj 3.7.1 for the pNEUMA projection.
+
+### Block 123 (2026-12-16 22:44): ISPASS follow-up review of the pushed PDF and the note on the Conductor citation applied, committed locally
+
+**Input.** Two pastes from Tyler: a review of main_fit(20261217-033400).pdf (the build of c77538f; "close to submission-ready", localized changes, priorities High: Figure 3 workload references, admission example, verify the spacing parameter, interpret the dense-column results) and a note on the ISPASS double-blind citation policy ("Conductor [14] uses eCAV" is compliant: own work cited in the third person, references not omitted). No Overleaf commit since b4dd536.
+
+**Checks against our data and code.**
+- Update rate at or below the live rate: holds at every N for the full edge pipeline. For fusion and detection at one contributor the 25 ms model gives 20.01 against 20.00 Hz (live_service_summary.json), so the sentence is scoped to the full edge pipeline, which Figure 3(c) plots.
+- p95 bound of 67 ms: both workloads (block 121). The sentence names both workloads and says that Figure 3(b) shows the full edge pipeline.
+- Lost uplink in the multi-AV configurations: edge_manager_prediction_late_fusion_ab3dmot_linear_predictor.py takes the uplink delay of the slowest sender whose message completed (ns3_trace_sampler.uplink, the completion flag of the managed vehicle is not used) or the maximum of the table samples, and merges every sender's payload. The input arrives with the last successful transmission and a lost contribution stays in the input without an arrival time of its own. III-A says so.
+- Vehicle spacing: no run changed. The generator has always placed 12 m apart up to 256 vehicles, 10 m at 512 and 8 m at 1,024 (block 121). The earlier text "12 m" was inexact. The sentence now gives the three values.
+- Track counts 42/34 and 85/53 are per invocation of one edge service (iso_n32, iso_n128), the vehicle counts are total populations.
+
+**Applied (local commits 8852c73 in ~/repos/ecav_ispass_overleaf, 9dba46f in ~/repos/ecav_ispass, not pushed).**
+- Abstract: runtime sentence without the pronoun, last finding separates computation (processing rate) from communication (delivery of results).
+- Introduction: "regardless of sensor visibility", "Shared information is useful only if it arrives in time for the vehicle to respond", contribution 2 names simulated time.
+- Related work: closing synthesis ("Combining these components within a closed-loop environment ...").
+- III-A: why no collection timeout is needed, a lost contribution remains in the input.
+- IV-B: admission example ("is still executing when the next input arrives at 50 ms"), p95 sentence and update-rate sentence scoped, run-in heading "Implementation verification.".
+- V: opening wording, "supports ... but runs out of memory", spacing per population, "At a total population of 32 vehicles, each tracker ...".
+- VI-A: methodology sentence without "otherwise open view", "the number of runs with collisions". VI-B: parallel sentences for the timing configurations, Table III labels "fully served" and "partially served" (tabcolsep 2.6 pt). VI-C: Conductor sentence ("uses eCAV to investigate this tradeoff, limiting the number of fused vehicles to bound age at use"), interpretation of the two populations ("At 8 AVs, collision outcomes vary ... At 16 AVs, every run that accounts for computation ends in a collision, whereas no collision occurs when accounting only for communication.").
+
+**Not applied.**
+- "and supersedes older ones" stays in III-A: Figure 2 and VI-C use the term.
+- For space (the review marks each as optional or "if space"): the 17 ms contributor detection time in VI-C, the quantization sentence in the limitations, the delivery ratios in Table III.
+- Contribution 2 ends at "in simulated time" (the clause "determining when services process inputs and vehicles receive results" added a line).
+
+**Nine pages.** The edits added 10 lines. Recovered with one-line trims, each commented out with a note "nine pages after the follow-up review": "directly" and "We refer to ... as" in the second paragraph of the introduction, "the wall-clock time required to execute AV software" to "wall-clock execution time", "this saturation point" to "this point", "respectively" and "perception" in the IV-A results sentence, "common" in the placement sentence, "through its perception pipeline" in III-B, and a shorter form of the latency sentence in VI-A ("With either delay, the number of runs with collisions ..."). main_fit.pdf 10 pages (nine of content, references from the top of page 10), main.pdf 11 pages, no overfull box, five live \ad, one live \KR. Overleaf-written lines: same set as after block 121.
+
+**Open, Tyler's.** Push of 8852c73 and 9dba46f. Whether to cite the public eCAV preprint (arXiv 2506.16535) in the third person, as the citation note suggests. AI-use disclosure, abstract registration and the tool checkbox in HotCRP.
+
+**Tooling.** Scratchpad dec16/patch45.py (steps rev8, fitC), backup dec16/bak45.
