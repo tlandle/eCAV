@@ -36,7 +36,8 @@ SITES_JSON = os.environ.get(
 class Scenario_1(BasicScenario):
 
     def __init__(self, world, ego_vehicles, config, randomize=False,
-                 debug_mode=False, criteria_enable=True, timeout=180):
+                 debug_mode=False, criteria_enable=True, timeout=180,
+                 vehicle_index=-1, scenario_params=None, distributed=False):
         self._map = CarlaDataProvider.get_map()
         self.timeout = timeout
         self.site_key = os.environ['BRANCH_SITE']            # k2 | k3 | k4

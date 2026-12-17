@@ -1577,6 +1577,7 @@ class ScenarioManager:
             if _run_out is not None:
                 edge['run_output_dir'] = _run_out
 
+            destination = None   # set by the edge's member vehicles; an edge without members has none
             manager_cls  = _select_edge_manager(edge)
             edge_manager = manager_cls(
                 self.world, edge, self.cav_world,
@@ -1679,14 +1680,15 @@ class ScenarioManager:
               #                             y=edge['destination'][1],
               #                             z=edge['destination'][2])
 
-              edge_manager.set_destination(destination)
-              logger.debug("Set Destination")
+              if destination is not None:
+                  edge_manager.set_destination(destination)
+                  logger.debug("Set Destination")
               edge_manager.start_edge()
               logger.debug("Started edge")
               edge_list.append(edge_manager)
 
-            except Exception as e:
-              logger.debug("Can't create edge manager: ", e)
+            except Exception:
+              logger.warning("edge %d was not created", e, exc_info=True)
 
         return edge_list
 
