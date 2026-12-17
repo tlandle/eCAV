@@ -12618,3 +12618,25 @@ Khonsu lead sweep on pNEUMA (1, 2, 3, 4 s): 99.3, 93.3, 84.9, 76.8; wrong destin
 **First live Town12 run (stage M0a).** Agent on Azure carla-ndm (auto-shutdown schedule Disabled, persistent data disk): separate checkout of khonsu-dist on the VM, 200 ticks, perception off, 8 edges, 8 CAVs, 8 RSUs, 56 background vehicles; time box three hours; logs to evaluation_outputs/khonsu_dist/m0a/; the agent deallocates the VM at the end.
 
 **Still running.** W3 (handoff package, branch khonsu-dist-w3). Azure client replay sweeps (mirror by 00:40).
+
+### Block 126, Khonsu (2026-12-17 00:20): junction gate read on three sites and three hosts, block running, handoff package and launcher/lander packages done
+
+**Per-site gate, seed 1, six arms, padded predictor (lander scripts/branching/junction_dest_land.py; logs mirrored to evaluation_outputs/junction/{a10,cetus}/branch_2e_<site>, atlas logs in idfix_wt/evaluation_outputs/branch_2e_<site>).**
+
+| site (exits, town) | host | oracle | constant-velocity trigger | EdgeWarp | replicate | khonsu (MTR theta) | top1 (MTR top mode) |
+|---|---|---|---|---|---|---|---|
+| k3 (3, Town04) | atlas | ready, 0.75 s | ready, 0.75 s | ready, 0.80 s | ready, 0.75 s | record at the crossing only | record at the crossing only |
+| k2 (2, Town01) | atlas, cetus | ready, 0.55 s | ready, 0.55 s | ready, 0.60 s | ready, 0.55 s | record at the crossing only | record at the crossing only |
+| k4 (4, Town03) | A10 (cetus four arms so far, same) | ready, 0.65 s | ready, 0.65 s | ready, 0.75 s | ready, 0.65 s | record at the crossing only | record at the crossing only |
+
+Destination by lead (one seed per site): the MTR probability on the exit taken is 0.000 at every lead from 0.25 to 4 s at all three sites; at k3 theta is exceeded for a wrong exit between 1.0 and 1.5 s; the constant-velocity pick equals the exit taken from 1.25 s (k3, k4) and 2.0 s (k2) before the crossing. Mode diversity of the MTR-arm runs: k3 82.9% and 100%, k2 70.3% and 87.6% (atlas), k4 99.5% and 93.0% (A10); all in <outdir>/_gates.txt. Runs take about 4.5 min (k3) and 3.3 min (k2) on atlas, 7.7 min on the A10 (k4), 8.5 min on cetus (k4).
+
+**Block (same output tag branch_2e, seed 1 reused).** atlas: tmp/branch_block_chain6_dec16.sh, sites k3 and k2, seeds 1 to 10, started 23:43 (20 runs present at 00:18). A10: k3 gate arms, then k4 seeds 2 to 5 (queued behind its launcher, log /mnt/khonsu/branch_2e_block_k4.log). cetus: k4 gate arms, then k4 seeds 6 to 10 (log ~/khonsu_junction_main/branch_2e_block_k4.log). The A10's results are on its temporary disk and must be mirrored before a deallocation.
+
+**Lander fix.** A log without READYROW (a run in progress) raised KeyError; 95ca4a9e.
+
+**W3, handoff package (branch khonsu-dist-w3, 4 commits, new files under ecav/core/application/edge/migration/dist/; the directory name and the stubs are in .gitignore, added with -f).** Policies none, reactive, prox, cv, mtr (endpoint or path rule), oneshot, stage_select, capacity, replicate, oracle, by spec string (KHONSU_POLICY); destination lifecycle STAGED, PREPARED, COMMITTED with revise, cancel, expiry; HandoffAgent (pre_step, post_step, flush); in-memory and gRPC transports (KHONSU_PEERS); nine markers. 209 unit tests pass (unittest in opencda310; pytest is not installed there). The source publishes until its COMMIT is acknowledged; a lost acknowledgment after an accepted COMMIT leaves both sides publishing for up to commit_retry_ticks + 1 ticks.
+
+**W5, launcher, lander, driver (branch khonsu-dist-w5, 2 commits, new files).** scripts/khonsu_scale/launch_town12_handoff.sh (substitutions over scripts/ispass/launch_scale.sh; passes KHONSU_POLICY and the computed KHONSU_PEERS to each edge process, edge 0 on port 50054 and edge k on 50062 + k; optional CUDA_VISIBLE_DEVICES = k mod G; run_meta.json; dry run), scripts/khonsu_scale/dist_land.py (crossings, cycles, summary; joins COMMITROW with INSTALLROW and PUBROW by uid and epoch; counts double-publication ticks), test_dist_land.py (24 tests on logs from the package's fake world), run_policies.sh (policies x seeds). Never run live. Noted there: launch_scale.sh starts every edge on one host and exports OMP_NUM_THREADS=1 to every process; the runner prints its summary line also after an exception.
+
+**In progress.** W4a (handoff agent in edge_process.py, host adapter, ground-truth sensing clipped to the locale polygon, scenario khonsu_town12_grid_m1; branch khonsu-dist-w4a). M0a agent on carla-ndm (VM running). Azure client: partial replay CSVs already in evaluation_outputs/metro/alt/azure_client3/.
