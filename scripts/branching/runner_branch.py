@@ -662,6 +662,13 @@ def run_scenario(opt, scenario_params):
                     _mm = getattr(_pred, 'last_mtr_modes', {}) if _pred is not None else {}
                     _tid = next((t for t, c in getattr(_se_m, 'track_to_carla', {}).items()
                                  if c == nid), None) if _se_m is not None else None
+                    if _tid is None and _se_m is not None:
+                        # a non-connected road user's tracklet carries no stamped identity under
+                        # real perception, so the identity table has no entry for it: take the
+                        # source edge's tracklet at the road user's position (the helper the
+                        # presence check uses)
+                        _trk0 = _npc_track_on_edge(_se_m, nid, nloc)
+                        _tid = getattr(_trk0, 'track_id', None) if _trk0 is not None else None
                     _modes = _mm.get(int(_tid)) if _tid is not None else None
                     if not _modes:
                         return None, None, 0
