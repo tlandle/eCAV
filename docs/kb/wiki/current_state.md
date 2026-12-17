@@ -12491,3 +12491,45 @@ Khonsu lead sweep on pNEUMA (1, 2, 3, 4 s): 99.3, 93.3, 84.9, 76.8; wrong destin
 **Launcher.** scripts/atlas_branch_gate0.sh: as atlas_branch_dec.sh, with the two khonsu/top1 gates written to <outdir>/_gates.txt and not fatal. tmp/branch_gate_chain5_dec16.sh (queued behind chain 4): sites k3 k2 k4, seed 1, arms khonsu oracle cv top1 edgewarp replicate, padded predictor, output tag branch_2e.
 
 **cetus.** Round-1 replay chain still running there (engine bcc83402); round 2 queued behind it. To be stopped once the Azure client has reproduced the traces, so the cetus GPU can take closed-loop work.
+
+### Block 120 (2026-12-16 22:15): ISPASS writing review of the pushed PDF applied, nine pages, pushed
+
+**Input.** Tyler pasted "Writing review — main_fit(20261217-024150).pdf" at 21:50 (47 numbered sentence and paragraph replacements, ranked Critical to Low, comparison with the Khonsu manuscript's writing). During the pass he wrote "push when done with the edits". No Overleaf commit since 857bdcb, no new overleaf-* branch.
+
+**Checks against our data and code before editing.**
+- IV-B error terminology: the averages are mean absolute relative errors of the mean age (paper_ispass/live_service_summary.json, relerr.age_mean), so "mean absolute percentage error" is correct.
+- IV-B p95 bound: within 67 ms at both steps for both workloads (full pipeline: max 66.7 ms at the 50 ms step, 50 ms at the 25 ms step; fusion and detection: 33.3 ms). The sentence now says "for both workloads".
+- IV-B slowdown: the evaluated slowdowns are 1, 2, 10 and 50 (paper_ispass/timing_slowdown_dec13/slow_full_results.json: 8.6, 16.5, 20.0, 20.0 updates per simulated second; model 6.6). "At slowdowns of 10x and 50x" replaces "From k=10".
+- IV-A: 26,636 is the count of labelled Car, Van and Truck boxes within 50 m over the 8,004 frames, so "labeled vehicle instances".
+- V dense layout: scripts/ispass/gen_scale_town06.py holds 458 slots at 12 m, 605 at 10 m, 700 at 9 m and 1,069 at 8 m. The runs use 12 m up to 256 vehicles, 10 m at 512 (mh1_mhdense_n512 client logs say "at 10 m spacing") and 8 m at 1,024. The paper said "12 m spacing" for all. Now "at intervals of 8 to 12 m". 35.0 others within 50 m at 512 vehicles is confirmed by the c6_int_n512 launch log.
+- V critical path: c6_int_n512 breakdown, client phase 7,914 of 8,656 ms per tick (91.4%), edge step 286 ms, last reporter an RSU in 0 of 295 ticks. "Vehicle clients determine the critical path" holds.
+- VI-C availability: paper_ispass/dense_column_dec15/dense_arr_cov.py counts the ticks at which the planner input holds a forecast for the first crossing vehicle, new or retained (availability.txt: 87.0% of ticks with a forecast, 56.8% with a new generation step at 8 AVs, combined). "receives or retains" matches.
+- VI-B Table III: every cell of paper_ispass/fidelity.csv meets the criterion at each delay below its threshold (block 115), so "at delays up to 1,800 ms" stays.
+
+**Applied (commit c77538f in ~/repos/ecav_ispass_overleaf, 5bd7508 in ~/repos/ecav_ispass).**
+- Abstract: what researchers can vary, the two scalability configurations in two sentences, the last finding without the term service occupancy.
+- Introduction: second paragraph opens from the first, unrestricted ground truth defined before the example, roadside unit and edge service sentence, requirement sentence at the end of the timing paragraph, platform paragraphs rewritten, contribution 2 states the mechanism.
+- Related work: distinction from CADET reworded, heading "Robotics systems evaluation.", shorter closing paragraph.
+- III: age at use definition, contributor-side detection sentence without the term occupancy, III-A reordered (input, invocation, occupancy, supersession and admission first; then a paragraph "Input availability." with the collection and loss cases), result delivery, shared GPU inference on the experiment hosts, ground truth in sensor view, extensibility, scenario execution.
+- IV: opening names the purpose, pipeline wording in IV-A, the two workloads introduced at the start of IV-B, slowdown result at the evaluated points, percentage error, admission shift as a 25/30/50/75 ms timeline, p95 scope, saturation sentence per step, trace and reference seeds.
+- V: opening sentence with the three questions, rendering sentence, placement sentence with the corrected spacing, "characterize" in place of "isolates", hosts and population, critical path, maintained and published tracks in two sentences, the 120 ms isolated result closes the paragraph.
+- VI: opening sentence, junction wording, latency sentence, the lead-only against all comparison with each paired test next to its configuration, heading "Evaluating fixed-delay approximations.", four timing configurations in separate sentences, Table III caption says "configured delay", computation effect separated from the communication-only comparison, availability definition, VI-C results paragraph (computation becomes the constraint, 35 to 130 ms, 95% and 67% at 16 AVs, availability 87 to 24%, runs with a collision zero to ten), VI-D closing sentences merged.
+- VII: the timed stages moved to "Computation timing", conclusion rewritten.
+
+**Nine pages.** The replacements added 26 lines. Recovered by compact forms of the new sentences and by cuts in Tyler's order (memory feedback_space_cut_order):
+- Taken back for space: Edit 8 (the review calls the original defensible), Edit 42, the longer form of Edit 40 (monotone thresholds verified, original wording kept with "the same threshold holds under the success criterion above"), the 17 ms detector clause in VI-C, the mechanism sentence in the approach paragraph of the introduction (it stands in contribution 2 and the abstract).
+- Cut from the pushed text, each commented out with a note "nine pages after the writing review": the ray-casting sentence of the sidelink paragraph, the populations in contribution 3 (512 with perception, 1,024 without stays, camera and LiDAR wording dropped), "Existing platforms address different aspects" compacted to one sentence, III-B distributed execution compacted, III-E shared GPU sentence shortened.
+- Result: main_fit.pdf 10 pages (nine of content, references from the top of page 10, zero free lines), main.pdf 11 pages. Five live \ad, one live \KR.
+
+**Overleaf-written lines.** Two lines of the earlier list changed: the design.tex line where the Overleaf edit set \textit on the observation-model names (the formatting stays, the wording after it is the review's Edit 15), and the evaluation.tex line where the Overleaf edit added a comma after "dense layout" (the sentence is the review's Edit 29 with the corrected spacing). "examines how a lower update rate affects driving outcomes" is unchanged.
+
+**Left for Tyler (not applied).**
+- Edit 23 replaces the first of the three IV-B admission sentences that Tyler dictated on Dec 16.
+- Edit 37 replaces the "Driving situations" paragraph that Tyler dictated on Dec 16.
+- The review "would also consider" renaming VI-D to "Evaluating geographically distributed infrastructure".
+
+**Push (2026-12-16 22:14).** On Tyler's message "push when done with the edits": Overleaf repo main c77538f, second repo master 5bd7508. Overleaf needs a pull from GitHub.
+
+**Tooling.** Scratchpad dec16/patch44.py (steps rev7, rev7b, fitA, fitB), dec16/parlines.py (column lines and last-line fill per paragraph), dec16/pardelta.py, dec16/colfill.py, backup dec16/bak44.
+
+**Hosts at 2026-12-16 22:15.** No run of this session. Azure: all deallocated.
