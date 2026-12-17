@@ -12492,7 +12492,7 @@ Khonsu lead sweep on pNEUMA (1, 2, 3, 4 s): 99.3, 93.3, 84.9, 76.8; wrong destin
 
 **cetus.** Round-1 replay chain still running there (engine bcc83402); round 2 queued behind it. To be stopped once the Azure client has reproduced the traces, so the cetus GPU can take closed-loop work.
 
-### Block 120 (2026-12-16 22:15): ISPASS writing review of the pushed PDF applied, nine pages, pushed
+### Block 121 (2026-12-16 22:15): ISPASS writing review of the pushed PDF applied, nine pages, pushed
 
 **Input.** Tyler pasted "Writing review — main_fit(20261217-024150).pdf" at 21:50 (47 numbered sentence and paragraph replacements, ranked Critical to Low, comparison with the Khonsu manuscript's writing). During the pass he wrote "push when done with the edits". No Overleaf commit since 857bdcb, no new overleaf-* branch.
 
