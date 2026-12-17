@@ -45,7 +45,8 @@ def main():
             if not m: continue
             site, arm, seed = m.group(1), m.group(2), int(m.group(3)); r = parse(f); rd = r["ready"] or {}
             taken = rd.get("taken") or (r["conf"][0][7] if r["conf"] else None)
-            ct = int(rd["crossing_tick"]) if rd.get("crossing_tick", "-1").lstrip("-").isdigit() else -1
+            _ct = rd.get("crossing_tick", "-1")
+            ct = int(_ct) if _ct.lstrip("-").isdigit() else -1
             fire = next((x for x in r["fire"]), {})
             nm = [c for c in r["conf"] if c[1] > 0]
             row = {"dir": os.path.basename(d.rstrip("/")), "site": site, "arm": arm, "seed": seed, "taken": taken, "entered": rd.get("entered"), "prepared": rd.get("prepared"),
