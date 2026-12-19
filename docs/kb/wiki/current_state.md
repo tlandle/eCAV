@@ -12794,3 +12794,25 @@ Destination by lead, one sample per site and seed: the constant-velocity project
 - Edge cycle: the tracking and prediction pass runs every second tick, 168 ms median and 575 ms p95, MTR alone 114 ms; 38 to 44% of cycles exceed the 130 ms allocation on a V100 at 8 tracks per tile. With split prediction the held tracks cost 95 ms median per cycle that has them.
 - Ownership bounce: after a COMMIT the destination commits the track back on the next tick and the source commits again, under none (3 of 22 vehicles), cv (4 of 22), stage_select (2 of 21), capacity (2 of 21); not under reactive, prox, oneshot. The transfer counts above include these. The agent reports that every first crossing was ready under cv and stage_select. Cause not determined.
 - 3.3 to 4.7% of the planners' consumed-forecast rows carry consumed_epoch=-1. CAVs were not re-bound in these runs.
+
+### Block 130, Khonsu (2026-12-19 15:37): ownership bounce explained and fixed, re-binding merged, first-crossing recount, second live session started
+
+**khonsu-dist at 35f3ef43 (worktree khonsu_dist_wt, not pushed).** Merge of khonsu-dist-w4b (one conflict, in launch_town12_handoff.sh, both sides kept); 2fb9cae0 bounce fix; cc85169f lander --bounce-ticks; session note docs/kb/raw/sessions/2026-12-19_khonsu_dist_bounce.md on that branch. Tests: 346 (dist package), 51 (lander).
+
+**Ownership bounce, cause.** An edge judges a track's home on the position its tracker holds, and the adaptive edge manager runs its tracking pass every rate_k ticks, each edge at its own phase (gaps of 2, 4, 5, once 10 ticks at the live crossings). With crossing_dwell_ticks 1, a destination that applies a COMMIT while its listed position is older than the COMMIT and still on the source's side sends the track straight back; the source's position is newer, so it commits again, until the destination's next pass. All 13 first crossings that bounced in the eight runs had such a position; none bounced without one. Fix: TrackView.pos_tick (tick of the observation) and OwnedTrack.origin_tick (sent tick of the COMMIT that gave ownership); an owner by COMMIT does not judge a crossing on a position older than that COMMIT. It withholds a COMMIT only, so the owner keeps publishing; no policy decision before a crossing changes. Not covered: with real perception two edges' detections of one tick differ by noise, and a track near the midline can still alternate at dwell 1.
+
+**The eight M1 runs recounted over first crossings (lander --bounce-ticks 3; run directories unchanged).**
+
+| policy | runs | first crossings | prediction ready | state only | nothing | bounces removed |
+|---|---|---|---|---|---|---|
+| none | 1 | 22 | 0.0% | 0.0% | 100.0% | 8 |
+| reactive | 1 | 21 | 0.0% | 0.0% | 100.0% | 0 |
+| cv:L=auto | 2 | 45 | 100.0% | 0.0% | 0.0% | 12 |
+| prox:d=20 | 1 | 23 | 100.0% | 0.0% | 0.0% | 0 |
+| oneshot:L=auto:shot=0.4 | 1 | 22 | 100.0% | 0.0% | 0.0% | 0 |
+| stage_select:band=20:L=auto | 1 | 21 | 100.0% | 0.0% | 0.0% | 4 |
+| capacity:L=auto | 1 | 21 | 66.7% | 33.3% | 0.0% | 4 |
+
+**consumed_epoch = -1.** Expected and older than this work: those rows are the planner's on-board forecasts (VehicleSideTracker, carla_id -1, no owner epoch) for road users within the CAV's 50 m range that its serving edge does not publish; 69 to 86% of them were logged while the CAV was outside the tile of the edge serving it (no re-binding in those runs). Nothing changed.
+
+**Second live session (agent, started 2026-12-19 15:37).** carla-ndm: re-sync of khonsu-dist, one validation run with re-binding (cv:L=auto, seed 0, 600 ticks), then scripts/khonsu_scale/run_policies.sh with eleven policies (none, reactive, prox 10/20/40, cv, cv with revision, oneshot, stage_select, capacity, replicate) for seeds 0 and 1, then seed 2 as time allows; outputs evaluation_outputs/khonsu_dist/m2/. Cost guards: a detached process on atlas deallocates the VM nine hours after the start (log /tmp/claude-1000/s/239892708138/scratchpad/ndm_guard.log); the agent deallocates at the end and then stops the guard.
