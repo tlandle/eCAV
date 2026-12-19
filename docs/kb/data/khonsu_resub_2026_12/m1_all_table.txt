@@ -1,0 +1,21 @@
+run                   policy                       seed  cross   ready  state    none  wrong  unused/x  msgs/x  bytes/x  cyc_p50  cyc_p95   over  add_p50  add_p95  dbl_pub
+m1_none_s0            none                         0        30    0.0%   0.0%  100.0%   0.0%      0.00    1.00        0     11.6    193.0  41.6%        -        -        0
+m1_reactive_s0        reactive                     0        21    0.0%   0.0%  100.0%   0.0%      0.00    1.00     1492     11.3    190.8  39.1%        -        -        0
+m1_cv_Lauto_s0        cv:L=auto                    0        30   73.3%   0.0%   26.7%   0.0%      0.03    1.77     2636     11.8    194.8  42.3%        -        -        0
+m1_prox_d20_s0        prox:d=20                    0        23  100.0%   0.0%    0.0%   0.0%      1.13    6.43     7805     11.8    189.0  43.5%        -        -        0
+m1_oneshot_s0         oneshot:L=auto:shot=0.4      0        22  100.0%   0.0%    0.0%   0.0%      0.05    2.05     3052     11.8    194.9  41.1%        -        -        0
+m1_stage_select_s0    stage_select:band=20:L=auto  0        25   84.0%   0.0%   16.0%   0.0%      1.48    7.68     9150     12.6    195.1  43.6%        -        -        0
+m1_capacity_s0        capacity:L=auto              0        25   56.0%  28.0%   16.0%   0.0%      0.04    1.88     2805     11.9    190.9  42.6%        -        -        0
+m1_cv_Lauto_split_s0  cv:L=auto                    0        27   85.2%   0.0%   14.8%   0.0%      0.04    1.89     2818     10.6    261.3  37.9%     95.3    101.8        0
+
+runs of one policy pooled
+policy                       runs  cross   ready  state    none  wrong  unused/x  msgs/x  bytes/x  cyc_p50  cyc_p95   over  add_p50  add_p95  dbl_pub
+none                         1        30    0.0%   0.0%  100.0%   0.0%      0.00    1.00        0     11.6    193.0  41.6%        -        -        0
+reactive                     1        21    0.0%   0.0%  100.0%   0.0%      0.00    1.00     1492     11.3    190.8  39.1%        -        -        0
+cv:L=auto                    2        57   78.9%   0.0%   21.1%   0.0%      0.04    1.82     2722     11.1    202.6  40.1%     95.3    101.8        0
+prox:d=20                    1        23  100.0%   0.0%    0.0%   0.0%      1.13    6.43     7805     11.8    189.0  43.5%        -        -        0
+oneshot:L=auto:shot=0.4      1        22  100.0%   0.0%    0.0%   0.0%      0.05    2.05     3052     11.8    194.9  41.1%        -        -        0
+stage_select:band=20:L=auto  1        25   84.0%   0.0%   16.0%   0.0%      1.48    7.68     9150     12.6    195.1  43.6%        -        -        0
+capacity:L=auto              1        25   56.0%  28.0%   16.0%   0.0%      0.04    1.88     2805     11.9    190.9  42.6%        -        -        0
+
+wrote experiment_results/khonsu_scale/m1_all_crossings.csv experiment_results/khonsu_scale/m1_all_cycles.csv experiment_results/khonsu_scale/m1_all_summary.json

@@ -12754,3 +12754,43 @@ GitHub has 8852c73 and 2ff2fe6, which Overleaf has not pulled. A scratch clone w
 **Pushes.** 4746295 / f52ae84 (clean build, "four of 60") on Tyler's "Push now", then 673f16e / a039b43 (final IV-D ending) at 2026-12-18 22:38. main_fit.pdf of 673f16e sent to Tyler in the chat. Overleaf needs a pull from GitHub.
 
 **Open, Tyler's.** Abstract registration, the tool checkbox and the AI-use disclosure in HotCRP. Deadline Dec 18 AoE (Dec 19, 06:59 EST).
+
+### Block 129, Khonsu (2026-12-19 15:03): session resumed after the usage limit (paused Dec 17 about 12:15 to Dec 19 15:00); A10 found running idle and deallocated; junction block landed; first distributed handoff runs on Town12
+
+**Azure.** edge-server (A10) ran idle from about Dec 17 01:40 (its k4 block had stopped) until Dec 19 15:01, about 61 hours, because the session hit its usage limit before the deallocation. Its logs were mirrored on Dec 17 12:10 (evaluation_outputs/junction/a10/); the 6,000 /tmp symlinks were removed (a10_prep_tmp.sh remove) and the VM deallocated at 15:01. Everything under its /mnt/khonsu is gone (rebuild from scripts/khonsu_scale/a10/ and tmp/a10_khonsu/). carla-ndm: started Dec 17 04:31 UTC, deallocated 08:56 UTC by its agent. carla-client3 deallocated Dec 17 00:38. All VMs deallocated at 2026-12-19 15:03.
+
+**Junction block, atlas, sites k3 and k2, ten seeds, six arms, padded predictor (120 runs, finished Dec 17 09:48; evaluation_outputs/junction/atlas_block_2e_{runs,leads}.csv).** Runs with a forecast ready before first use, of 10:
+
+| arm | k3 (three exits) | k2 (two exits) |
+|---|---|---|
+| oracle | 10 | 8 (2 with the right destination too late) |
+| constant-velocity trigger | 10 | 8 (2 too late) |
+| EdgeWarp | 10 | 10 |
+| replicate to all exits | 10 | 8 (2 too late) |
+| khonsu, MTR theta 0.5 | 3 (5 wrong destination, 2 too late) | 0 (10 too late) |
+| top MTR mode | 3 (3 wrong destination, 4 too late) | 0 (9 too late) |
+
+Destination by lead, one sample per site and seed: the constant-velocity projection names the exit taken in 10 of 10 at leads up to 1.0 s (k3) and 2.0 s (k2), 7 of 10 at 1.25 s (k3), 3 of 10 at 1.5 s and beyond (k3), 5 of 10 at 2.5 to 3 s (k2). The MTR argmax equals the exit taken in 3 of 10 at leads up to 1.0 s (k3) and 1 to 4 of 10 (k2); the theta rule is correct in 3 of 10 and wrong in 4 to 5 of 10 at k3 between 0.5 and 1.5 s; mean probability on the exit taken at most 0.30 (k3) and 0.25 (k2). The runner's rule is the locale containing each mode's 5 s endpoint.
+
+**Site k4.** Seeds 1, 2 (A10) and 1, 6 (cetus) completed; both launchers stopped at the first run whose road user takes exit locale_branch_44 (seeds 3 and 7): 192 CONFROW rows, the road user enters branch 44 at about tick 230, drives on and stands in branch 4 at tick 830, no READYROW and no RUNROW before the 900 s limit. Not diagnosed. tmp/branch_block_chain7_dec19.sh: k4 on atlas, seeds 1 2 4 5 6 8 9 10 (the other three exits), started 2026-12-19 15:03.
+
+**Stage M0a on carla-ndm: PASS, with two conditions.** Town12, 8 edges, 8 CAVs, 8 RSUs, 56 background vehicles, perception off, 200 ticks, run and repeat: every edge reports every tick, summary line reached, dormant=0; tick 161 ms median, 180 ms p95; 669 s from launch to the first tick; 59.5 GiB host memory. Needed: ECAV_ACTOR_ACTIVE_DISTANCE_M=10000 (new optional setting in sim_api.py; with the simulator's 2,000 m default and eight heroes 2,319 actors switch between dormant and active every other tick and ticks alternate 0.3 s and 6 s) and a fix of the lane to traffic-light association in ecav/core/map/map_manager.py (13 minutes per process before it). Further commits on khonsu-dist (HEAD 68752948): launcher waits as variables, launcher body sourced from a file (the wrapper's command line had carried a literal that my junction launcher's kill pattern matched, which killed the first attempt), single-host port guard, CARLA client timeout from ECAV_CARLA_TIMEOUT_S, no lane raster for a proxy, a lane without a next waypoint in the raster sampling, generator called with --handoff on. Session note docs/kb/raw/sessions/2026-12-17_khonsu_dist_m0a_m1.md on that branch. Logs evaluation_outputs/khonsu_dist/m0a/.
+- On that VM: /mnt is the temporary disk; the checkout ~/khonsu_dist_wt, the env ~/khonsu_env (clone of opencda310, torch 2.6.0+cu124, mamba-ssm 2.3.1 built from source, MTR ops built for capability 7.0 with a conda nvcc in ~/khonsu_cuda) and a patched copy of ecloud_server with atlas's glibc (~/khonsu_glibc239) are on the OS disk and persist. The security group of its NIC allows any inbound traffic; the launcher's iptables guard must be applied at every boot (one simulator abort with bad_cast occurred before the guard).
+
+**Stage M1, edge side, first runs (carla-ndm, one edge process per V100, scenario khonsu_town12_grid_m1 with ground-truth detections, tracker and MTR in every edge, 600 ticks, seed 0; evaluation_outputs/khonsu_dist/m1/, lander scripts/khonsu_scale/dist_land.py).**
+
+| policy | ownership transfers | prediction ready at the transfer | state only | nothing | messages per transfer | double-publication ticks |
+|---|---|---|---|---|---|---|
+| none | 30 | 0 | 0 | 30 | 1.00 | 0 |
+| reactive | 21 | 0 | 0 | 21 | 1.00 | 0 |
+| cv:L=auto | 30 | 22 | 0 | 8 | 1.77 | 0 |
+| cv:L=auto, split prediction | 27 | 23 | 0 | 4 | 1.89 | 0 |
+| prox:d=20 | 23 | 23 | 0 | 0 | 6.43 | 0 |
+| oneshot:L=auto:shot=0.4 | 22 | 22 | 0 | 0 | 2.05 | 0 |
+| stage_select:band=20:L=auto | 25 | 21 | 0 | 4 | 7.68 | 0 |
+| capacity:L=auto | 25 | 14 | 7 | 4 | 1.88 | 0 |
+
+- Every run: births on every edge, one first COMMIT per transfer, no failed Handoff call, no barrier timeout, 600 ticks per edge. Tick wall time 325 to 334 ms median (161 ms on the unchanged path).
+- Edge cycle: the tracking and prediction pass runs every second tick, 168 ms median and 575 ms p95, MTR alone 114 ms; 38 to 44% of cycles exceed the 130 ms allocation on a V100 at 8 tracks per tile. With split prediction the held tracks cost 95 ms median per cycle that has them.
+- Ownership bounce: after a COMMIT the destination commits the track back on the next tick and the source commits again, under none (3 of 22 vehicles), cv (4 of 22), stage_select (2 of 21), capacity (2 of 21); not under reactive, prox, oneshot. The transfer counts above include these. The agent reports that every first crossing was ready under cv and stage_select. Cause not determined.
+- 3.3 to 4.7% of the planners' consumed-forecast rows carry consumed_epoch=-1. CAVs were not re-bound in these runs.
