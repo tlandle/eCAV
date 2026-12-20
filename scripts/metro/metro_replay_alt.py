@@ -50,6 +50,15 @@ Arm syntax: name[:p1[:p2]]
                        that cycle's pass (base pass, owned tracks, speculative
                        predictions granted so far) stays within the deadline.
   dselra[:band[:lead]] dsel with the same capacity-aware activation.
+  warmp:<d_m>[:lead_s] warmr whose selection falls back to proximity: when the
+                       constant-velocity projection names no destination within
+                       the lead and the road user is within d of a boundary of
+                       its own locale, the locale across that boundary is
+                       selected. One destination, revisable.
+  warm2:<d_m>[:lead_s] two destinations: the constant-velocity selection and the
+                       locale across the nearest boundary within d are both
+                       prepared and predicted while named (one replica when the
+                       two agree).
 
 --ready_model landed   a replica present in the entered locale gives a forecast
                        at the crossing cycle whatever its install time (the
@@ -75,7 +84,7 @@ import pneuma_survey as ps
 from metro_replay import Costs, load_pneuma, load_fcd, CYCLE, SLACK_MS
 
 LANDED = ("warm", "replall", "delta_state", "delta_ready", "reactive")
-KNOWN = LANDED + ("warmr", "prox", "proxv", "dsel", "retain", "oneshot", "retaint", "warmra", "dselra")
+KNOWN = LANDED + ("warmr", "prox", "proxv", "dsel", "retain", "oneshot", "retaint", "warmra", "dselra", "warmp", "warm2")
 
 def parse_arm(spec):
     p = spec.split(":"); name = p[0]
@@ -149,8 +158,8 @@ def run(args):
     S_MAX = lead_cycles
     for spec, name, prm in arms:
         if name in ("warm", "warmr", "oneshot", "warmra") and prm: S_MAX = max(S_MAX, int(round(prm[0] / CYCLE)))
-        if name in ("dsel", "dselra") and len(prm) > 1: S_MAX = max(S_MAX, int(round(prm[1] / CYCLE)))
-    need_ex = any(name in ("warm", "warmr", "dsel", "oneshot", "warmra", "dselra") for _, name, _ in arms)
+        if name in ("dsel", "dselra", "warmp", "warm2") and len(prm) > 1: S_MAX = max(S_MAX, int(round(prm[1] / CYCLE)))
+    need_ex = any(name in ("warm", "warmr", "dsel", "oneshot", "warmra", "dselra", "warmp", "warm2") for _, name, _ in arms)
     EX = {}; SPD = {}
     for tid, (kk, labs, xs, ys, vxs, vys, dbs, ibs) in seqs.items():
         SPD[tid] = np.hypot(vxs, vys)
@@ -237,14 +246,14 @@ def run(args):
         c_age = array("f"); c_own = array("i"); c_k = array("i"); c_since = array("i")
         a_lead_c = lead_cycles
         if name in ("warm", "warmr", "oneshot", "warmra") and prm: a_lead_c = int(round(prm[0] / CYCLE))
-        if name in ("dsel", "dselra") and len(prm) > 1: a_lead_c = int(round(prm[1] / CYCLE))
+        if name in ("dsel", "dselra", "warmp", "warm2") and len(prm) > 1: a_lead_c = int(round(prm[1] / CYCLE))
         a_band = nb_m
-        if name in ("replall", "delta_state", "delta_ready", "dsel", "dselra", "prox") and prm: a_band = prm[0]
+        if name in ("replall", "delta_state", "delta_ready", "dsel", "dselra", "prox", "warmp", "warm2") and prm: a_band = prm[0]
         a_react = int(prm[0]) if (name == "reactive" and prm) else (1 + xc)
         a_Hc = int(round(prm[0] / CYCLE)) if name == "retaint" else 0
         a_T = prm[0] if name == "proxv" else None
         a_R = prm[0] if name == "retain" else None
-        single_dst = name in ("warm", "warmr", "prox", "proxv", "oneshot", "warmra")
+        single_dst = name in ("warm", "warmr", "prox", "proxv", "oneshot", "warmra", "warmp")
         ttl = args.replica_ttl_cycles
         for tid, (kk, labs, xs, ys, vxs, vys, dbs, ibs) in seqs.items():
             exs, exl = EX.get(tid, (None, None)); spd = SPD[tid]
@@ -283,7 +292,7 @@ def run(args):
                     retain_src = None
                     if prev is None:
                         forecast_ready_at = k + args.cold_cycles
-                    elif name in ("warm", "warmr", "prox", "proxv", "replall", "delta_ready"):
+                    elif name in ("warm", "warmr", "prox", "proxv", "replall", "delta_ready", "warmp", "warm2"):
                         if loc in replicas: forecast_ready_at = k if landed else max(k, replicas[loc][0] + rd)
                         else: forecast_ready_at = k + args.cold_cycles
                     elif name == "delta_state":
@@ -338,8 +347,29 @@ def run(args):
                     for rl in list(replicas):
                         prd[(rl, k)] += 1
                         if k - replicas[rl][0] > ttl: del replicas[rl]
-                elif name == "warmr":
+                elif name == "warm2":
+                    es = exs[j]; want = set()
+                    if 0 < es <= a_lead_c: want.add(int(exl[j]))
+                    if dbs[j] <= a_band:
+                        ga, gb = b_loc[ibs[j]]
+                        if ga == owner: want.add(gb)
+                        elif gb == owner: want.add(ga)
+                    if want:
+                        last_sel_k = k
+                        for rl in list(replicas):
+                            if rl not in want: del replicas[rl]; n_revised += 1
+                        for nl in want:
+                            if nl not in replicas:
+                                replicas[nl] = (k, k); imp[(nl, k)] += 1; byts[(nl, k)] += args.record_bytes
+                                prepared_into[nl].add(tid); n_prep += 1
+                    elif replicas and k - last_sel_k > ttl:
+                        replicas = {}
+                    for rl in replicas: prd[(rl, k)] += 1
+                elif name in ("warmr", "warmp"):
                     es = exs[j]; sel = int(exl[j]) if 0 < es <= a_lead_c else None
+                    if sel is None and name == "warmp" and dbs[j] <= a_band:
+                        ga, gb = b_loc[ibs[j]]
+                        sel = gb if ga == owner else (ga if gb == owner else None)
                     if sel is not None:
                         last_sel_k = k
                         if sel != prepared_dst or sel not in replicas:

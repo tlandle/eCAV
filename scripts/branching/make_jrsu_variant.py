@@ -16,14 +16,30 @@ The variant changes two things and nothing else:
 
 Run from the repo root: python scripts/branching/make_jrsu_variant.py
 The launcher reads the variant when BR points at scripts/branching_jrsu.
+
+With --gt the output directory is scripts/branching_jgt and every edge also has
+gt_detection_injection enabled (the detector still runs, its output is replaced
+by the simulator's actor boxes within 50 m of the edge anchor, occlusion check
+on). That is the control for the predictor's destination selection: the
+roadside-only detector scores the scripted actor near its 0.2 threshold and
+loses it in the turn at 9 m range as well as at 33 m (gate of 2026-12-19).
+
+With --gtloc the output directory is scripts/branching_jgtloc: as --gt, and each
+edge keeps only the boxes inside its own locale polygon (locale_only: true, read
+by code_overlay/edge_manager_merged_1l_epoch_gtloc.py). With range-only boxes
+every edge within 50 m holds its own track of the actor seconds before the actor
+enters its locale, so no handoff is needed and every arm is ready.
 """
+import sys
 import json
 import os
 
 import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(os.path.dirname(HERE), 'branching_jrsu')
+LOC = '--gtloc' in sys.argv
+GT = '--gt' in sys.argv or LOC
+OUT = os.path.join(os.path.dirname(HERE), 'branching_jgtloc' if LOC else ('branching_jgt' if GT else 'branching_jrsu'))
 ROUTE_END = {('k4', 'locale_branch_44'): [-127.68, 43.79, 0.5]}
 LINKS = ['runner_branch.py', 'daemon_branch.py', 'sim_api_branch.py', 'scenario_1_branch.py',
          'scenario_1_branch_k2.xml', 'scenario_1_branch_k3.xml', 'scenario_1_branch_k4.xml']
@@ -62,6 +78,15 @@ def main():
         i_spawn = next(i for i in range(i_name, i_name + 4) if lines[i].strip() == 'spawn_position:')
         set_xy(lines, i_anchor, c)
         set_xy(lines, i_spawn, c)
+        n_gt = 0
+        if GT:
+            for i, ln in enumerate(lines):
+                if ln.strip() == 'gt_detection_injection:':
+                    k = next(q for q in range(i + 1, i + 6) if lines[q].strip().startswith('enabled:'))
+                    lines[k] = lines[k].replace('false', 'true'); n_gt += 1
+                    if LOC:
+                        ind = lines[k][:len(lines[k]) - len(lines[k].lstrip())]
+                        lines[k] += f'{ind}locale_only: true\n'
         dst = os.path.join(OUT, f'openscenario_1_branch_{key}.yaml')
         open(dst, 'w').writelines(lines)
         # the two files must differ in the approach edge's anchor and RSU position only
@@ -70,8 +95,15 @@ def main():
         assert eb['world_anchor'][:2] == c and eb['rsus'][0]['spawn_position'][:2] == c
         eb['world_anchor'][:2] = ea['world_anchor'][:2]
         eb['rsus'][0]['spawn_position'][:2] = ea['rsus'][0]['spawn_position'][:2]
-        assert a == b, f'{key}: variant differs beyond the approach RSU'
-        print(f'{key}: approach RSU {old} -> {c}')
+        if GT:
+            assert n_gt == len(b['scenario']['edge_list']), f'{key}: {n_gt} gt blocks'
+            for e in b['scenario']['edge_list']:
+                assert e['gt_detection_injection']['enabled'] is True
+                e['gt_detection_injection']['enabled'] = False
+                if LOC:
+                    assert e['gt_detection_injection'].pop('locale_only') is True
+        assert a == b, f'{key}: variant differs beyond the approach RSU' + (' and GT detections' if GT else '')
+        print(f'{key}: approach RSU {old} -> {c}' + (f', GT detections on at {n_gt} edges' if GT else '') + (', own locale only' if LOC else ''))
     json.dump(sites, open(os.path.join(OUT, 'branching_sites.json'), 'w'), indent=1)
     for f in LINKS:
         p = os.path.join(OUT, f)

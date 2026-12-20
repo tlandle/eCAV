@@ -9,6 +9,12 @@ the actor's logged true position (NPCROW) and the READYROW ticks.
 A track with tsu <= LIVE_TSU within LIVE_M of the true position counts as a
 live observation. The report gives the last live tick, the gap from that tick
 to the trigger, and the nearest approach-edge track at the trigger.
+
+Second output (<out stem>_leads.csv): the destination a constant-velocity
+projection gives when it starts from the track history the predictor received
+([MTR CADENCE DBG] and [MTR IN] rows of the approach edge), by time before the
+crossing. Same rule as the runner's projection from true kinematics: first
+candidate locale the 6 s projection enters, else the one nearest its end point.
 """
 import argparse
 import csv
@@ -25,7 +31,32 @@ TRK = re.compile(r'\[TRACKER DBG\] tid=(\d+) cid=(-?\d+) act=(\w+) tsu=(\d+) pos
 NPC = re.compile(r'\[NPCROW\] tick=(\d+) npc=(\d+) x=(-?[0-9.]+) y=(-?[0-9.]+) v=(-?[0-9.]+)')
 READY = re.compile(r'\[READYROW\] (.*)')
 SEED = re.compile(r'\[SEEDROW\] .*site=(\w+) taken=(\S+)')
+CAD = re.compile(r'\[MTR CADENCE DBG\] src_tick=(\d+) fastest_tid=(\d+) kf_speed=([0-9.]+)m/s')
+MTRIN = re.compile(r'\[MTR IN\] tid=(\d+) yaw=\S+ world_past=\[(.*?)\] center_past')
+PT = re.compile(r'\((-?[0-9.]+),(-?[0-9.]+)\)')
 LIVE_TSU, LIVE_M = 1, 4.0
+LEADS = (0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 4.0)
+DT = 0.05
+
+
+def track_cv_branch(pts, speed, polys):
+    """Destination of a constant-velocity projection from the track history."""
+    from shapely.geometry import Point
+    if len(pts) < 2 or speed <= 0.2:
+        return None
+    a = pts[-3] if len(pts) >= 3 else pts[0]
+    dx, dy = pts[-1][0] - a[0], pts[-1][1] - a[1]
+    n = math.hypot(dx, dy)
+    if n < 1e-3:
+        return None
+    vx, vy = speed * dx / n, speed * dy / n
+    p = None
+    for i in range(int(6.0 / DT) + 1):
+        p = Point(pts[-1][0] + vx * i * DT, pts[-1][1] + vy * i * DT)
+        for lid, poly in polys.items():
+            if poly.contains(p):
+                return lid
+    return min(polys, key=lambda lid: polys[lid].distance(p))
 
 
 def approach_rsu(sites, site):
@@ -52,8 +83,10 @@ def land(path, sites):
     name = os.path.basename(path)[:-4]
     site = taken = None
     ready = {}
-    npc, rows = [], []
+    npc, rows, mtr = [], [], []
     on_approach, tick, rsu_xy = False, -1, None
+    cad = None
+    cad_live = False
     with open(path, errors='replace') as fh:
         for line in fh:
             line = ANSI.sub('', line)
@@ -78,6 +111,25 @@ def land(path, sites):
                     rows.append((tick, int(m.group(1)), int(m.group(4)),
                                  float(m.group(5)), float(m.group(6))))
                 continue
+            m = CAD.search(line)
+            if m:
+                # one row per edge pass; rows of the same pass share the source tick
+                if on_approach:
+                    t_c = int(m.group(1))
+                    if cad is None or t_c != cad[0]:
+                        cad = (t_c, (t_c - cad[0]) * DT if cad is not None else 2 * DT)
+                else:
+                    cad_live = False
+                cad_live = on_approach
+                continue
+            m = MTRIN.search(line)
+            if m:
+                if cad is not None and cad_live:
+                    pts = [(float(x), float(y)) for x, y in PT.findall(m.group(2))]
+                    if len(pts) >= 2:
+                        spd = math.hypot(pts[-1][0] - pts[-2][0], pts[-1][1] - pts[-2][1]) / max(cad[1], DT)
+                        mtr.append((cad[0], spd, pts))
+                continue
             m = NPC.search(line)
             if m:
                 npc.append((int(m.group(1)), float(m.group(3)), float(m.group(4))))
@@ -86,7 +138,7 @@ def land(path, sites):
             if m:
                 ready = dict(kv.split('=', 1) for kv in m.group(1).split() if '=' in kv)
     if not ready or not npc or site is None:
-        return None
+        return None, []
     trig = int(ready.get('trigger_tick', -1))
     cross = int(ready.get('crossing_tick', -1))
     last_live = -1
@@ -104,6 +156,27 @@ def land(path, sites):
     g_live = truth_at(npc, last_live) if last_live >= 0 else (float('nan'),) * 2
     rsu_d = math.hypot(g_live[0] - rsu_xy[0], g_live[1] - rsu_xy[1]) if last_live >= 0 else float('nan')
     parts = name.split('_')
+    from shapely.geometry import Polygon
+    polys = {loc['id']: Polygon(loc['polygon']) for loc in sites[site]['locales']
+             if loc['id'].startswith('locale_branch_')}
+    leads = []
+    for L in LEADS:
+        t = cross - int(round(L / DT))
+        c = [x for x in mtr if x[0] <= t]
+        if cross < 0 or not c or t - c[-1][0] > int(round(0.5 / DT)):
+            continue
+        # the predictor input of that pass that lies nearest the actor (the edge predicts
+        # every mature track; within 6 m or the actor had no predictor input in that pass)
+        last = [x for x in c if x[0] == c[-1][0]]
+        g = truth_at(npc, c[-1][0])
+        mt, speed, pts = min(last, key=lambda x: math.hypot(x[2][-1][0] - g[0], x[2][-1][1] - g[1]))
+        err = math.hypot(pts[-1][0] - g[0], pts[-1][1] - g[1])
+        dst = track_cv_branch(pts, speed, polys) if err <= 6.0 else None
+        leads.append({'run': name, 'site': site, 'arm': parts[2] if len(parts) > 3 else '',
+                      'seed': parts[-1].lstrip('s'), 'taken': taken, 'lead_s': L, 'tick': mt,
+                      'has_input': int(err <= 6.0), 'track_err_m': round(err, 2),
+                      'track_speed_mps': round(speed, 2), 'track_cv_branch': dst,
+                      'track_cv_correct': int(dst == taken)})
     return {
         'run': name, 'site': site, 'arm': parts[2] if len(parts) > 3 else '',
         'seed': parts[-1].lstrip('s'), 'taken': taken,
@@ -114,7 +187,7 @@ def land(path, sites):
         'track_err_at_trigger_m': round(at_trig[1], 2) if at_trig else float('nan'),
         'track_tsu_at_trigger': at_trig[2] if at_trig else -1,
         'ready': ready.get('ready', ''), 'prepared': ready.get('prepared', ''),
-    }
+    }, leads
 
 
 def main():
@@ -125,12 +198,13 @@ def main():
                                                     'branching_sites.json'))
     a = ap.parse_args()
     sites = json.load(open(a.sites))
-    out = []
+    out, leads = [], []
     for d in a.dirs:
         for p in sorted(glob.glob(os.path.join(d, 'br_*.log'))):
-            r = land(p, sites)
+            r, ll = land(p, sites)
             if r:
                 out.append(r)
+                leads.extend(ll)
     if not out:
         raise SystemExit('no runs with a READYROW')
     with open(a.out, 'w', newline='') as fh:
@@ -153,6 +227,26 @@ def main():
             med([r['live_gap_to_trigger_s'] for r in rs]),
             med([r['range_at_last_live_m'] for r in rs]),
             med([r['track_err_at_trigger_m'] for r in rs])))
+    if leads:
+        lp = a.out[:-4] + '_leads.csv' if a.out.endswith('.csv') else a.out + '_leads.csv'
+        with open(lp, 'w', newline='') as fh:
+            w = csv.DictWriter(fh, fieldnames=list(leads[0].keys()))
+            w.writeheader()
+            w.writerows(leads)
+        # one sample per (site, seed, lead): the source side is the same under every arm
+        seen = {}
+        for l in leads:
+            seen.setdefault((l['site'], l['seed'], l['lead_s']), l)
+        agg = {}
+        for (site, _, L), l in seen.items():
+            agg.setdefault((site, L), []).append(l)
+        print(f'{len(leads)} lead rows -> {lp}')
+        print('site lead_s: (site, seed) samples | predictor input within 6 m of the actor | '
+              'constant velocity from that input = exit taken | median input error (m)')
+        for (site, L), ll in sorted(agg.items()):
+            print('  %s %4.2f: %d | %d | %d | %.2f' % (site, L, len(ll), sum(x['has_input'] for x in ll),
+                                                   sum(x['track_cv_correct'] for x in ll),
+                                                   med([x['track_err_m'] for x in ll])))
 
 
 if __name__ == '__main__':
