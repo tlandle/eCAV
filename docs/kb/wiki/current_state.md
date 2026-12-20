@@ -12987,3 +12987,48 @@ Agent session of 2026-12-19 (worktree khonsu_dist_wt, branch khonsu-dist, HEAD 4
 **Open in that session.** No unit test for the first-tick proxy fix (28 live runs only). One AssertionError in the orchestrator's PushTick (m2_prox_d10_s2, tick 140; run completed), cause not examined. Seed 2 missing for six policies. A campaign that starts within about 17 min of the VM start or spans the scan's 12 h repetition loses a run. Run directories exist twice on atlas (worktree experiment_results/khonsu_scale 3.5 GB, mirror 2.7 GB); atlas root has 47 GB free.
 
 **VM.** carla-ndm started 15:38 EST, deallocation confirmed 23:12 EST (7 h 34 min, about 167 USD at 22 USD/h). No paper edit.
+
+### Block 136, Khonsu (2026-12-20 06:14): two-exit site block of the own-locale control landed (cetus, 60 runs); the collision count of the junction run rows is fixed by the exit, not by the arm; the trigger lead is cut by overlapping locale polygons
+
+**Block landed.** cetus, tag branch_2k, site k2, seeds 1 to 10, six arms, 60 runs. Variant `scripts/branching_jgtloc` (ground truth inside each edge's own locale), edge overlay `edge_manager_merged_1l_epoch_gtloc_ts.py`, predictor `mtr_edge_predictor_1s.py`. Ended 05:58 EST, exit 0, no entry in `_failed.txt`. 60 of 60 logs have RUNROW and READYROW, no traceback. 5,904 of 5,904 predictor calls use the tick time base. History step 0.202 s. Forecast displacement over speed times horizon 0.70 at 3 s and 0.64 at 5 s. The source track is live at the trigger in 60 of 60 runs.
+
+| Exit | Arm | Ready | Lead (s), sorted | Fallback reason |
+|---|---|---|---|---|
+| branch_5 | oracle, cv, replicate | 5 of 5 each | 0.50 to 0.55 | |
+| branch_5 | edgewarp | 5 of 5 | 0.50 to 0.60 | |
+| branch_5 | khonsu | 5 of 5 | 0.10, 0.15, 0.20, 0.20, 0.25 | |
+| branch_5 | top1 | 4 of 5 | 0.00, 0.20, 0.20, 0.25, 0.25 | no candidate at theta (1) |
+| branch_6 | oracle, cv, replicate | 3 of 5 each | 0.00, 0.00, 0.05, 0.05, 0.40 | trigger never fired (2) |
+| branch_6 | khonsu, top1 | 3 of 5 each | 0.00, 0.00, 0.05, 0.05, 0.40 | lead never opened (2) |
+| branch_6 | edgewarp | 5 of 5 | 0.85, 0.90, 0.95, 1.45, 3.00 | |
+
+**Destination by lead, per exit (oracle arm rows, 5 seeds per exit).** MTR argmax equal to the exit taken, theta rule correct, mean probability of the exit taken:
+
+| Lead (s) | branch_5 argmax | branch_5 theta | branch_5 p | branch_6 argmax | branch_6 theta | branch_6 p |
+|---|---|---|---|---|---|---|
+| 0.25 | 4 | 0 | 0.11 | 5 | 4 | 0.77 |
+| 0.5 | 4 | 0 | 0.11 | 5 | 4 | 0.65 |
+| 0.75 | 0 | 0 | 0.00 | 5 | 1 | 0.40 |
+| 1.0 | 0 | 0 | 0.00 | 5 | 1 | 0.28 |
+| 1.25 | 0 | 0 | 0.00 | 5 | 0 | 0.18 |
+| 1.5 | 0 | 0 | 0.00 | 3 | 1 | 0.15 |
+| 2.0 | 0 | 0 | 0.00 | 0 | 0 | 0.00 |
+
+The theta rule names a wrong exit in 0 rows at every lead. Constant velocity from the predictor's own input equals the exit taken in 9 of 9 or 10 of 10 samples at 0.25 to 1.5 s and in 4 of 9 and 5 of 10 at 2.0 s and beyond. The runner's constant-velocity pick (simulator kinematics) is correct at branch_5 through 2.0 s and wrong at 2.5 and 3.0 s. Its 5 of 5 at branch_6 at 2.5 s and beyond is the pick made while the actor still drives straight, which is branch_6 for every seed. Read the branch_6 leads with the next finding in mind: the collision there delays the crossing in the seeds where the actor is stopped short of the boundary.
+
+**Finding 1: the trigger lead is cut by overlapping polygons.** The oracle, constant-velocity and MTR triggers open when the constant-velocity projection leaves the source polygon within L = 0.95 s (`predicted_to_exit_within` in `runner_branch.py`). The crossing is counted when the actor enters the branch polygon. The approach polygon includes the junction box and overlaps each branch polygon. Along a straight line through the last two logged actor positions, the overlap is 4.8 m (k2 branch_5), 6.3 m (k2 branch_6), 0.0, 3.6, 2.3 m (k3 branch_9, 10, 17) and 1.2, 0.9, 3.2, 1.7 m (k4 branch_3, 4, 44, 61). At 8 m/s 6.3 m is 0.8 s. The straight line is an approximation on a turning path. The oracle leads follow the overlap at eight of nine exits: 0.75 s at k3 branch_9 (no overlap), 0.80 s at k4 branch_4 (0.9 m), 0.40 to 0.45 s at k3 branch_10 (3.6 m), 0.00 to 0.40 s at k2 branch_6 (6.3 m). k2 branch_5 does not fit the estimate (4.8 m, lead 0.50 to 0.55 s). The variants carry the polygons of `scripts/branching/branching_sites.json` unchanged (the files differ only in sensor positions and one route end), so the cut applies to every block run on these sites in this session (2e to 2m). It applies to every arm that uses the projection (oracle, cv, khonsu, top1, replicate) and not to edgewarp. The lead tables above do not depend on the trigger.
+
+**Finding 2: the collision count of the run row does not respond to the arm.** `[RUNROW] episodes=` sums the collision sensors of every CAV at every edge. New lander `scripts/branching/junction_collision_attrib.py` dates each collision warning by the last tick marker before it and takes the partner and the CAV position from the planner's conflict line, or from its close-obstacle line for the road user within 8 m. Result on the 135 logs available at 06:14 (60 on cetus, 75 of the running atlas block, one of them in progress):
+
+- k2 branch_5, k3 branch_9, k3 branch_10: no collision in any arm.
+- k2 branch_6 (30 runs): collision in 30 of 30. In the two runs read line by line (oracle, seeds 2 and 4) the branch CAV has passed its parked blocker and is in the actor's lane 5 to 7 m past the boundary (CAV at x 106.6 and 108.2, y 330.6 and 330.7, speed 0.3 km/h in seed 4; actor at x 101.8 and 102.1). The scripted actor drives into it. First warning 8 ticks before to 4 ticks after the crossing in 24 runs (seeds 2, 4, 8, 10). In seed 6 the first warning comes 52 to 66 ticks before the logged crossing: the actor is stopped before the boundary and enters the branch polygon later. In seed 8 the trigger had not opened when the actor entered the branch polygon (finding 1) and the first warning follows 2 to 4 ticks later. Seeds 6 and 8 are the "trigger never fired" and "lead never opened" rows. 25 of 30 attributed to the road user, 5 without a planner line inside the 20-tick window.
+- k3 branch_17 (12 runs so far): the branch CAV collides with the actor 53 to 55 ticks after the crossing in 12 of 12, with the forecast ready in all 12 (lead 0.55 to 0.65 s, 2.05 to 2.15 s before the conflict tick).
+- k4 (38 runs with a crossing so far): first collision warning 58 to 127 ticks before the crossing in 38 of 38, whichever exit the actor takes. 33 attributed to a parked truck (CAV position inside the branch_4 polygon in 30, outside every polygon in 3), 5 without a planner line in the window.
+
+The run rows of blocks 2e, 2f, 2h and 2j show the same dependence on the exit: k2 branch_5 0 episodes in all 34 runs, k2 branch_6 at least 1 in all 34, k3 branch_10 0 in all 22, k3 branch_17 at least 1 in all 18 with a run row, k4 1 in all 64. k3 branch_9 is mixed under real perception (block 2e: 8 of 24 runs with an episode) and 0 in the 4 gate runs. In this session's blocks the junction sites give destination selection and readiness. Their collision count does not separate the arms.
+
+**History subsample 2 probe (tag branch_2i, cetus, campaign predictor 1q, 2 runs).** k2: history step 0.416 s, highest-scored mode covers 0.13 and 0.10 of speed times horizon at 3 and 5 s, farthest mode 0.66 and 0.59. k3: history step 0.204 s, 0.69 and 0.63, so the 0.4 s step was not reached there. One run per site. At the 0.416 s step the farthest mode does not lengthen beyond the 0.2 s result and the highest-scored mode is nearly stationary. No further reading from one run.
+
+**Running.** atlas branch_2k k4 and k3: 75 of 120 logs at 06:14, at seed 7, no entry in `_failed.txt`, one k4 branch_44 run without RUNROW at the time of the check (in progress). The "Aborted" lines in the block log are the process exit of runs that have their RUNROW. cetus branch_2m (junction sensor, real perception, k3 then k2, 120 runs) started 05:58.
+
+**Files.** New `scripts/branching/junction_collision_attrib.py`. Data in `docs/kb/data/khonsu_resub_2026_12/`: `junction_cetus_2k_k2_{runs,leads,source_track,source_track_leads,forecast_speed,collisions}.csv`. cetus logs mirrored to `evaluation_outputs/junction/cetus/branch_2k_k2` and `branch_2i_{k2,k3}`. No paper edit.
