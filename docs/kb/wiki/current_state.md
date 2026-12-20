@@ -12816,3 +12816,43 @@ Destination by lead, one sample per site and seed: the constant-velocity project
 **consumed_epoch = -1.** Expected and older than this work: those rows are the planner's on-board forecasts (VehicleSideTracker, carla_id -1, no owner epoch) for road users within the CAV's 50 m range that its serving edge does not publish; 69 to 86% of them were logged while the CAV was outside the tile of the edge serving it (no re-binding in those runs). Nothing changed.
 
 **Second live session (agent, started 2026-12-19 15:37).** carla-ndm: re-sync of khonsu-dist, one validation run with re-binding (cv:L=auto, seed 0, 600 ticks), then scripts/khonsu_scale/run_policies.sh with eleven policies (none, reactive, prox 10/20/40, cv, cv with revision, oneshot, stage_select, capacity, replicate) for seeds 0 and 1, then seed 2 as time allows; outputs evaluation_outputs/khonsu_dist/m2/. Cost guards: a detached process on atlas deallocates the VM nine hours after the start (log /tmp/claude-1000/s/239892708138/scratchpad/ndm_guard.log); the agent deallocates at the end and then stops the guard.
+
+### Block 131, Khonsu (2026-12-19 19:39): site k4 block landed; the source edge stops observing the actor before the trigger at all three junction sites; block 129's destination comparison is not like for like; site variant with the sensor at the junction under gate
+
+**Site k4 block (atlas, tag branch_2e, seeds 1 2 4 5 6 8 9 10, six arms, 48 runs).** The first pass stopped after 8 runs at br_k4_oracle_s2: the client timed out after 10 s waiting for the simulator at start, and the launcher treats a run without READYROW as fatal. The relaunch skipped finished runs and ended 19:27 with 48 logs, each with RUNROW and READYROW. Lander output docs/kb/data/khonsu_resub_2026_12/atlas_block_2e_k4_{runs,leads}.csv.
+
+| arm | runs | ready | wrong destination | right destination too late | no preparation (FALLBACKROW) |
+|---|---|---|---|---|---|
+| oracle | 8 | 5 | 0 | 0 | 3 |
+| cv | 8 | 5 | 0 | 0 | 3 |
+| replicate | 8 | 5 | 0 | 0 | 3 |
+| edgewarp | 8 | 5 | 0 | 0 | 0 (3 runs with prepared=none) |
+| khonsu | 8 | 1 | 3 | 1 | 4 |
+| top1 | 8 | 2 | 3 | 0 | 3 |
+
+Exits by seed: locale_branch_3 (1, 5, 9), locale_branch_4 (2, 6, 10), locale_branch_61 (4, 8). Every run through locale_branch_4 has no preparation under every arm: the daemon logs "transfer_obstacle_state: no KF for carla_id=113" on the approach edge from the trigger tick to the crossing, because no tracklet of the approach edge lies within 15 m of the actor's true position (the export locates the track by position, code_overlay/pluggable_base_wired.py:_stamp_nearest_tracklet).
+
+**Cause, measured in br_k4_oracle_s2.** The approach edge's detector score for the actor falls with range from its RSU: 0.475 at 21.6 m, 0.22 to 0.39 at 27 to 30 m, 0.17 at 31 m, 0.10 at 35 m. The score threshold is 0.2. The last detection is at tick 218 at 33 m range, when the actor enters the junction box. The track then coasts in a straight line (tracker coast_window 40, max_time_lost 60) while the actor turns left: position error 6.0 m at tick 240, 25.3 m at the trigger tick 276, 31.2 m at tick 288. The generator places the approach RSU 30 m before the junction mouth and 10 m to the side (scripts/branching/build_sites.py, RSU_APPR_M, RSU_LAT_M).
+
+**The same gap at k2 and k3 (new lander scripts/branching/junction_source_track.py, 168 runs of the atlas block, docs/kb/data/khonsu_resub_2026_12/atlas_block_2e_source_track.csv).** A live observation is a tracklet of the approach edge updated within one pass and within 4 m of the actor's true position.
+
+| site, exit | runs | track coasting at the trigger | median time from last live observation to trigger (s) | median range at last live observation (m) | median track error at trigger (m) |
+|---|---|---|---|---|---|
+| k2 locale_branch_5 | 30 | 30 | 1.30 | 32.5 | 5.08 |
+| k2 locale_branch_6 | 30 | 27 | 0.90 | 41.5 | 6.54 |
+| k3 locale_branch_9 | 24 | 24 | 1.00 | 35.9 | 4.43 |
+| k3 locale_branch_10 | 18 | 18 | 0.65 | 35.6 | 5.89 |
+| k3 locale_branch_17 | 18 | 18 | -0.35 | 46.6 | 5.96 |
+| k4 locale_branch_3 | 18 | 18 | 0.85 | 44.0 | 4.22 |
+| k4 locale_branch_4 | 18 | 16 | 2.90 | 35.0 | 30.55 |
+| k4 locale_branch_61 | 12 | 12 | 2.50 | 39.7 | 1.50 |
+
+**Consequence for block 129.** In the junction runner the constant-velocity destination and the trigger time are computed from the simulator's true position and velocity of the actor (runner_branch.py:_cv_traj uses nloc and nvel). The MTR destination is computed from the approach edge's track. At the trigger that track had not been updated for 0.65 to 1.3 s at k2 and k3 and for 2.5 to 2.9 s at k4, and had not observed the turn. The destination-by-lead table of block 129 (constant velocity correct 10 of 10 at leads up to 1 s, MTR argmax correct at most 3 to 4 of 10, mean p(exit taken) at most 0.30) and the ready counts of the khonsu and top1 arms therefore compare a ground-truth projection with a forecast from an unobserved track. They do not measure destination selection by the predictor. The oracle, cv, edgewarp and replicate arms exported a coasted state at the trigger in the same runs. These numbers stay in the KB as a record of the harness state and are not evidence on MTR against kinematic destination selection.
+
+**Exit locale_branch_44 (seeds 3, 7), cause of the runs that never end.** The route end in branching_sites.json lies on lane -4 of road 44. The approach lane (road 62, lane 1) connects through junction 861 to roads 3 (lane 2), 4 (lane -2), 44 (lane -5) and 61 (lane 1), checked on the map's lane graph. The route planner therefore leaves the junction, returns through road 4 (198 route steps) and stops behind the locale_branch_4 blocker. The site's design for that exit has the recipient CAV and its blocker on lane -4 and the conflict type same_direction, which is consistent with an actor on lane -5.
+
+**Site variant (new, the September site files are unchanged).** scripts/branching/make_jrsu_variant.py writes scripts/branching_jrsu/: the approach RSU and the approach edge's world anchor at the junction centre (k2 90.6, 324.8; k3 200.6, -171.3; k4 -85.2, 7.6; every mouth within 24 m), and the k4 locale_branch_44 route end on lane -5 (-127.68, 43.79). The three YAML files differ from the originals in those four numbers only (asserted by the generator); runner, daemon, sim_api, scenario class and XML are links to scripts/branching. The launcher reads the variant when BR points at it.
+
+**Gates running (tag branch_2f, arms oracle and khonsu, padded predictor).** atlas: k4, seeds 1 to 4 (one per exit), tmp/branch_jrsu_gate_dec19.sh, started 19:36. cetus: k3 and k2, seeds 1 to 3, ~/khonsu_junction_main/jrsu_run.sh, started 19:37. Pass condition before any block rerun: the approach edge holds a live track at the trigger for every exit (junction_source_track.py), and the locale_branch_44 run ends.
+
+**Open.** A constant-velocity destination computed from the same track history that MTR receives ([MTR IN] world_past rows) is needed for a like-for-like comparison; it can be landed from the logs without a harness change. MTR history rows are spaced one edge pass apart (0.1 s) against time_interval 0.2 s in the predictor configuration; not examined further in this block. No paper edit.
