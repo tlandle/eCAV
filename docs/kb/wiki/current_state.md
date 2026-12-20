@@ -13070,3 +13070,76 @@ Two groups of exits. At k3 branch_17 and k4 branch_4, branch_44 and branch_61 th
 **Running on atlas.** Offline evaluation of the deployed predictor on the recorded zones (`scripts/metro/mtr_offline_eval.py`, results in the next block). The real-perception block for site k4 starts on atlas when the GPU is free.
 
 **Files.** New `scripts/branch_any4.sh`. Data in `docs/kb/data/khonsu_resub_2026_12/`: `junction_atlas_2k_{k3,k4}_{runs,leads,source_track,source_track_leads,forecast_speed,collisions}.csv`. No paper edit.
+
+### Block 138, Khonsu (2026-12-20 12:32): deployed predictor evaluated offline on the recorded zones; destination by lead against kinematic policies; history against neighbour context; forecast length stops near 25 m
+
+**Tool.** New `scripts/metro/mtr_offline_eval.py` (per-row output) and `scripts/metro/mtr_offline_tables.py` (compact tables). The evaluation loads the campaign wrapper by path (`scripts/overlays/mtr_edge_predictor_1s.py`) with the checkpoint and config of the junction YAML (`mtr_wf_mamba/best_model.pth`) and calls its own input builders (`_run_mtr`, `_run_mtr_padded`), so the model input is built as at the edge. Track histories come from the recorded zones of `models/multiv2x_mtr_wf_translaug` (5 Hz, ground-truth boxes or tracker boxes, lane raster per zone). Run on the atlas GPU from the worktree `idfix_wt`. All eight runs use one script version (md5 45b5192f, `script_md5.txt`). Per-row CSVs (124 MB) stay in `evaluation_outputs/mtr_offline/`. Summaries and compact tables are in `docs/kb/data/khonsu_resub_2026_12/mtr_offline/`.
+
+**Data.** Held-out split: 8 zones of one town (Town06), 78 timestamps each, every timestamp with 10 past and 25 future frames used, 1,426 road-user samples at or above 2 m/s with ground truth at 5 s (321 with tracker histories). Training split: 44 zones of five towns, every fifth timestamp, 6,254 samples (2,316 with tracker histories). The checkpoint was trained on the training split with tracker histories, so those rows are in-sample. Metric: FDE at 5 s of the consumed mode, the mode the wrapper hands to the planner (speed closest to the track speed).
+
+**Input conditions.** iso: the road user alone plus the wrapper's padding dummy. batch: all moving road users of the zone. deployed: iso for the fastest road user, the rest in one call (the campaign rule). side:50: only road users of the same 50 m tile. cold:50: same-tile road users with full history plus other-tile road users with their last 2 frames. hist:k: alone, history cut to the last k frames. cv: constant velocity from the last 0.2 s. cvs: constant velocity from the last 1 s.
+
+| Split, history | n | cv | cvs | iso | batch | deployed | hist:2 | hist:3 | hist:5 |
+|---|---|---|---|---|---|---|---|---|---|
+| held-out, ground truth | 1,426 | 5.39 | 6.17 | 6.13 | 6.03 | 6.15 | 10.69 | 10.62 | 7.93 |
+| training, ground truth | 6,254 | 5.79 | 6.60 | 6.36 | 6.25 | 6.36 | 9.07 | 8.96 | 7.40 |
+| held-out, tracker | 321 | 10.17 | 4.75 | 8.54 | 8.54 | 8.39 | 12.65 | 12.57 | 11.35 |
+| training, tracker | 2,316 | 7.85 | 5.40 | 7.72 | 7.29 | 7.46 | 9.36 | 9.27 | 8.30 |
+
+Median FDE at 5 s in metres. With tracker histories the recorded data holds boxes only, so the velocity handed to the wrapper as the tracker estimate is the last-step difference. With the 1 s velocity instead (`--vkf 1s`): held-out 295 samples, cv 8.97, cvs 5.35, iso 7.66, batch 7.29, deployed 8.31. Training 2,147 samples, cv 7.86, cvs 6.17, iso 7.43, batch 7.26, deployed 7.51.
+
+**Finding 1: the forecast depends on the road user's own history, not on which neighbours are in the call.** Paired differences in FDE at 5 s on the same road user and decision time (median, then share worse by more than 1 m / better by more than 1 m):
+
+| Pair | held-out, ground truth | training, ground truth | held-out, tracker | training, tracker |
+|---|---|---|---|---|
+| batch minus iso | -0.03 (32.7% / 31.7%) | -0.15 (29.6% / 30.7%) | +0.00 (17.8% / 27.1%) | +0.00 (22.8% / 26.9%) |
+| side:50 minus batch | +0.04 (20.8% / 12.0%) | +0.01 (20.0% / 16.8%) | +0.00 (17.4% / 10.3%) | +0.00 (16.7% / 15.2%) |
+| cold:50 minus batch | -0.02 (6.7% / 18.7%) | +0.00 (9.4% / 10.5%) | +0.00 (4.4% / 8.1%) | +0.00 (8.9% / 8.9%) |
+| hist:2 minus iso | +4.70 (68.1% / 12.7%) | +3.21 (60.1% / 16.1%) | +2.19 (63.2% / 7.5%) | +0.48 (47.1% / 17.5%) |
+| hist:5 minus iso | +2.66 (59.8% / 17.2%) | +1.32 (51.1% / 18.7%) | +1.07 (51.0% / 7.6%) | +0.06 (37.2% / 19.0%) |
+
+Changing the neighbour set changes single forecasts by more than 1 m in 4 to 33% of the samples, in both directions, with a median difference of 0.15 m or less. For road users with a moving road user of another tile within 20 m: held-out (503 samples) side:50 minus batch +0.03, cold:50 minus batch -0.09, iso minus batch -0.64. Training (1,953 samples) +0.03, 0.00 and +0.21. Cutting the history to 2 frames raises the median FDE by 2.2 to 4.7 m on the held-out split and by 0.5 to 3.2 m on the training split. Forecast length with 2 frames is 0.58 of speed times 5 s on the held-out split against 0.92 with the full history.
+
+**Finding 2: on FDE the deployed predictor does not beat a constant-velocity projection that uses a suitable velocity window.** With exact histories, iso minus cv is +0.89 m (held-out) and +0.64 m (training) in the median. With tracker histories the predictor is better than last-step constant velocity (iso minus cv -0.99 and -0.21) and worse than constant velocity over 1 s (iso minus cvs +3.19 and +1.61). The highest-scored returned mode has a median FDE of 17 to 24 m in every run. With ground-truth histories it names a tile in 23 to 25% of the crossings within 0.5 s and in 8% or less beyond. It is the near-stationary mode already known from the September analysis, and the wrapper's consumed-mode rule bypasses it.
+
+**Finding 3: destination by lead.** The zone frame is cut into square tiles (30 m, two origins). For each road user with a true tile crossing within 3 s, each policy names the tile it expects next. Cells: entered tile among the named % / only a wrong tile named %. MTR consumed: first tile the consumed mode enters. MTR summed: the wrapper's certainty summed per first-entered tile, largest tile. MTR theta: tiles with summed certainty of 0.5 or more.
+
+Held-out split, ground-truth histories, deployed condition:
+
+| Lead (s) | n | prox | cv | cvs | ca | MTR consumed | MTR summed | MTR theta |
+|---|---|---|---|---|---|---|---|---|
+| 0.0 to 0.5 | 349 | 93 / 7 | 99 / 1 | 99 / 1 | 99 / 1 | 99 / 1 | 100 / 0 | 99 / 0 |
+| 0.5 to 1.0 | 344 | 80 / 20 | 99 / 1 | 99 / 1 | 99 / 1 | 98 / 1 | 99 / 1 | 97 / 1 |
+| 1.0 to 1.5 | 309 | 65 / 35 | 99 / 1 | 97 / 2 | 99 / 1 | 98 / 2 | 98 / 2 | 96 / 1 |
+| 1.5 to 2.0 | 298 | 45 / 55 | 97 / 3 | 97 / 3 | 96 / 3 | 97 / 3 | 99 / 1 | 94 / 1 |
+| 2.0 to 2.5 | 271 | 28 / 72 | 95 / 5 | 94 / 6 | 92 / 4 | 91 / 6 | 94 / 4 | 85 / 3 |
+| 2.5 to 3.0 | 252 | 17 / 83 | 93 / 5 | 92 / 6 | 90 / 6 | 87 / 7 | 88 / 7 | 76 / 4 |
+
+Training split, ground-truth histories:
+
+| Lead (s) | n | prox | cv | cvs | ca | MTR consumed | MTR summed | MTR theta |
+|---|---|---|---|---|---|---|---|---|
+| 0.0 to 0.5 | 1,196 | 93 / 7 | 100 / 0 | 99 / 1 | 100 / 0 | 99 / 1 | 99 / 1 | 96 / 0 |
+| 0.5 to 1.0 | 1,125 | 80 / 20 | 99 / 1 | 98 / 2 | 99 / 1 | 98 / 2 | 98 / 2 | 94 / 1 |
+| 1.0 to 1.5 | 1,045 | 68 / 32 | 97 / 3 | 96 / 3 | 97 / 3 | 96 / 3 | 97 / 3 | 89 / 1 |
+| 1.5 to 2.0 | 1,005 | 51 / 49 | 95 / 4 | 94 / 4 | 94 / 4 | 92 / 6 | 94 / 5 | 86 / 3 |
+| 2.0 to 2.5 | 921 | 42 / 58 | 94 / 5 | 92 / 6 | 91 / 5 | 91 / 7 | 93 / 6 | 80 / 3 |
+| 2.5 to 3.0 | 893 | 27 / 73 | 92 / 6 | 89 / 7 | 88 / 6 | 86 / 9 | 89 / 9 | 70 / 4 |
+
+Up to 1.5 s every projection policy names the entered tile in 96 to 100% of the crossings. Beyond 2 s constant velocity is 3 to 6 points above the consumed mode. The theta rule names a wrong tile less often than constant velocity at 2.0 to 3.0 s (3.0 to 4.5% against 4.8 to 5.6%) and names nothing in 21 to 26% of the crossings at 2.5 to 3.0 s. Turns (heading change of 20 degrees or more around the crossing), training split: at 1.5 to 2.0 s cv 86 / 11, MTR summed 88 / 11, theta 73 / 7. At 2.5 to 3.0 s cv 75 / 16, MTR summed 78 / 18, theta 54 / 12. Held-out split at 2.5 to 3.0 s: cv 73 / 16, MTR summed 67 / 18, theta 60 / 9. With tracker histories (training split, 0.5 to 1.0 s, 321 crossings): cv 95 / 4, cvs 96 / 4, MTR consumed 94 / 4, MTR summed 95 / 4, theta 85 / 4. At 2.5 to 3.0 s (295): cv 89 / 6, cvs 92 / 5, MTR consumed 81 / 9, MTR summed 85 / 9, theta 54 / 3. Tiles of 50 m give the same ordering (tables in the data directory).
+
+Crossing-time error where the destination is right (held-out, ground truth, median [p10, p90] in s): at 0.5 to 1.0 s cv +0.00 [-0.07, +0.05], MTR consumed -0.05 [-0.20, +0.23], MTR summed +0.06 [-0.13, +0.36]. At 1.5 to 2.0 s cv +0.02 [-0.27, +0.27], consumed +0.05 [-0.30, +0.78], summed +0.36 [-0.17, +1.14]. At 2.5 to 3.0 s cv +0.00 [-0.53, +0.53], consumed +0.25 [-0.58, +1.20], summed +0.73 [-0.35, +1.50]. The predictor's crossing times are late at long leads, which fits finding 4.
+
+Road users with no crossing within 5 s, share where a policy expects a crossing within 1 s. Held-out, ground truth (726): prox 46.1%, cv 0.0%, cvs 0.0%, MTR consumed 0.0%, theta 0.1%. Training, ground truth (4,383): prox 41.8%, cv 0.1%, cvs 0.2%, MTR consumed 1.0%, theta 0.7%. Training, tracker (2,116): prox 38.6%, cv 5.5%, cvs 3.0%, MTR consumed 4.8%, theta 3.4%. Proximity (nearest tile edge, distance over speed) is the only policy that fires without a crossing in a large share and it names the wrong tile in 20% of the crossings at 0.5 to 1.0 s.
+
+Road users below 2 m/s at the decision time receive a static prediction from the wrapper and no model call. They make 959 of the 7,144 crossings within 3 s in the training split (13.4%) and 16 of 1,839 in the held-out split. For these the MTR policies name nothing. Constant velocity names the entered tile in 99, 98, 96, 97, 87 and 75% of them by lead bin with ground-truth histories. With tracker histories cv reaches 86, 75, 72, 52, 48, 26% and cvs 95, 90, 88, 75, 70, 49%.
+
+**Finding 4: the forecast length stops near 25 m at 5 s.** The farthest of the six returned modes, as a share of speed times 5 s, by speed bin (batch condition, held-out / training): 2 to 3 m/s 1.21 / 1.26, 3 to 4 m/s 1.17 / 1.19, 4 to 5 m/s 1.01 / 1.02, 5 to 6 m/s 0.85 / 0.87, 6 to 7 m/s 0.75 / 0.76, 7 to 8 m/s 0.66 / 0.66, 8 to 10 m/s 0.59 / 0.59. The road users themselves cover 0.99 of speed times 5 s at 6 to 8 m/s in the held-out split. In metres the farthest returned mode has median 23.8, 99th percentile 27.1 and maximum 28.2 m (held-out, 1,887 forecasts) and 22.1, 26.6 and 27.8 m (training, 3,855 forecasts). The model returns six of 64 decoder candidates in score order (distance threshold 2.5 m). Reading all 64 (`--q64`): the farthest candidate has median 29.3 and maximum 30.3 m (held-out) and 29.1 and 30.8 m (training). The true displacement at 5 s exceeds 30 m in 14.4% of the held-out samples (maximum 40.1 m) and in 8.2% of the training samples. Speeds of the training samples at or above 2 m/s: median 3.9, 90th percentile 6.0, 99th percentile 7.7 m/s. Selecting among the 64 candidates by speed alone restores the forecast length (1.00 to 1.01 of speed times 5 s) and not the FDE (6.59 to 7.37 m held-out against 6.03 to 6.13 with six). Selecting by the wrapper's certainty picks the stationary candidate (FDE 15.9 to 21.1 m).
+
+This matches, offline and with complete histories on the model's time base, the ratio measured in every junction block since block 134 (0.69 to 0.70 at 3 s, 0.63 to 0.64 at 5 s for an actor at 8 m/s). The junction actor's 8 m/s is above the 99th percentile of the training speeds. The short forecasts at the junction sites are therefore a property of the checkpoint at that speed, not of the live history. The scoring defect is on record since September (freeze-1q). The ceiling near 30 m in the 64 candidates was not.
+
+**Limits of this evaluation.** Square tiles are a synthetic partition, not road-aligned locales. The destination rule here is the first tile a mode enters, the junction harness uses the locale that contains each mode's 5 s endpoint. The held-out split is one town. A road-topology policy was not evaluated (the dataset holds a lane raster, no lane graph). The live Kalman velocity is not in the recorded data.
+
+**Started on atlas at 12:28.** Junction gate with the actor at 5 m/s (inside the speed range the checkpoint covers): tag branch_2n, variant `branching_jgtloc`, sites k2, k3 and k4, seeds 1 to 4 (every exit at least once), arms oracle and khonsu, 24 runs, launcher `scripts/branch_any4.sh` through `tmp/branch_any5_chain_dec20.sh`, `ONCOMING_SPEED=5`. `scripts/branching/junction_forecast_speed.py` gained `--vmin` (default 5.0, output unchanged). The real-perception block for k4 follows the gate.
+
+**Files.** New `scripts/metro/mtr_offline_eval.py`, `scripts/metro/mtr_offline_tables.py`. Changed `scripts/branching/junction_forecast_speed.py`. Data: `docs/kb/data/khonsu_resub_2026_12/mtr_offline/` (eight summaries, `*_dest_by_lead.csv`, `*_no_crossing.csv`, `*_speed_bins.csv`, `chain.log`, `script_md5.txt`). No paper edit.

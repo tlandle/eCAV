@@ -1,0 +1,3 @@
+tile_m,n,condition,prox_pct,cv_pct,cvs_pct,ca_pct,n_with_model,mtr_consumed_pct,mtr_theta_pct,crossings_within_3s,of_which_below_2mps
+30.0,726,deployed,46.1,0.0,0.0,0.0,726,0.0,0.1,1839,16
+50.0,1469,deployed,31.8,0.0,0.0,0.0,1469,0.0,0.0,1059,11

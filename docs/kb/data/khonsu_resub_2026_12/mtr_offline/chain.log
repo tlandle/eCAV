@@ -1,0 +1,17 @@
+[11:35:59] off_test_gt: --split test --past gt --out ../evaluation_outputs/mtr_offline/off
+[11:40:28] off_test_gt exit 0
+[11:40:28] off_test_trk: --split test --past trk --out ../evaluation_outputs/mtr_offline/off
+[11:41:20] off_test_trk exit 0
+[11:41:20] off_test_trk_1s: --split test --past trk --vkf 1s --out ../evaluation_outputs/mtr_offline/off
+[11:42:08] off_test_trk_1s exit 0
+[11:42:08] q64_test_gt: --split test --past gt --q64 --out ../evaluation_outputs/mtr_offline/q64
+[11:46:59] q64_test_gt exit 0
+[11:46:59] off_train_gt: --split train --past gt --stride 5 --out ../evaluation_outputs/mtr_offline/off
+[12:05:33] off_train_gt exit 0
+[12:05:33] off_train_trk: --split train --past trk --stride 5 --out ../evaluation_outputs/mtr_offline/off
+[12:12:08] off_train_trk exit 0
+[12:12:08] off_train_trk_1s: --split train --past trk --stride 5 --vkf 1s --out ../evaluation_outputs/mtr_offline/off
+[12:18:20] off_train_trk_1s exit 0
+[12:18:20] q64_train_gt: --split train --past gt --stride 10 --q64 --out ../evaluation_outputs/mtr_offline/q64
+[12:28:20] q64_train_gt exit 0
+[12:28:20] done

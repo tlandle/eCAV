@@ -5,12 +5,12 @@ For the approach edge's forecasts of the scripted actor ([MODESROW] rows with th
 actor's carla id) this reports displacement / (true speed x horizon) at the 3 s
 and 5 s endpoints, for the highest-scored mode and for the farthest mode, over
 the straight part of the approach (ticks at least STRAIGHT_S before the
-crossing, actor speed at least 5 m/s). A ratio of 1 means the forecast covers
+crossing, actor speed at least --vmin, default 5 m/s). A ratio of 1 means the forecast covers
 the distance the actor covers at its current speed. Also the spacing of the
 history the predictor received ([MTR IN] world_past): metres per sample over
 metres per second, in seconds.
 
-Usage: junction_forecast_speed.py --out OUT.csv DIR [DIR ...]
+Usage: junction_forecast_speed.py --out OUT.csv [--vmin 5.0] DIR [DIR ...]
 """
 import argparse, csv, glob, math, os, re
 
@@ -30,7 +30,7 @@ def med(v):
     return v[len(v) // 2] if v else float('nan')
 
 
-def land(path):
+def land(path, vmin=5.0):
     npc, hist, rows, ready, nid = {}, {}, [], {}, None
     for line in open(path, errors='replace'):
         line = ANSI.sub('', line)
@@ -58,7 +58,7 @@ def land(path):
         if cross >= 0 and t > cross - int(STRAIGHT_S / 0.05):
             continue
         v = npc[min(npc, key=lambda k: abs(k - t))]
-        if v < 5.0:
+        if v < vmin:
             continue
         x0, y0 = pts[-1]
         d = [math.hypot(mx - x0, my - y0) for mx, my, _ in modes]
@@ -75,10 +75,11 @@ def land(path):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('dirs', nargs='+'); ap.add_argument('--out', required=True)
+    ap.add_argument('--vmin', type=float, default=5.0)
     a = ap.parse_args(); out = []
     for d in a.dirs:
         for p in sorted(glob.glob(os.path.join(d, 'br_*.log'))):
-            r = land(p)
+            r = land(p, a.vmin)
             if r:
                 r['dir'] = os.path.basename(d.rstrip('/')); out.append(r)
     if not out:
