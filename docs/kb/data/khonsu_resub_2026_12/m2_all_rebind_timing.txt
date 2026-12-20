@@ -1,0 +1,75 @@
+== re-binding over 27 runs (0, 1, 2)
+  [REBINDROW] 143, [ATTACHROW] out 143 / in 143, AttachActor calls refused or lost 0, served_by_two_ticks 0, served_by_none_ticks 0
+  true crossings of connected vehicles ([XROW] role=cav): 143
+-- attach latency (source side, [ATTACHROW] dir=out wait_ms: wall time of the acknowledged AttachActor call)
+  wait_ms: n=143 min=0.84 p50=1.64 p95=167.91 max=625.84 mean=50.16
+  calls over 10 ms: 49, over 100 ms: 30
+-- destination side ([ATTACHROW] dir=in wait_ms: wall time from the receipt of the attach to its application at the next tick)
+  wait_ms: n=143 min=55.8 p50=125.4 p95=636.9 max=817.2 mean=215.5
+-- ticks around the switch
+  true crossing to re-bind, ticks (true_crossings.csv rebind_delay_ticks, role=cav): n=143 min=3 p50=4 p95=4 max=5 mean=4
+  true crossings of connected vehicles without a re-bind after them: 0 of 143
+  planner steps on the old edge's forecasts after the re-bind (use.csv old_set_ticks): n=143 min=2 p50=3 p95=5 max=9 mean=3
+  of them without any forecast (switch_no_forecast_ticks): n=143 min=0 p50=0 p95=0 max=0 mean=0
+  stretches after a re-bind with no forecast from the new edge until the end (first_new_tick empty): 0 of 143
+-- forecast age at use, ticks of 50 ms
+  last planner step before the re-bind (age_before): n=143 min=4 p50=7 p95=13 max=19 mean=7
+  first step on the new edge's forecasts (age_after): n=143 min=6 p50=6 p95=12 max=12 mean=6
+  age_p50 of the stretches before any re-bind: n=216 min=7.0 p50=7.0 p95=8.0 max=15.0 mean=7.2
+  age_p50 of the stretches after a re-bind: n=143 min=6.0 p50=7.0 p95=7.0 max=16.0 mean=6.9
+  age_p95 of the stretches before any re-bind: n=216 min=7.0 p50=10.0 p95=20.0 max=22.0 mean=11.1
+  age_p95 of the stretches after a re-bind: n=143 min=7.0 p50=8.1 p95=20.0 max=24.0 mean=10.7
+  within_300ms_share of the stretches before any re-bind: n=216 min=0.086 p50=0.414 p95=0.486 max=0.491 mean=0.392
+  within_300ms_share of the stretches after a re-bind: n=143 min=0.022 p50=0.468 p95=0.545 max=0.578 mean=0.432
+-- collisions of connected vehicles ([CAVROW] every 20 ticks: the first row with collisions > 0; border_m: distance of that
+   position to the nearest border between two tiles)
+  connected vehicles with a collision event: 16 of 216 (run x vehicle); [RUNROW] collisions 11, with a connected vehicle 11
+  m2_none_s0                   veh=1 first row tick=500 (previous row 480) x=35.9 y=3807.4 edge=locale_1_0 border_m=35.9 re-binds at none
+  m2_reactive_s1               veh=0 first row tick=460 (previous row 440) x=145.5 y=3812.9 edge=locale_1_0 border_m=87.1 re-binds at [169]
+  m2_reactive_s1               veh=1 first row tick=460 (previous row 440) x=147.5 y=3810.6 edge=locale_1_0 border_m=89.4 re-binds at none
+  m2_reactive_s2               veh=2 first row tick=580 (previous row 560) x=565.4 y=3702.7 edge=locale_2_0 border_m=34.6 re-binds at none
+  m2_reactive_s2               veh=3 first row tick=580 (previous row 560) x=568.7 y=3701.8 edge=locale_2_0 border_m=31.3 re-binds at [496]
+  m2_prox_d10_s0               veh=1 first row tick=480 (previous row 460) x=36.0 y=3807.1 edge=locale_1_0 border_m=36.0 re-binds at none
+  m2_prox_d10_s1               veh=1 first row tick=220 (previous row 200) x=148.0 y=3711.4 edge=locale_1_0 border_m=148.0 re-binds at none
+  m2_prox_d40_s0               veh=4 first row tick=280 (previous row 260) x=-280.1 y=4081.9 edge=locale_0_1 border_m=181.9 re-binds at none
+  m2_prox_d40_s2               veh=2 first row tick=560 (previous row 540) x=565.7 y=3703.0 edge=locale_2_0 border_m=34.3 re-binds at none
+  m2_prox_d40_s2               veh=3 first row tick=560 (previous row 540) x=568.0 y=3701.6 edge=locale_2_0 border_m=32.0 re-binds at [496]
+  m2_cv_Lauto_revise1_s1       veh=0 first row tick=460 (previous row 440) x=144.8 y=3812.8 edge=locale_1_0 border_m=87.2 re-binds at [169]
+  m2_cv_Lauto_revise1_s1       veh=1 first row tick=460 (previous row 440) x=147.0 y=3810.9 edge=locale_1_0 border_m=89.1 re-binds at none
+  m2_stage_select_band20_Lauto_s1 veh=0 first row tick=480 (previous row 460) x=137.8 y=3812.8 edge=locale_1_0 border_m=87.2 re-binds at [169]
+  m2_stage_select_band20_Lauto_s1 veh=1 first row tick=480 (previous row 460) x=142.1 y=3812.6 edge=locale_1_0 border_m=87.4 re-binds at none
+  m2_capacity_Lauto_s0         veh=4 first row tick=300 (previous row 280) x=-283.0 y=4070.8 edge=locale_0_1 border_m=170.8 re-binds at none
+  m2_replicate_band20_s0       veh=1 first row tick=520 (previous row 500) x=39.1 y=3817.2 edge=locale_1_0 border_m=39.1 re-binds at none
+  within 30 m of a border: 0 of 16; within 40 ticks of a re-bind of that vehicle: 0 of 16
+== timing and memory per run
+  run                            ticks wall_p50 wall_p95 wall_max clients50 first_tick  gpu0_MiB gpu1-7_MiB  host_GiB
+  m2_none_s0                       600      327      845     3532       271       599     12283  1645-1645      88.2
+  m2_none_s1                       600      336      872     3665       284       600     12294  1645-1645      88.7
+  m2_none_s2                       600      328      838     3660       276       608     12307  1645-1645      89.2
+  m2_reactive_s0                   600      334      859     3627       280       601     12124  1645-1645      88.4
+  m2_reactive_s1                   600      339      854     3548       287       599     12280  1645-1645      88.8
+  m2_reactive_s2                   600      329      883     3569       276       603     12272  1645-1645      88.9
+  m2_prox_d10_s0                   600      333      800     3762       279       606     12127  1645-1645      88.4
+  m2_prox_d10_s1                   600      330      867     3586       277       612     12126  1645-1645      88.8
+  m2_prox_d10_s2                   600      326      843     3557       273       606     12295  1645-1645      88.9
+  m2_prox_d20_s0                   600      331      832     3607       276       602     12278  1645-1645      88.4
+  m2_prox_d20_s1                   600      341      826     3605       287       602     12144  1645-1645      88.8
+  m2_prox_d20_s2                   600      340      830     3594       286       602     12292  1645-1645      89.1
+  m2_prox_d40_s0                   600      332      832     3510       277       603     12294  1645-1645      88.4
+  m2_prox_d40_s1                   600      344      820     4063       288       602     12298  1645-1645      88.6
+  m2_prox_d40_s2                   600      330      850     3715       276       606     12128  1645-1645      88.9
+  m2_cv_Lauto_s0                   600      332      829     3435       275       599     12296  1645-1645      88.4
+  m2_cv_Lauto_s1                   600      338      831     3660       284       600     12274  1645-1645      88.7
+  m2_cv_Lauto_revise1_s0           600      332      827     3659       280       602     12296  1645-1645      88.3
+  m2_cv_Lauto_revise1_s1           600      338      834     3546       284       608     12290  1645-1645      88.8
+  m2_oneshot_Lauto_shot0.4_s0      600      334      825     3628       276       599     12130  1645-1645      88.5
+  m2_oneshot_Lauto_shot0.4_s1      600      344      833     3516       291       602     12304  1645-1645      88.9
+  m2_stage_select_band20_Lauto_s0   600      335      821     3655       278       598     12123  1645-1645      88.6
+  m2_stage_select_band20_Lauto_s1   600      345      825     3508       288       606     12124  1645-1645      88.8
+  m2_capacity_Lauto_s0             600      330      810     3583       272       599     12269  1645-1645      88.6
+  m2_capacity_Lauto_s1             600      334      818     3612       281       604     12132  1645-1645      88.9
+  m2_replicate_band20_s0           600      337      834     3563       282       601     12298  1645-1645      88.7
+  m2_replicate_band20_s1           600      339      824     3475       286       598     12306  1645-1645      89.1
+  all runs: tick wall median 335 ms, p95 833 ms over 16200 ticks; first tick after (launcher, from the orchestrator start) median 602 s, range 598-612 s;
+  launcher start to first tick (launch.log, first line to the first tick line) median 625 s, range 620-634 s; launcher start to done median 915 s, range 904-928 s
+  host memory peak (MemTotal - MemAvailable) median 88.7 GiB, max 89.2 GiB; GPU 0 peak max 12307 MiB; GPUs 1-7 peak 1645-1645 MiB
