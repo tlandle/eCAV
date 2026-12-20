@@ -1,0 +1,9 @@
+dir,site,arm,seed,taken,entered,prepared,n_prepared,ready,wrong_destination,right_destination_too_late,lead_s,t_avail_s,cv_pick,prepare_tick,crossing_tick,first_use_tick,fire_rule,fire_tick,fire_dst,fallback_reason,has_runrow,has_readyrow,episodes,transfers,confrows,confrows_with_modes,max_p_taken,max_p_other
+branch_2j_k4,k4,khonsu,1,locale_branch_3,locale_branch_3,locale_branch_3,1,YES,no,no,0.600,2.100,locale_branch_3,245,257,261,theta,245,locale_branch_3,,1,1,1,2,216,140,0.634,0.209
+branch_2j_k4,k4,khonsu,2,locale_branch_4,locale_branch_4,locale_branch_4,1,YES,no,no,0.800,2.300,locale_branch_4,275,291,295,theta,275,locale_branch_4,,1,1,1,2,246,153,0.833,0.0
+branch_2j_k4,k4,khonsu,3,locale_branch_44,locale_branch_44,locale_branch_44,1,YES,no,no,0.550,nan,locale_branch_44,248,259,263,theta,248,locale_branch_44,,1,1,1,4,219,140,0.863,0.203
+branch_2j_k4,k4,khonsu,4,locale_branch_61,locale_branch_61,locale_branch_61,1,YES,no,no,0.650,2.150,locale_branch_61,266,279,283,theta,266,locale_branch_61,,1,1,1,2,237,159,0.844,0.0
+branch_2j_k4,k4,oracle,1,locale_branch_3,locale_branch_3,locale_branch_3,1,YES,no,no,0.650,2.150,locale_branch_3,244,257,263,oracle,244,locale_branch_3,,1,1,1,2,215,139,0.438,0.222
+branch_2j_k4,k4,oracle,2,locale_branch_4,locale_branch_4,locale_branch_4,1,YES,no,no,0.800,2.300,locale_branch_4,276,292,295,oracle,276,locale_branch_4,,1,1,1,2,247,148,0.829,0.0
+branch_2j_k4,k4,oracle,3,locale_branch_44,locale_branch_44,locale_branch_44,1,YES,no,no,0.550,nan,locale_branch_44,246,257,261,oracle,246,locale_branch_44,,1,1,1,3,217,140,0.885,0.212
+branch_2j_k4,k4,oracle,4,locale_branch_61,locale_branch_61,locale_branch_61,1,YES,no,no,0.650,2.150,locale_branch_61,267,280,283,oracle,267,locale_branch_61,,1,1,1,2,238,153,0.84,0.0

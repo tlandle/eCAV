@@ -1,0 +1,17 @@
+run,site,arm,seed,rows,history_step_s,top_mode_ratio_3s,top_mode_ratio_5s,farthest_mode_ratio_3s,farthest_mode_ratio_5s,dir
+br_k4_khonsu_s1,k4,khonsu,1,46,0.1,0.571,0.514,0.571,0.514,branch_2h_k4
+br_k4_khonsu_s2,k4,khonsu,2,50,0.101,0.569,0.511,0.569,0.511,branch_2h_k4
+br_k4_khonsu_s3,k4,khonsu,3,56,0.097,0.477,0.415,0.477,0.415,branch_2h_k4
+br_k4_khonsu_s4,k4,khonsu,4,60,0.098,0.558,0.501,0.558,0.501,branch_2h_k4
+br_k4_oracle_s1,k4,oracle,1,41,0.1,0.572,0.515,0.572,0.515,branch_2h_k4
+br_k4_oracle_s2,k4,oracle,2,52,0.1,0.568,0.511,0.568,0.511,branch_2h_k4
+br_k4_oracle_s3,k4,oracle,3,41,0.101,0.576,0.518,0.576,0.518,branch_2h_k4
+br_k4_oracle_s4,k4,oracle,4,60,0.098,0.56,0.505,0.56,0.505,branch_2h_k4
+br_k4_khonsu_s1,k4,khonsu,1,45,0.201,0.691,0.631,0.691,0.631,branch_2j_k4
+br_k4_khonsu_s2,k4,khonsu,2,72,0.203,0.687,0.63,0.688,0.63,branch_2j_k4
+br_k4_khonsu_s3,k4,khonsu,3,45,0.201,0.692,0.63,0.693,0.632,branch_2j_k4
+br_k4_khonsu_s4,k4,khonsu,4,76,0.202,0.692,0.631,0.698,0.635,branch_2j_k4
+br_k4_oracle_s1,k4,oracle,1,41,0.201,0.691,0.631,0.691,0.631,branch_2j_k4
+br_k4_oracle_s2,k4,oracle,2,50,0.203,0.698,0.637,0.698,0.637,branch_2j_k4
+br_k4_oracle_s3,k4,oracle,3,43,0.205,0.7,0.64,0.705,0.641,branch_2j_k4
+br_k4_oracle_s4,k4,oracle,4,52,0.2,0.695,0.635,0.695,0.635,branch_2j_k4

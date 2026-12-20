@@ -1,0 +1,9 @@
+run,site,arm,seed,taken,trigger_tick,crossing_tick,last_live_tick,live_gap_to_trigger_s,live_gap_to_crossing_s,range_at_last_live_m,track_err_at_trigger_m,track_tsu_at_trigger,ready,prepared
+br_k3_khonsu_s1,k3,khonsu,1,locale_branch_9,207,222,212,-0.25,0.5,4.2,1.13,0,YES,locale_branch_9
+br_k3_khonsu_s2,k3,khonsu,2,locale_branch_10,219,223,222,-0.15,0.05,8.0,1.94,0,YES,locale_branch_10
+br_k3_oracle_s1,k3,oracle,1,locale_branch_9,207,222,212,-0.25,0.5,4.2,1.13,0,YES,locale_branch_9
+br_k3_oracle_s2,k3,oracle,2,locale_branch_10,214,223,218,-0.2,0.25,6.9,2.35,0,YES,locale_branch_10
+br_k2_khonsu_s1,k2,khonsu,1,locale_branch_5,221,225,224,-0.15,0.05,10.0,0.77,0,YES,locale_branch_5
+br_k2_khonsu_s2,k2,khonsu,2,locale_branch_6,256,257,256,0.0,0.05,11.7,1.17,0,YES,locale_branch_6
+br_k2_oracle_s1,k2,oracle,1,locale_branch_5,214,225,218,-0.2,0.35,6.6,2.36,0,YES,locale_branch_5
+br_k2_oracle_s2,k2,oracle,2,locale_branch_6,256,257,256,0.0,0.05,11.7,1.17,0,YES,locale_branch_6
