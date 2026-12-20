@@ -92,6 +92,36 @@ class Scenario_1(BasicScenario):
                     end.x, end.y)
         self.npc_route_end = end
 
+        # reference-speed start: the CAVs and the end condition do not depend
+        # on the NPC speed, so a slower NPC from the same start reaches the
+        # junction after the taken branch's CAV has passed. With
+        # ONCOMING_SPEED_REF above the NPC speed the NPC starts further along
+        # its route, so that it reaches the taken branch's conflict point when
+        # it would at the reference speed.
+        v_ref = float(os.environ.get('ONCOMING_SPEED_REF', '0') or 0.0)
+        if v_ref > self.npc_speed > 0.0 and len(self.npc_plan) > 2:
+            pts = [wp.transform.location for wp, _ in self.npc_plan]
+            arc = [0.0]
+            for a, b in zip(pts[:-1], pts[1:]):
+                arc.append(arc[-1] + math.hypot(b.x - a.x, b.y - a.y))
+            cx, cy = br['conflict_point']
+            i_c = min(range(len(pts)),
+                      key=lambda i: math.hypot(pts[i].x - cx, pts[i].y - cy))
+            adv = (1.0 - self.npc_speed / v_ref) * arc[i_c]
+            i_a = next(i for i, s in enumerate(arc) if s >= adv)
+            wt = self.npc_plan[i_a][0].transform
+            dz = self.npc_visible.location.z - pts[0].z
+            self.npc_visible = carla.Transform(
+                carla.Location(wt.location.x, wt.location.y, wt.location.z + dz),
+                wt.rotation)
+            self.npc_trigger_location = carla.Location(
+                wt.location.x, wt.location.y, wt.location.z + dz)
+            self.npc_plan = self.npc_plan[i_a:]
+            logger.info("[SPAWNADV] v=%.2f v_ref=%.2f arc_to_conflict_m=%.1f "
+                        "advance_m=%.1f start=(%.1f,%.1f) plan_len=%d",
+                        self.npc_speed, v_ref, arc[i_c], arc[i_a],
+                        wt.location.x, wt.location.y, len(self.npc_plan))
+
     def _create_behavior(self):
         npc = self.other_actors[0]
         taken_ego = self.ego_vehicles[self.taken_idx]

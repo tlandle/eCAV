@@ -104,6 +104,13 @@ FALLBACK_AT_CROSSING = os.environ.get('FALLBACK_AT_CROSSING', '1') != '0'
 # DEADLINE_GUESS=1 (rule 3, default off): lead window closing with no candidate
 # at theta -> fire the argmax candidate alone ([GUESSROW]).
 DEADLINE_GUESS = os.environ.get('DEADLINE_GUESS', '0') == '1'
+# LEAD_GATE: the event of the constant-velocity projection that opens the lead
+# window. 'exit' (default): the projection leaves the source locale within L.
+# 'enter': the window also opens when the projection enters a candidate locale
+# within L. The crossing tick is counted on entry into a candidate and the
+# candidates overlap the source at the mouth, so with 'exit' the measured lead
+# is L minus the time the road user needs to cross the overlap.
+LEAD_GATE = os.environ.get('LEAD_GATE', 'exit').lower()
 BAND_W_M = float(os.environ.get('BAND_W_M', 20.0))
 # COMMIT_REFRESH='full' re-sends the full state once at the actual crossing
 # (the "phase 2" question: does a refresh at commit buy anything at this
@@ -353,6 +360,7 @@ def run_scenario(opt, scenario_params):
             "mirror_period=%.2f lookahead=%.2f",
             MIGRATION_MODE, TRIGGER_MODE, BAND_W_M, COMMIT_REFRESH,
             MIRROR_PERIOD_S, OBSTACLE_HANDOFF_LOOKAHEAD_S)
+        logger.info("[LEADGATE] gate=%s", LEAD_GATE)
         link = InterLocaleLink(edge_list[0].latency_model)
         # branching: candidate destinations per source locale + per-branch conflict points
         neighbors_by_locale, conflict_by_locale = {}, {}
@@ -641,6 +649,15 @@ def run_scenario(opt, scenario_params):
                     return np.column_stack([nloc.x + nvel.x * _ta,
                                             nloc.y + nvel.y * _ta])
 
+                def _lead_gate(_lead):
+                    _t = _cv_traj(_lead)
+                    if locale_by_id[src_lid].predicted_to_exit_within(_t, _lead, world_dt):
+                        return True
+                    if LEAD_GATE != 'enter':
+                        return False
+                    return any(locale_by_id[_c].contains(_p)
+                               for _p in _t[:int(_lead / world_dt)] for _c in cands)
+
                 def _cv_branch():
                     """Candidate the constant-velocity projection enters first
                     (nearest candidate to the 6 s point if it enters none)."""
@@ -798,8 +815,7 @@ def run_scenario(opt, scenario_params):
                     # shares the SAME tick and L and fires only the top mode's
                     # branch (destination selection differs, timing never).
                     _pc, _topc, _nm = _mtr_probs()
-                    _lead_ok = locale_by_id[src_lid].predicted_to_exit_within(
-                        _cv_traj(_lead_c), _lead_c, world_dt)
+                    _lead_ok = _lead_gate(_lead_c)
                     _lme = getattr(run_scenario, '_last_mtr_eval', None)
                     if _lme is None:
                         _lme = run_scenario._last_mtr_eval = {}
@@ -827,8 +843,7 @@ def run_scenario(opt, scenario_params):
                     # Knows the taken branch; timing = L before the GT-velocity
                     # projected exit, as the two-locale oracle.
                     _L = 3 * 0.2 + 0.35
-                    if not locale_by_id[src_lid].predicted_to_exit_within(
-                            _cv_traj(_L), _L, world_dt):
+                    if not _lead_gate(_L):
                         continue
                     fire = [BRANCH_TAKEN] if BRANCH_TAKEN in cands else [_cv_branch()[0]]
                     _rule = 'oracle'
@@ -848,8 +863,7 @@ def run_scenario(opt, scenario_params):
                             nid, _lead, _xfer_s, _fold_s, step)
                     else:
                         _lead = OBSTACLE_HANDOFF_LOOKAHEAD_S
-                    if not locale_by_id[src_lid].predicted_to_exit_within(
-                            _cv_traj(_lead), _lead, world_dt):
+                    if not _lead_gate(_lead):
                         continue
                     _cvb, _cvr = _cv_branch()
                     fire, _rule = [_cvb], 'cv_' + _cvr
