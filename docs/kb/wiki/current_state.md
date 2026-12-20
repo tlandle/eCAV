@@ -13212,3 +13212,5 @@ The conflict tick at k4 is 2 to 9 ticks earlier than at 8 m/s (shorter accelerat
 - cetus: 8 m/s real-perception blocks unchanged (k3 and k2 running, k4 queued).
 
 **Files.** Edited `scripts/branching/scenario_1_branch.py`, `scripts/branching/runner_branch.py`. New `tmp/branch_any6_chain_dec20.sh`, `tmp/a10_watch_2r_dec20.sh`, `tmp/a10_khonsu/launch_2r.sh` (untracked, as the other chain scripts). Data `docs/kb/data/khonsu_resub_2026_12/junction_atlas_gate_2n_*.csv` and `junction_a10_2p_seed1_*.csv`. No paper edit.
+
+**Queued on atlas (15:27).** 8 m/s control block with the lead gate on entry (tag branch_2s, `LEAD_GATE=enter`, no start change, 180 runs, six arms, two passes) waits on the launcher lock behind branch_2q. It gives the 8 m/s counterpart of branch_2q under the same gate. The second pass of branch_2q runs after it.
