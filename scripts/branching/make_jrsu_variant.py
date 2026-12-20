@@ -29,6 +29,13 @@ edge keeps only the boxes inside its own locale polygon (locale_only: true, read
 by code_overlay/edge_manager_merged_1l_epoch_gtloc.py). With range-only boxes
 every edge within 50 m holds its own track of the actor seconds before the actor
 enters its locale, so no handoff is needed and every arm is ready.
+
+With --sub2 (adds _s2 to the directory name) the predictor's history_subsample is
+2 at every edge. The checkpoint is trained on 5 Hz history (0.2 s steps, cfg
+multiv2x_multiego_worldfusion_no_agg_mamba.yaml); the track history is appended
+once per fusion pass, which is every 2 ticks (0.1 s) in these runs, and with
+history_subsample 1 the forecasts cover 0.50 to 0.54 of speed x horizon
+(measured 2026-12-19 on a straight approach with a ground-truth-fed track).
 """
 import sys
 import json
@@ -39,7 +46,8 @@ import yaml
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOC = '--gtloc' in sys.argv
 GT = '--gt' in sys.argv or LOC
-OUT = os.path.join(os.path.dirname(HERE), 'branching_jgtloc' if LOC else ('branching_jgt' if GT else 'branching_jrsu'))
+SUB2 = '--sub2' in sys.argv
+OUT = os.path.join(os.path.dirname(HERE), ('branching_jgtloc' if LOC else ('branching_jgt' if GT else 'branching_jrsu')) + ('_s2' if SUB2 else ''))
 ROUTE_END = {('k4', 'locale_branch_44'): [-127.68, 43.79, 0.5]}
 LINKS = ['runner_branch.py', 'daemon_branch.py', 'sim_api_branch.py', 'scenario_1_branch.py',
          'scenario_1_branch_k2.xml', 'scenario_1_branch_k3.xml', 'scenario_1_branch_k4.xml']
@@ -87,6 +95,11 @@ def main():
                     if LOC:
                         ind = lines[k][:len(lines[k]) - len(lines[k].lstrip())]
                         lines[k] += f'{ind}locale_only: true\n'
+        n_sub = 0
+        if SUB2:
+            for i, ln in enumerate(lines):
+                if ln.strip() == 'history_subsample: 1':
+                    lines[i] = ln.replace('history_subsample: 1', 'history_subsample: 2'); n_sub += 1
         dst = os.path.join(OUT, f'openscenario_1_branch_{key}.yaml')
         open(dst, 'w').writelines(lines)
         # the two files must differ in the approach edge's anchor and RSU position only
@@ -95,6 +108,11 @@ def main():
         assert eb['world_anchor'][:2] == c and eb['rsus'][0]['spawn_position'][:2] == c
         eb['world_anchor'][:2] = ea['world_anchor'][:2]
         eb['rsus'][0]['spawn_position'][:2] = ea['rsus'][0]['spawn_position'][:2]
+        if SUB2:
+            assert n_sub == len(b['scenario']['edge_list']), f'{key}: {n_sub} history_subsample lines'
+            for e in b['scenario']['edge_list']:
+                assert e['mtr_predictor']['history_subsample'] == 2
+                e['mtr_predictor']['history_subsample'] = 1
         if GT:
             assert n_gt == len(b['scenario']['edge_list']), f'{key}: {n_gt} gt blocks'
             for e in b['scenario']['edge_list']:
@@ -103,7 +121,7 @@ def main():
                 if LOC:
                     assert e['gt_detection_injection'].pop('locale_only') is True
         assert a == b, f'{key}: variant differs beyond the approach RSU' + (' and GT detections' if GT else '')
-        print(f'{key}: approach RSU {old} -> {c}' + (f', GT detections on at {n_gt} edges' if GT else '') + (', own locale only' if LOC else ''))
+        print(f'{key}: approach RSU {old} -> {c}' + (f', GT detections on at {n_gt} edges' if GT else '') + (', own locale only' if LOC else '') + (', history_subsample 2' if SUB2 else ''))
     json.dump(sites, open(os.path.join(OUT, 'branching_sites.json'), 'w'), indent=1)
     for f in LINKS:
         p = os.path.join(OUT, f)
