@@ -13250,3 +13250,80 @@ A lost track that coasts with an overestimated velocity has the highest speed an
 - A10 watcher on atlas replaced: `tmp/a10_watch_2rt_dec20.sh` (pid 3351802, started 15:36, log `evaluation_outputs/a10_watch_2rt.log`) mirrors both blocks every 20 min and deallocates the VM when both end markers exist, when no launcher process is seen in two consecutive checks, or at 17:36 EST Dec 22. The branch_2r watcher was stopped by PID after the new one ran.
 
 **Files.** New `scripts/branching_jrsu_nrb/`, `scripts/branch_any5.sh`, `tmp/branch_any7_chain_dec20.sh`, `tmp/atlas_queue_dec20.sh`, `tmp/a10_khonsu/launch_2t.sh`, `tmp/a10_watch_2rt_dec20.sh` (the tmp files untracked, as the other chain scripts). No paper edit.
+
+### Block 142, Khonsu (2026-12-20 23:53): real-perception block at 8 m/s landed for the two- and three-exit sites (cetus, 120 runs); Khonsu falls back in all runs at the two-exit site and prepares the wrong exit at one turn of the three-exit site; the kinematic arms of the harness read ground-truth kinematics
+
+**Block.** cetus, tag branch_2m, variant `scripts/branching_jrsu` (junction sensor, real perception), 8 m/s, original actor start, lead gate on exit from the approach polygon (cetus still has the runner and scenario files from before block 140), seeds 1 to 10, six arms, sites k3 and k2. 120 runs, all with rows, none failed, block end 23:37. Logs mirrored to `evaluation_outputs/junction/cetus/branch_2m_{k2,k3}`. The k4 block of the same tag took the launcher lock at 23:37.
+
+**Ready by arm (10 runs each).**
+
+| site | cv | edgewarp | khonsu | oracle | replicate | top1 |
+|---|---|---|---|---|---|---|
+| k2 | 8 | 10 | 0 | 8 | 8 | 0 |
+| k3 | 10 | 10 | 7, 3 wrong destination | 10 | 10 | 7, 3 wrong destination |
+
+- k2: khonsu and top1 fall back at the crossing in 10 of 10 runs each (`no_candidate_at_theta`). cv, oracle and replicate miss 2 of 5 runs at branch_6 (`trigger_never_fired`, the lead cut by the polygon overlap of block 136).
+- k3: the 3 wrong destinations of khonsu and of top1 are the 3 seeds of branch_10.
+- Leads of ready runs: k2 branch_5 0.50 to 0.60 s, k2 branch_6 up to 0.40 s (edgewarp 0.85 to 3.00 s), k3 branch_10 0.40 to 0.45 s, k3 branch_17 0.55 to 0.65 s (khonsu 0.25 to 0.60 s), k3 branch_9 0.75 to 0.85 s (khonsu 0.35 to 0.80 s).
+
+**Destination by lead, split by whether the actor is among the predictor inputs (all six arms; scratch tool `split_by_input.py` joins the destination rows with the source-track lander's input flag).** Cells: rows, theta rule correct, theta rule wrong, mean p(exit taken).
+
+| exit | lead (s) | actor among inputs | actor not among inputs |
+|---|---|---|---|
+| k2 branch_5 | 0.5 | 8, 0, 0, 0.00 | 22, 2, 0, 0.09 |
+| k2 branch_5 | 1.0 | 25, 2, 0, 0.08 | 5, 0, 0, 0.00 |
+| k2 branch_5 | 1.5 | 29, 0, 0, 0.00 | 1, 0, 0, 0.00 |
+| k2 branch_5 | 2.0 | 30, 2, 0, 0.08 | none |
+| k2 branch_6 | 0.5 | 20, 9, 0, 0.40 | 8, 0, 0, 0.00 |
+| k2 branch_6 | 1.0 | 20, 0, 0, 0.00 | 9, 0, 0, 0.00 |
+| k2 branch_6 | 1.5 | 17, 5, 0, 0.27 | 12, 0, 0, 0.03 |
+| k2 branch_6 | 2.0 | 16, 0, 0, 0.00 | 13, 0, 0, 0.00 |
+| k3 branch_10 | 0.5 | 18, 0, 18, 0.00 | none |
+| k3 branch_10 | 1.0 | 18, 0, 10, 0.00 | none |
+| k3 branch_10 | 1.5 | 18, 0, 11, 0.00 | none |
+| k3 branch_10 | 2.0 | 18, 0, 5, 0.00 | none |
+| k3 branch_17 | 0.5 | 18, 14, 0, 0.77 | none |
+| k3 branch_17 | 1.0 | 18, 12, 0, 0.57 | none |
+| k3 branch_17 | 1.5 | 18, 8, 0, 0.49 | none |
+| k3 branch_17 | 2.0 | 18, 16, 0, 0.67 | none |
+| k3 branch_9 | 0.5 | 24, 16, 0, 0.58 | none |
+| k3 branch_9 | 1.0 | 24, 11, 0, 0.40 | none |
+| k3 branch_9 | 1.5 | 24, 0, 19, 0.00 | none |
+| k3 branch_9 | 2.0 | 24, 0, 15, 0.00 | none |
+
+**What the rows show, by exit.**
+- k2 branch_5: the actor's track drops out of the predictor inputs before the crossing (among the inputs in 25 of 30 runs at 1.0 s, 8 of 30 at 0.5 s). With the actor among the inputs the probability of the exit taken stays at 0.00 to 0.08, as in the control at 8 m/s (0.11, 0.00, 0.00 at 0.5, 1.0, 1.5 s, block 140).
+- k2 branch_6: the actor is among the inputs in 16 to 21 of 28 to 30 rows at every lead. The theta rule is correct in 9 of 20 rows at 0.5 s. The lead gate of this exit opens 0.00 to 0.40 s before the crossing (polygon overlap), when the probability is 0, so the fallback count at this exit includes the lead cut.
+- k3 branch_10: the source track coasts at the trigger in 18 of 18 runs (median gap from the last live observation to the trigger 0.70 s). Traced run `branch_2m_k3/br_k3_khonsu_s2` (crossing at tick 223): the actor's track (tid 3, Kalman speed 8.68 m/s) has no update from tick 200 (1.15 s before the crossing), 13 passes without an update at the crossing, error 0.4 m at tick 200 and 7.9 m at tick 224. The coasting track continues straight while the actor turns. The theta rule names another exit in 18 of 18 rows at 0.5 s.
+- k3 branch_17: theta correct in 8 to 16 of 18 rows at every lead, 3 of 3 Khonsu runs ready.
+- k3 branch_9: theta correct in 16 of 24 rows at 0.5 s and 11 of 24 at 1.0 s, wrong in 19 of 24 at 1.5 s. 4 of 4 Khonsu runs ready with leads of 0.35 to 0.80 s.
+
+**The kinematic arms read ground truth (`scripts/branching/runner_branch.py`, `_cv_traj`, lines 646 to 650).** The constant-velocity projection used by the lead gate of every arm and by the destination of the cv, edgewarp, replicate and oracle arms starts from the simulator position and velocity of the actor. Under real perception only the destination of the khonsu and top1 arms comes from the perceived track. The rows of this block therefore compare a predictor fed by perception with kinematic rules fed by ground truth.
+
+Destination from the same perceived input, per site and lead (all six arms, 60 runs per site). Straight line: direction of the last three history points of the predictor input nearest the actor, projected for 6 s (lander `junction_source_track.py`, column `track_cv_correct`). Ground-truth constant velocity: column `cv_correct` of the destination rows.
+
+| site | lead (s) | actor among inputs | straight line from the input = exit taken | theta rule correct | theta rule wrong | ground-truth constant velocity = exit taken |
+|---|---|---|---|---|---|---|
+| k2 | 0.5 | 28 of 60 | 26 | 11 | 0 | 58 of 58 |
+| k2 | 1.0 | 45 of 60 | 26 | 2 | 0 | 59 of 59 |
+| k2 | 1.5 | 46 of 60 | 19 | 5 | 0 | 59 of 59 |
+| k2 | 2.0 | 46 of 60 | 29 | 2 | 0 | 59 of 59 |
+| k3 | 0.5 | 60 of 60 | 42 | 30 | 18 | 60 of 60 |
+| k3 | 1.0 | 60 of 60 | 41 | 23 | 10 | 60 of 60 |
+| k3 | 1.5 | 60 of 60 | 18 | 8 | 30 | 18 of 60 |
+| k3 | 2.0 | 60 of 60 | 18 | 16 | 20 | 18 of 60 |
+
+- At 1.0 s the straight line from the perceived input names the exit taken in 26 of 60 runs at k2 and 41 of 60 at k3. Ground-truth constant velocity names it in every row. The straight line from the perceived input is 0 of 18 at k3 branch_10 at every lead (coasting track).
+- Lander limit: the column `track_speed_mps` divides the last history displacement by the pass interval, which is shorter than the history step (0.22 s on cetus), so the value overestimates the speed by up to a factor of two and the projected line is up to twice as long. The destination column depends on the direction. The Kalman speed of the actor's track is correct in the traced run (7.83 to 8.68 m/s).
+
+**Collisions.** Binary per run, equal in every arm at each exit, as in the control (blocks 136 and 137): k2 branch_6 5 of 5 runs per arm, k3 branch_17 3 of 3 per arm, none at k2 branch_5 and k3 branch_10, k3 branch_9 none except one oracle run and one replicate run with a collision with another vehicle after the crossing.
+
+**Forecast length.** Farthest mode over speed times horizon 0.69 (3 s) and 0.63 (5 s) at k2, 0.67 and 0.62 at k3. History step 0.220 s. Same as the control at 8 m/s.
+
+**Run time on the A10 (correction of block 141).** branch_2r runs take 4.4 min (k2 branch_5) to 20 min (k4 branch_44, which runs to the step cap). Three seeds (54 runs) took 8.4 h. The ten seeds need about 28 h and end near 19:20 EST Dec 21. branch_2t behind it needs about 9 to 10 h. Total about 38 h, about 133 USD at 3.5 USD/h, inside the watcher's limit of 17:36 EST Dec 22. The estimate of 15 to 20 h in block 141 used k2 runs only.
+
+**State at 23:53.** atlas branch_2q: 91 of 180 run logs (4 of them from the check before the block, same configuration), no failed run in the block so far. The k4 entry in `_failed.txt` dates from the check at 15:10 (block 140) and that run was repeated. Lines `Aborted` in the block logs (33 of 88 runs on atlas, 37 of 54 on the A10) are the run subshell at teardown after the rows are written. The same lines are in the block logs of 2k (48 of 120 runs, all with rows).
+
+**Open point for the comparison under real perception.** A fair kinematic arm reads the perceived track, as Khonsu does. Planned as a default-off option in a copy of the runner (variant directory, no edit of the file the running chains install), with a gate when a host is free.
+
+**Files.** Data `docs/kb/data/khonsu_resub_2026_12/junction_cetus_2m_k2k3_{runs,leads,source_track,source_track_leads,forecast_speed,collisions}.csv`. No code change. No paper edit.
