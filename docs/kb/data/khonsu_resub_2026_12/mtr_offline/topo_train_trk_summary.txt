@@ -1,0 +1,18 @@
+check against evaluation_outputs/mtr_offline/off_train_trk_dest.csv: rows here 63822, there 63822, common 63822, cv_right differs 0, true_lead differs 0
+tiles 30 m, no crossing within 5 s: n 2116, topology expects a crossing within 1 s 3.3%, lane matched 95.6%
+tiles 30 m, class all: lead bin | n | lane matched % | topology right / wrong only % | tiles named mean, two or more % | cv right / wrong only % | topology plus cv right / wrong only %, tiles named mean
+  0.0 to 0.5 | 325 | 100.0 | 97.8 / 1.8 | 1.02, 2.2 | 94.8 / 4.0 | 98.2 / 1.5, 1.04
+  0.5 to 1.0 | 321 | 98.8 | 96.3 / 2.2 | 1.01, 2.2 | 95.3 / 4.0 | 97.2 / 2.2, 1.04
+  1.0 to 1.5 | 301 | 98.7 | 95.7 / 2.7 | 1.01, 2.7 | 92.4 / 5.6 | 96.3 / 2.7, 1.05
+  1.5 to 2.0 | 322 | 99.4 | 97.2 / 1.9 | 1.00, 1.2 | 92.9 / 5.3 | 97.8 / 1.6, 1.05
+  2.0 to 2.5 | 269 | 99.6 | 97.0 / 1.9 | 1.01, 1.9 | 91.4 / 5.2 | 97.8 / 1.9, 1.05
+  2.5 to 3.0 | 295 | 99.7 | 94.9 / 1.4 | 1.00, 4.1 | 88.8 / 5.8 | 95.9 / 0.7, 1.06
+tiles 50 m, no crossing within 5 s: n 3044, topology expects a crossing within 1 s 1.5%, lane matched 96.6%
+tiles 50 m, class all: lead bin | n | lane matched % | topology right / wrong only % | tiles named mean, two or more % | cv right / wrong only % | topology plus cv right / wrong only %, tiles named mean
+  0.0 to 0.5 | 213 | 99.5 | 99.1 / 0.5 | 1.00, 0.9 | 97.2 / 1.9 | 99.1 / 0.9, 1.01
+  0.5 to 1.0 | 190 | 98.9 | 98.4 / 0.5 | 1.01, 2.1 | 95.8 / 3.7 | 99.5 / 0.5, 1.05
+  1.0 to 1.5 | 196 | 99.5 | 96.9 / 2.6 | 1.01, 1.0 | 91.3 / 5.6 | 96.9 / 2.6, 1.04
+  1.5 to 2.0 | 180 | 98.9 | 98.9 / 0.0 | 1.01, 2.2 | 92.2 / 4.4 | 99.4 / 0.6, 1.06
+  2.0 to 2.5 | 166 | 99.4 | 97.6 / 0.0 | 1.00, 2.4 | 91.0 / 4.2 | 97.6 / 0.6, 1.04
+  2.5 to 3.0 | 160 | 98.1 | 95.6 / 0.0 | 0.98, 2.5 | 86.2 / 5.0 | 96.2 / 0.6, 1.03
+wrote evaluation_outputs/mtr_offline_topo/topo_train_trk_topo.csv 63822 evaluation_outputs/mtr_offline_topo/topo_train_trk_topo_by_lead.csv 48

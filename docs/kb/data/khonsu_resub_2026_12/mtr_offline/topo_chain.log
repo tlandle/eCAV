@@ -1,0 +1,13 @@
+[11:10:45] test_gt: --split test --past gt
+[11:10:46] test_gt exit 0
+[11:10:46] test_trk: --split test --past trk
+[11:10:47] test_trk exit 0
+[11:10:47] test_trk_vkf1s: --split test --past trk --vkf 1s
+[11:10:47] test_trk_vkf1s exit 0
+[11:10:47] train_gt: --split train --past gt --stride 5
+[11:10:55] train_gt exit 0
+[11:10:55] train_trk: --split train --past trk --stride 5
+[11:11:00] train_trk exit 0
+[11:11:00] train_trk_vkf1s: --split train --past trk --stride 5 --vkf 1s
+[11:11:04] train_trk_vkf1s exit 0
+[11:11:04] done

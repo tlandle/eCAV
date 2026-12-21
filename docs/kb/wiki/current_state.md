@@ -13674,3 +13674,82 @@ No paper edit.
 **atlas at 11:02.** branch_2u (real perception, khonsu, 12 runs) ended 10:48 after a second pass. branch_2v (risk budget off) started 10:48. Root disk 35 GB free.
 
 **Files.** Data `docs/kb/data/khonsu_resub_2026_12/junction_cetus_2m_k4_{runs,leads,source_track,source_track_leads,forecast_speed,collisions}.csv`. No code change. No paper edit.
+
+### Block 151, Khonsu (2026-12-21 11:13): road-topology destination policy added to the offline table of the recorded zones; the lane graph leaves one tile in 98% of the crossings; where it leaves two, no single-destination policy is above 73%
+
+**Tool.** New `scripts/metro/topology_offline_eval.py` (CPU, no model) and `scripts/metro/topology_offline_join.py`. The first tool selects the samples with the functions of `mtr_offline_eval.py` (block 138), so its rows join one to one with that evaluation. Per road user and decision time: the position is moved from the RSU frame to the town's map frame (`rsu_poses.json` of the dataset, rotation by the RSU yaw, no axis flip), matched to a driving lane of the town's OpenDRIVE map (`carla.Map` offline, files of the CARLA 0.9.15 install), and the lane graph is followed along every successor in 1 m steps for speed times 5 s (the reach of the constant-velocity projection, same speed). The policy names every tile that is the first other tile along one of those paths. Lane changes are not followed. Inside a junction every connecting lane within 1.75 m and 45 deg of the motion heading is a start lane. Column `union_*`: the combined policy that names the lane-graph tiles and the constant-velocity tile.
+
+**Checks.**
+- Frame: in ten sampled zones of the five towns the recorded positions are a median 0.00 to 0.29 m from a lane centre with the transform used. The three other sign conventions give 0.4 to 27 m in the zones where the RSU yaw is not 0 or 180 deg.
+- Row identity (`--check`): the six sets have the same rows as the model evaluation (11,305, 3,725, 3,725, 103,318, 63,822, 63,822), the recomputed `cv_right` differs in 0 rows and `true_lead` in 0 rows.
+- One script version for the six sets (md5 a98f4c61, `topo_script_md5.txt`, `topo_chain.log`). Run time 19 s in total.
+- Lane matched for 99.5 to 100% of the crossings with ground-truth histories and 98.7 to 100% with tracker histories.
+
+**Destination by lead, 30 m tiles, road users at or above 2 m/s with a true crossing within 3 s.** Cells: entered tile among the named % / only a wrong tile named %. Topology and topology plus cv also give the mean number of tiles named. MTR columns from block 138 (deployed condition).
+
+Training split (five towns), ground-truth histories:
+
+| Lead (s) | n | cv | topology | topology plus cv | MTR summed | MTR theta |
+|---|---|---|---|---|---|---|
+| 0.0 to 0.5 | 1,196 | 99.7 / 0.3 | 98.2 / 1.7, 1.01 | 99.9 / 0.1, 1.03 | 99 / 1 | 96 / 0 |
+| 0.5 to 1.0 | 1,125 | 99.2 / 0.8 | 98.0 / 1.7, 1.01 | 99.6 / 0.4, 1.02 | 98 / 2 | 94 / 1 |
+| 1.0 to 1.5 | 1,045 | 97.2 / 2.6 | 97.5 / 1.9, 1.01 | 99.0 / 1.0, 1.04 | 97 / 3 | 89 / 1 |
+| 1.5 to 2.0 | 1,005 | 95.3 / 3.9 | 97.9 / 1.3, 1.01 | 99.3 / 0.6, 1.05 | 94 / 5 | 86 / 3 |
+| 2.0 to 2.5 | 921 | 93.7 / 5.0 | 97.6 / 1.7, 1.02 | 99.0 / 1.0, 1.06 | 93 / 6 | 80 / 3 |
+| 2.5 to 3.0 | 893 | 91.9 / 5.6 | 97.4 / 1.6, 1.02 | 99.0 / 0.9, 1.07 | 89 / 9 | 70 / 4 |
+
+Held-out split (Town06), ground-truth histories:
+
+| Lead (s) | n | cv | topology | topology plus cv | MTR summed | MTR theta |
+|---|---|---|---|---|---|---|
+| 0.0 to 0.5 | 349 | 99.4 / 0.6 | 99.4 / 0.6, 1.00 | 100.0 / 0.0, 1.01 | 100 / 0 | 99 / 0 |
+| 0.5 to 1.0 | 344 | 99.1 / 0.9 | 99.1 / 0.6, 1.01 | 100.0 / 0.0, 1.03 | 99 / 1 | 97 / 1 |
+| 1.0 to 1.5 | 309 | 98.7 / 1.3 | 99.4 / 0.0, 0.99 | 100.0 / 0.0, 1.01 | 98 / 2 | 96 / 1 |
+| 1.5 to 2.0 | 298 | 97.3 / 2.7 | 99.3 / 0.3, 1.00 | 99.7 / 0.3, 1.03 | 99 / 1 | 94 / 1 |
+| 2.0 to 2.5 | 271 | 95.2 / 4.8 | 98.5 / 1.5, 1.00 | 99.6 / 0.4, 1.06 | 94 / 4 | 85 / 3 |
+| 2.5 to 3.0 | 252 | 92.9 / 4.8 | 99.2 / 0.4, 1.01 | 100.0 / 0.0, 1.06 | 88 / 7 | 76 / 4 |
+
+- The topology policy stays at 97 to 99% at every lead and names 0.99 to 1.02 tiles per crossing. Constant velocity falls to 92 to 93% at 2.5 to 3.0 s, MTR summed to 88 to 89%, the theta rule to 70 to 76%.
+- Topology plus cv names the entered tile in 99.0 to 100% at every lead with 1.01 to 1.07 tiles per crossing.
+- Turns (training split, 225 to 365 crossings per bin): topology 98.1, 98.1, 96.6, 97.4, 96.6, 95.1% with 1.02 to 1.04 tiles. cv 99.5, 98.4, 93.8, 86.3, 82.6, 74.7%. Block 138 has MTR summed at 78% and the theta rule at 54% in the last bin.
+- Tiles of 50 m, training split: topology 98.4 to 99.1%, topology plus cv 99.1 to 100% with 1.01 to 1.05 tiles, cv 88.8 to 99.7%.
+- Crossing-time error of the topology policy where it is right (training split, median [p10, p90] in s): 0.00 [-0.03, +0.03] at 0.0 to 0.5 s, +0.02 [-0.28, +0.25] at 1.5 to 2.0 s, +0.07 [-0.56, +0.55] at 2.5 to 3.0 s. Block 138 has constant velocity at +0.00 [-0.53, +0.53] in the last bin of the held-out split.
+- Road users with no crossing within 5 s: the topology policy expects a crossing within 1 s in 0.0% (held-out, 726) and 0.2% (training, 4,383) with ground-truth histories, 2.8% (254) and 3.3% (2,116) with tracker histories.
+- Road users below 2 m/s (training split, 144 to 184 crossings per bin): topology 94.4, 92.4, 91.4, 90.5, 81.5, 68.6%, cv 99.4, 97.9, 95.7, 96.6, 87.0, 75.5%. Both reach speed times 5 s, which is short for a road user that starts to move.
+
+**Tracker histories, training split (in-sample for the checkpoint), 30 m tiles.**
+
+| Lead (s) | n | cv | topology | topology plus cv |
+|---|---|---|---|---|
+| 0.0 to 0.5 | 325 | 94.8 / 4.0 | 97.8 / 1.8, 1.02 | 98.2 / 1.5, 1.04 |
+| 0.5 to 1.0 | 321 | 95.3 / 4.0 | 96.3 / 2.2, 1.01 | 97.2 / 2.2, 1.04 |
+| 1.0 to 1.5 | 301 | 92.4 / 5.6 | 95.7 / 2.7, 1.01 | 96.3 / 2.7, 1.05 |
+| 1.5 to 2.0 | 322 | 92.9 / 5.3 | 97.2 / 1.9, 1.00 | 97.8 / 1.6, 1.05 |
+| 2.0 to 2.5 | 269 | 91.4 / 5.2 | 97.0 / 1.9, 1.01 | 97.8 / 1.9, 1.05 |
+| 2.5 to 3.0 | 295 | 88.8 / 5.8 | 94.9 / 1.4, 1.00 | 95.9 / 0.7, 1.06 |
+
+Block 138 has, for the same set, MTR summed 95 / 4 at 0.5 to 1.0 s and 85 / 9 at 2.5 to 3.0 s, theta 85 / 4 and 54 / 3. Held-out split with tracker histories (35 to 49 crossings per bin): topology 97.9, 98.0, 94.3, 86.1, 86.1, 81.0%, cv 100, 98.0, 91.4, 88.9, 88.9, 78.6%.
+
+**Crossings split by what the lane graph leaves open (`topology_offline_join.py`, training split, ground-truth histories, 30 m tiles, 6,185 crossings within 3 s with a model result).**
+
+| Topology names | Lead (s) | n | cv | MTR consumed | MTR summed | MTR theta | topology |
+|---|---|---|---|---|---|---|---|
+| one tile | 0 to 3 | 6,050 | 97.0 / 2.3 | 94.5 / 3.9 | 95.9 / 3.4 | 87.4 / 1.9 | 98.3 |
+| two tiles | 0 to 1 | 24 | 95.8 / 4.2 | 91.7 / 8.3 | 95.8 / 4.2 | 83.3 / 4.2 | 100 |
+| two tiles | 1 to 2 | 33 | 72.7 / 27.3 | 69.7 / 27.3 | 75.8 / 21.2 | 51.5 / 12.1 | 100 |
+| two tiles | 2 to 3 | 44 | 54.5 / 43.2 | 63.6 / 36.4 | 59.1 / 40.9 | 31.8 / 27.3 | 100 |
+| two tiles | 0 to 3 | 101 | 70.3 / 28.7 | 72.3 / 26.7 | 73.3 / 25.7 | 50.5 / 16.8 | 100 |
+| no tile | 0 to 3 | 34 | 76.5 / 17.6 | 64.7 / 23.5 | 79.4 / 20.6 | 50.0 / 17.6 | 0 |
+
+- The lane graph leaves one tile in 6,050 of 6,185 crossings (97.8%) and two tiles in 101 (1.6%). It never names more than two. 86% of the two-tile crossings start inside a junction and 63% are turns.
+- In the two-tile crossings the constant-velocity tile, where one is named, is one of the two. The predictor's summed certainty names the entered tile in 73.3% of them and constant velocity in 70.3% (74 against 71 of 101). At 2 to 3 s before the crossing the theta rule names the entered tile in 31.8%, a wrong tile in 27.3% and nothing in 40.9%.
+- The topology policy misses the entered tile in 136 of 6,185 crossings (nothing named in 34, a wrong tile in 102). Constant velocity names the entered tile in 95 of those.
+- Tiles of 50 m: two tiles in 35 of 3,708 crossings (0.9%). cv 60.0 / 40.0, MTR summed 74.3 / 25.7, theta 34.3 / 17.1.
+- Held-out split: two tiles in 9 of 1,823 crossings (0.5%), every policy except theta names the entered tile in 9 of 9.
+- Tracker histories, training split: two tiles in 43 of 1,833 crossings (2.3%). cv 81.4 / 18.6, MTR summed 81.4 / 18.6, theta 58.1 / 11.6.
+
+**What the rows show.** On these zones the tile a road user enters next is fixed by its lane in 98% of the crossings up to 3 s ahead, and a policy that reads the lane graph and adds the constant-velocity tile prepares 1.01 to 1.07 tiles per crossing and has the entered tile among them in 99 to 100%. The crossings where a forecast could add information are the 1 to 2% where the lane forks before the boundary. There the deployed predictor is 3 points above constant velocity (n = 101) and the theta rule names a wrong tile or nothing in half of them. This agrees with the junction sites, where the lane graph leaves k of k exits open (block 149) and the theta rule names the exit taken at 2.0 s only where the exit continues the actor's lane (block 147).
+
+**Limits.** Square tiles are a synthetic partition. A partition with a boundary right behind every fork (one locale per exit, as at the junction sites) has the two-tile case at every crossing. The recorded road users are simulator traffic that follows the lane graph. The lane match uses ground-truth or tracker positions with no map error. Lane changes are not followed (part of the 102 wrong tiles). The checkpoint's forecast length limit (block 138, finding 4) lowers the MTR columns at long leads.
+
+**Files.** New `scripts/metro/topology_offline_eval.py`, `scripts/metro/topology_offline_join.py`. Data `docs/kb/data/khonsu_resub_2026_12/mtr_offline/topo_{test,train}_{gt,trk,trk_vkf1s}_{topo_by_lead.csv,join.txt,summary.txt}`, `topo_chain.log`, `topo_script_md5.txt`. Per-row CSVs (25 MB) stay in `evaluation_outputs/mtr_offline_topo/`. No paper edit.
