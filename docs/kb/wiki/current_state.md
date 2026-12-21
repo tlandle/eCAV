@@ -13753,3 +13753,26 @@ Block 138 has, for the same set, MTR summed 95 / 4 at 0.5 to 1.0 s and 85 / 9 at
 **Limits.** Square tiles are a synthetic partition. A partition with a boundary right behind every fork (one locale per exit, as at the junction sites) has the two-tile case at every crossing. The recorded road users are simulator traffic that follows the lane graph. The lane match uses ground-truth or tracker positions with no map error. Lane changes are not followed (part of the 102 wrong tiles). The checkpoint's forecast length limit (block 138, finding 4) lowers the MTR columns at long leads.
 
 **Files.** New `scripts/metro/topology_offline_eval.py`, `scripts/metro/topology_offline_join.py`. Data `docs/kb/data/khonsu_resub_2026_12/mtr_offline/topo_{test,train}_{gt,trk,trk_vkf1s}_{topo_by_lead.csv,join.txt,summary.txt}`, `topo_chain.log`, `topo_script_md5.txt`. Per-row CSVs (25 MB) stay in `evaluation_outputs/mtr_offline_topo/`. No paper edit.
+
+### Block 152, Khonsu (2026-12-21 11:15): how much certainty the predictor's modes put on the entered tile where the lane forks (addendum to block 151); state of the running blocks
+
+**Mode coverage at forks (rows of blocks 138 and 151 joined, column `deployed_p_true`: the wrapper's certainty summed over the modes whose first other tile is the entered one; training split, ground-truth histories, 30 m tiles).**
+
+| Topology names | Lead (s) | n | no mode enters the entered tile | certainty 0 to 0.2 | 0.2 to 0.5 | 0.5 or more | mean certainty on the entered tile |
+|---|---|---|---|---|---|---|---|
+| two tiles | 0 to 1 | 24 | 4.2% | 0.0% | 12.5% | 83.3% | 0.68 |
+| two tiles | 1 to 2 | 33 | 9.1% | 12.1% | 27.3% | 51.5% | 0.52 |
+| two tiles | 2 to 3 | 44 | 25.0% | 9.1% | 34.1% | 31.8% | 0.34 |
+| two tiles | 0 to 3 | 101 | 14.9% | 7.9% | 26.7% | 50.5% | 0.48 |
+| one tile | 0 to 3 | 6,050 | 1.8% | 1.2% | 9.7% | 87.4% | 0.68 |
+
+- Where the lane forks, at least one of the six modes enters the entered tile in 85.1% of the crossings (75.0% at 2 to 3 s). A rule that prepares every tile on which any mode puts certainty therefore reaches at most 85% there, against 100% for the two lane-graph tiles.
+- Tracker histories, training split (43 two-tile crossings): no mode on the entered tile in 11.6%, certainty of 0.5 or more in 58.1%.
+- Computed inline from the per-row CSVs of `evaluation_outputs/mtr_offline/` and `evaluation_outputs/mtr_offline_topo/` (no new file).
+
+**Running at 11:14.**
+- atlas: gate branch_2u (real perception, khonsu, seeds 1 to 4, 12 runs) ended 10:48. One run (`br_k4_khonsu_s2`) was repeated in the launcher's second pass, the first log is kept as `.attempt1_failed.txt`. First rows: ready 3 of 4 at each site (k2 one fallback, k3 one wrong destination, k4 one fallback). Landed to the scratch directory, the KB rows follow with gates 2v and 2w. Gate branch_2v (risk budget off) is at 5 of 12 runs.
+- cetus branch_3a: four runs of seed 1 at k2 (exit branch_5) have rows. cv prepares the wrong exit (block 150). khonsu and top1 fall back at the crossing, observe hands off at the crossing as defined.
+- A10 branch_2r: 131 of 180 run logs mirrored, no watcher event.
+
+**Files.** No new file. No paper edit.
