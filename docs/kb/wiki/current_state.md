@@ -13495,3 +13495,19 @@ The speed tables of block 144 (scratch tools `kf_ratio.py`, `kf_vs_p.py`) select
 - atlas queue restarted at 00:14 (`tmp/atlas_queue_dec21b.sh`, chain `tmp/branch_any8_chain_dec21.sh` for the entries with the new launcher; the previous queue was stopped by PID while its first launcher waited on the lock): branch_2u, branch_2v, branch_2w (variant `branching_jrsu_trk`, `KIN_SOURCE=track`, arms cv, khonsu, observe, seeds 1 to 4, 36 runs), line `gates done`, branch_2x (own-locale control at 5 m/s, arm observe, seeds 1 to 10, 30 runs), branch_2s.
 
 **Files.** Edited `scripts/branching/junction_dest_land.py`, `scripts/branching/junction_source_track.py`, `scripts/branching_jrsu_trk/runner_branch.py`. New `scripts/branching/junction_modes_counterfactual.py`, `scripts/branch_any6.sh`, `tmp/atlas_queue_dec21b.sh`, `tmp/branch_any8_chain_dec21.sh` (tmp files untracked). Data: 18 CSV files replaced (`*_leads.csv`, `*_source_track.csv`, `*_source_track_leads.csv` of the six sets). No paper edit.
+
+### Block 146, Khonsu (2026-12-21 00:24): box yaw of the tracker at the actor compared with the step direction the predictor uses
+
+**Measurement (scratch tool `box_yaw.py`, existing logs).** The edge managers print an `[EVAL]` block per track and tick with the track's current pose and the pose of the matched simulator vehicle. The yaw of the track pose is the yaw of the latest tracker output (`ot.trajectory[0].rotation.yaw`, set in `mtr_edge_predictor_1s.py` lines 1008 to 1012), before the predictor replaces it by the step direction. Rows: tracks within 6 m of the actor on any edge, 2.0 to 0.25 s before the crossing.
+
+| data | rows | box yaw error p50, p90 (deg) | share above 90 deg | error modulo 180 deg p50, p90 | share above 20 deg | step direction used by the predictor, p50 (block 145) |
+|---|---|---|---|---|---|---|
+| atlas 2q, control, 5 m/s | 1,213 | 1.1, 3.0 | 0.00 | 1.1, 3.0 | 0.00 | 1.9 |
+| A10 2r, real perception, 5 m/s | 994 | 12.9, 54.5 | 0.07 | 11.7, 44.1 | 0.33 | 34.4 |
+| cetus 2m, real perception, 8 m/s | 2,011 | 10.7, 45.5 | 0.01 | 10.6, 43.1 | 0.30 | 16.9 |
+
+- Under real perception the box yaw is closer to the actor's heading than the step direction (median 12 against 34 degrees on the A10 at 5 m/s, 11 against 17 degrees on cetus at 8 m/s). It is flipped by more than 90 degrees in 7 percent of the A10 rows and 1 percent of the cetus rows.
+- A third of the rows still have an error above 20 degrees, so the box yaw alone does not reach the control.
+- The `[EVAL]` block carries the true pose of the actor at every tick up to the crossing, independent of the handoff. It can replace `[NPCROW]` as the true position in the landers for runs of the shared runner.
+
+No code change. Which heading the predictor uses stays Tyler's decision.
