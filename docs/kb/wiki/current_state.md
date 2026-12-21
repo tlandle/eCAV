@@ -13327,3 +13327,24 @@ Destination from the same perceived input, per site and lead (all six arms, 60 r
 **Open point for the comparison under real perception.** A fair kinematic arm reads the perceived track, as Khonsu does. Planned as a default-off option in a copy of the runner (variant directory, no edit of the file the running chains install), with a gate when a host is free.
 
 **Files.** Data `docs/kb/data/khonsu_resub_2026_12/junction_cetus_2m_k2k3_{runs,leads,source_track,source_track_leads,forecast_speed,collisions}.csv`. No code change. No paper edit.
+
+### Block 143, Khonsu (2026-12-20 23:58): option that starts the kinematic rules from the perceived track written as a variant (`scripts/branching_jrsu_trk`, `KIN_SOURCE=track`); atlas queue reordered with a 24-run gate of it; pruned tracks get a linear forecast scaled by the world step
+
+**Reason (block 142).** The harness starts the constant-velocity projection of the lead gate and of the cv, edgewarp and replicate destination from the simulator state of the actor. Under real perception only Khonsu and top1 read perception.
+
+**New variant `scripts/branching_jrsu_trk/` (nothing existing changed).** Copy of `scripts/branching_jrsu` (same links, same site YAMLs by md5) whose `runner_branch.py` is a real file (md5 24809f67), the runner of block 140 (md5 f5282b4a) plus one option:
+- `KIN_SOURCE` (default `gt`, behaviour unchanged). With `track` the projection starts from the approach edge's track of the actor: position from the tracklet state, velocity direction from `kf_vx`, `kf_vy` and magnitude from `kf_speed_mps` of the edge's trajectory object (the values the predictor reads). The track is the one `_npc_track_on_edge` returns (identity, else nearest within 6 m of the simulator position, as the Khonsu arm uses).
+- Without a track or without a velocity the lead gate stays closed in that tick and the projection names no candidate (`cv_branch=None` in the destination rows). The fallback at the crossing is unchanged.
+- The oracle arm keeps the simulator state for its timing. The crossing tick is the simulator event in every arm.
+- New rows: `[KINSRC] source=` once, `[KINROW]` every 5 ticks with the perceived position and velocity, the position error and the simulator velocity (check of the velocity frame in the first run).
+- The shared runner `scripts/branching/runner_branch.py` is installed by the running chains at every launcher start, so the option lives in the variant copy until the queues are empty.
+
+**atlas queue reordered (23:58).** The queue script of block 141 was stopped by PID while its first launcher still waited on the lock (queue 3351681, chain 3351682, launcher 3351684, flock 3351685; task exit 143 expected). New script `tmp/atlas_queue_dec21.sh` appends to the same log `evaluation_outputs/atlas_queue_dec20.log` (the watcher for the line `gates done` is unchanged):
+1. branch_2u: real perception as configured, 5 m/s re-timed, entry gate, khonsu arm, seeds 1 to 4 (12 runs).
+2. branch_2v: the same runs with the diagnostic configuration (risk budget off, one model call per track).
+3. branch_2w: variant `branching_jrsu_trk` with `KIN_SOURCE=track`, 5 m/s re-timed, entry gate, arms cv and khonsu, seeds 1 to 4 (24 runs).
+4. branch_2s: 8 m/s control with the entry gate (180 runs).
+
+**Read in the predictor code, not measured (`scripts/overlays/mtr_edge_predictor_1s.py`, `_linear_prediction`, lines 1093 to 1119).** A track pruned by the risk budget gets the linear forecast. Its velocity is the displacement between the last two history entries divided by 0.05 s. The history holds one entry per edge pass (`_ab3d_history_to_trajs` in the edge overlay), and passes are 0.1 to 0.25 s apart on the three hosts. If the entries are one pass apart the linear forecast moves 2 to 5 times as fast as the track. No log row carries the linear forecast, so this is a code reading. The diagnostic configuration (risk budget off) does not use the linear forecast for mature tracks.
+
+**Files.** New `scripts/branching_jrsu_trk/`, `tmp/atlas_queue_dec21.sh` (untracked, as the other chain scripts). No paper edit.
