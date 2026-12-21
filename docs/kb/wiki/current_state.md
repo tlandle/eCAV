@@ -13496,7 +13496,7 @@ The speed tables of block 144 (scratch tools `kf_ratio.py`, `kf_vs_p.py`) select
 
 **Files.** Edited `scripts/branching/junction_dest_land.py`, `scripts/branching/junction_source_track.py`, `scripts/branching_jrsu_trk/runner_branch.py`. New `scripts/branching/junction_modes_counterfactual.py`, `scripts/branch_any6.sh`, `tmp/atlas_queue_dec21b.sh`, `tmp/branch_any8_chain_dec21.sh` (tmp files untracked). Data: 18 CSV files replaced (`*_leads.csv`, `*_source_track.csv`, `*_source_track_leads.csv` of the six sets). No paper edit.
 
-### Block 146, Khonsu (2026-12-21 00:24): box yaw of the tracker at the actor compared with the step direction the predictor uses
+### Block 146, Khonsu (2026-12-21 00:22): box yaw of the tracker at the actor compared with the step direction the predictor uses
 
 **Measurement (scratch tool `box_yaw.py`, existing logs).** The edge managers print an `[EVAL]` block per track and tick with the track's current pose and the pose of the matched simulator vehicle. The yaw of the track pose is the yaw of the latest tracker output (`ot.trajectory[0].rotation.yaw`, set in `mtr_edge_predictor_1s.py` lines 1008 to 1012), before the predictor replaces it by the step direction. Rows: tracks within 6 m of the actor on any edge, 2.0 to 0.25 s before the crossing.
 
