@@ -1,0 +1,13 @@
+run,site,arm,seed,rows,history_step_s,top_mode_ratio_3s,top_mode_ratio_5s,farthest_mode_ratio_3s,farthest_mode_ratio_5s,dir
+br_k2_khonsu_s1,k2,khonsu,1,55,0.201,0.05,0.037,0.935,0.839,branch_2u_k2
+br_k2_khonsu_s2,k2,khonsu,2,89,0.251,0.058,0.047,0.943,0.856,branch_2u_k2
+br_k2_khonsu_s3,k2,khonsu,3,67,0.244,0.059,0.044,0.95,0.861,branch_2u_k2
+br_k2_khonsu_s4,k2,khonsu,4,65,0.204,0.132,0.103,0.859,0.782,branch_2u_k2
+br_k3_khonsu_s1,k3,khonsu,1,47,0.247,0.052,0.043,0.946,0.872,branch_2u_k3
+br_k3_khonsu_s2,k3,khonsu,2,48,0.247,0.049,0.04,0.953,0.887,branch_2u_k3
+br_k3_khonsu_s3,k3,khonsu,3,47,0.243,0.049,0.04,0.928,0.835,branch_2u_k3
+br_k3_khonsu_s4,k3,khonsu,4,59,0.238,0.059,0.049,0.96,0.87,branch_2u_k3
+br_k4_khonsu_s1,k4,khonsu,1,57,0.247,0.519,0.474,0.529,0.481,branch_2u_k4
+br_k4_khonsu_s2,k4,khonsu,2,31,0.238,0.094,0.074,0.901,0.797,branch_2u_k4
+br_k4_khonsu_s3,k4,khonsu,3,60,0.26,0.064,0.045,0.921,0.826,branch_2u_k4
+br_k4_khonsu_s4,k4,khonsu,4,71,0.244,0.077,0.058,0.91,0.814,branch_2u_k4

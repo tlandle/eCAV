@@ -1,0 +1,13 @@
+dir,site,arm,seed,taken,ready,lead_s,crossing_tick,last_tick,collision_warnings,warnings_before_crossing,first_collision_tick,first_minus_crossing_ticks,partner_carla_id,partner_model,partner_speed,partner_is_actor,cav_locale,cav_in_taken_branch,actor_collision_tick,attributed_by,class
+branch_2u_k2,k2,khonsu,1,locale_branch_5,YES,0.650,193,359,0,0,,,,,,,,,,,none
+branch_2u_k2,k2,khonsu,2,locale_branch_6,no,0.000,226,676,367,0,298,72,,,,,,,,,unattributed
+branch_2u_k2,k2,khonsu,3,locale_branch_5,YES,0.050,193,359,0,0,,,,,,,,,,,none
+branch_2u_k2,k2,khonsu,4,locale_branch_6,YES,0.050,210,745,446,0,284,74,,,,,,,,,unattributed
+branch_2u_k3,k3,khonsu,1,locale_branch_9,YES,0.850,192,388,38,0,350,158,-1,,0.0,0,locale_branch_9,1,,planner_conflict_line,other_after_crossing
+branch_2u_k3,k3,khonsu,2,locale_branch_10,no,nan,191,312,0,0,,,,,,,,,,,none
+branch_2u_k3,k3,khonsu,3,locale_branch_17,YES,0.900,195,1099,1737,0,306,111,,,,,,,,,unattributed
+branch_2u_k3,k3,khonsu,4,locale_branch_9,YES,0.900,192,359,0,0,,,,,,,,,,,none
+branch_2u_k4,k4,khonsu,1,locale_branch_3,no,0.000,229,396,328,1,225,-4,-1,,0.0,0,none,0,,planner_conflict_line,other_before_crossing
+branch_2u_k4,k4,khonsu,2,locale_branch_4,YES,0.950,264,430,244,8,254,-10,,,,,,,,,unattributed
+branch_2u_k4,k4,khonsu,3,locale_branch_44,YES,0.200,227,1099,2490,3,214,-13,,,,,,,,,unattributed
+branch_2u_k4,k4,khonsu,4,locale_branch_61,YES,0.600,259,312,79,26,225,-34,,,,,,,,,unattributed

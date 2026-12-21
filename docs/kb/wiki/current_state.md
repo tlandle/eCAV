@@ -13776,3 +13776,56 @@ Block 138 has, for the same set, MTR summed 95 / 4 at 0.5 to 1.0 s and 85 / 9 at
 - A10 branch_2r: 131 of 180 run logs mirrored, no watcher event.
 
 **Files.** No new file. No paper edit.
+
+### Block 153, Khonsu (2026-12-21 16:04): three gates at 5 m/s under real perception landed (atlas, 60 runs): as configured, risk budget off, kinematic rules started from the perceived track
+
+**Gates.** atlas, sites k2, k3, k4, seeds 1 to 4, `ONCOMING_SPEED=5 ONCOMING_SPEED_REF=8 LEAD_GATE=enter`, edge overlay `edge_manager_merged_1l_epoch_gtloc_ts.py`, predictor `mtr_edge_predictor_1s.py`, sites JSON md5 1cbf066c in the three variants.
+
+| tag | variant | extra setting | arms | runs | start, end (Dec 21) |
+|---|---|---|---|---|---|
+| branch_2u | `branching_jrsu` | none | khonsu | 12 | 09:34, 10:48 |
+| branch_2v | `branching_jrsu_nrb` (risk budget off) | `AGENTSET_ISOLATE=all` | khonsu | 12 | 10:48, 12:05 |
+| branch_2w | `branching_jrsu_trk` | `KIN_SOURCE=track` | cv, khonsu, observe | 36 | 12:05, 15:55 |
+
+60 of 60 runs have `[RUNROW]` and `[READYROW]`. In branch_2u one run (`br_k4_khonsu_s2`) was repeated in the second launcher pass (block 152). The own-locale control at these sites and this speed is ready in 180 of 180 runs with 0.85 to 0.95 s of lead (block 147).
+
+**Readiness (ready runs of 4 per site; misses by kind).**
+
+| tag, arm | k2 | k3 | k4 | all | wrong destination | fallback at the crossing | right destination, not ready |
+|---|---|---|---|---|---|---|---|
+| 2u khonsu | 3 | 3 | 3 | 9 of 12 | 1 (k3 s2) | 2 (k2 s2, k4 s1) | 0 |
+| 2v khonsu | 2 | 3 | 2 | 7 of 12 | 1 (k3 s2) | 4 (k2 s2, s4; k4 s1, s3) | 0 |
+| 2w khonsu | 4 | 3 | 2 | 9 of 12 | 2 (k3 s2, k4 s1) | 1 (k4 s3) | 0 |
+| 2w cv | 3 | 3 | 2 | 8 of 12 | 2 (k2 s2, k4 s1) | 1 (k3 s2) | 1 (k4 s2) |
+| 2w observe | 0 | 0 | 0 | 0 of 12 | 0 | 12 (as defined) | 0 |
+
+- Median lead of the khonsu arm per site (k2, k3, k4): 2u 0.05, 0.9, 0.6 s; 2v 0.3, 0.7, 0.8 s; 2w 2.75, 0.35, 1.2 s.
+- k3 seed 2 (exit branch_10) prepares branch_17 in the khonsu arm of all three gates. The source track coasts through this turn in the 5 runs of this exit (median track error at the trigger 4.6, 3.8 and 9.7 m in 2u, 2v and 2w).
+- The observe arm hands off at the crossing tick in 12 of 12 runs and the destination's first use follows 4 to 7 ticks later where there is one.
+
+**Risk budget as configured against off (2u against 2v, same 12 site and seed cells).**
+- Actor among the predictor inputs at 1.0, 1.5, 2.0 s before the crossing: 2u 8 of 12, 9 of 12, 8 of 11 rows; 2v 9 of 12, 10 of 12, 10 of 11.
+- Theta rule on the lead rows, one sample per site and seed (correct, wrong): at 1.0 s 3, 1 of 12 in both gates; at 1.5 s 2, 2 (2u) and 3, 2 (2v); at 2.0 s 2, 0 and 2, 2. Constant velocity from ground truth names the exit taken in 12, 12, 11 of 12 in both.
+- Readiness is 9 against 7 of 12. The two runs that are ready in 2u and fall back in 2v (k2 s4, k4 s3) had 0.05 and 0.20 s of lead in 2u.
+- Predictor input of the actor (tool `junction_modes_counterfactual.py`; 92 passes in 2u, 115 in 2v): heading error of the newest history step p50 30.0 and 30.7 degrees, p90 75.3 and 91.6; position error p50 0.95 and 0.91 m. Mean p of the exit taken, share of passes with the exit taken at theta, share with another exit at theta: as logged 0.20, 0.22, 0.14 (2u) and 0.19, 0.22, 0.15 (2v); with the endpoints rotated to the true heading 0.41, 0.43, 0.00 and 0.37, 0.38, 0.00. The control has 0.45, 0.49, 0.00 as logged with a heading error p50 of 1.8 degrees (block 147).
+- With 12 runs per gate these rows show no gain from giving every selected track its own model call with the risk budget off. The actor is missing from the inputs in 1 to 3 of 12 rows with the budget off as well (k4 branch_44 at every lead: no predictor input within 6 m of the actor).
+
+**Kinematic rules started from the perceived track (2w).**
+- Lead gate. The gate opens when the constant-velocity projection over L (0.95 s) leaves the source locale or enters a candidate. From the track it opens between 0.40 and 4.65 s before the crossing in the cv arm (k2: 1.10, 4.65, 2.10, 3.25 s; k3: 0.55, never, 1.20, 0.55 s; k4: 1.05, 1.55, 0.40, 2.30 s). From ground truth the same arm has 0.85 to 0.95 s (block 147).
+- cv misses. k2 s2 fires 4.65 s before the crossing and names branch_5 for branch_6 (rule `cv_nearest`, the projection enters no candidate within 6 s). k4 s1 names branch_61 for branch_3. k3 s2: the track keeps the velocity (1.00, -6.64) m/s while the actor turns (true velocity (4.72, -1.44) at tick 180), is 5.4 m off at tick 180 and gone from tick 185, so the gate never opens (`trigger_never_fired`). k4 s2: the record is imported 1.55 s before the crossing (`[MIG_SEAM] n_imported=10`) and the destination track resolves to the actor's id one tick after the crossing (`[MIG_IDENT] match=0` in 16 passes), the case of block 150.
+- khonsu with the gate from the track. At k2 the two runs of exit branch_6 hand off 3.25 and 2.75 s before the crossing (fallback and 0.05 s in 2u). In both runs the Kalman speed of the track jumps before the handoff: seed 2 reads 12.5 m/s against 4.9 m/s true at tick 160 (handoff at tick 161), seed 4 reads 12.1 against 4.9 m/s from tick 145 (handoff at tick 155). The theta rule named the exit taken in the pass that fired. k4 s1 (exit branch_3): the rule fires on branch_61 0.40 s before the crossing. The track is absent at tick 210 and from tick 215 has the velocity (12.97, -6.41) m/s against (0.94, -4.84) true. This run falls back at the crossing in 2u and 2v.
+- Track against ground truth before the handoff (`[KINROW]`, tool `junction_kin_land.py`, 279 lead rows of 35 runs, 245 with a track velocity; the 36th run fired before the first lead row): position error p50 1.54 m, p90 3.33 m; speed error p50 +0.18 m/s, p90 +6.35 m/s, maximum +22.2 m/s, above 2 m/s in absolute value in 33% of the rows and above 5 m/s in 13%; heading error p50 13.9 degrees, p90 49.6 degrees, above 20 degrees in 38%.
+- Constant velocity from the track on the lead rows (one sample per site and seed) names the exit taken in 9 of 12 at 1.0 s, 5 of 12 at 1.5 s and 6 of 12 at 2.0 s.
+
+**Other rows.**
+- Forecast length. Farthest mode over speed times horizon, median over runs, 3 s and 5 s: 2u 0.94 and 0.86 (k2), 0.95 and 0.87 (k3), 0.91 and 0.81 (k4); 2v 0.95 and 0.88, 0.94 and 0.84, 0.98 and 0.90; 2w 0.95 and 0.88, 0.94 and 0.84, 0.94 and 0.84. History step 0.227 to 0.251 s.
+- Collisions (tool `junction_collision_attrib.py`). Three runs have a first collision with the actor: 2v k2 khonsu s2 (62 ticks after the crossing), 2w k2 observe s2 (63 ticks after), 2w k4 khonsu s3 (1 tick before). The three hand off at the crossing. At k2 branch_6 every run of the three gates has a first collision 62 to 74 ticks after the crossing (10 runs: the actor in 2, another object in 1, unattributed in 7). At k4 every run has a collision before the crossing, as in blocks 137 and 150. No exit separates arms on the binary collision outcome in these gates.
+
+**What the gates show.** At 5 m/s under real perception Khonsu is ready in 7 to 9 of 12 runs against 12 of 12 in the control, and turning the risk budget off does not change that at this sample size. The kinematic baseline loses its 12 of 12 once it starts from the perceived track (8 of 12): the Kalman velocity of the track opens the gate up to 4.65 s early and names a wrong exit in 2 of 12 runs, and the track is lost in one turn. In the earlier real-perception blocks the kinematic arms start from the simulator state of the actor (`KIN_SOURCE=gt`), so their readiness there does not include this error. The 210-run block on cetus (branch_3a, block 148) measures the same variant with seven arms and 10 seeds.
+
+**State at 16:04.**
+- atlas: queue line "gates done" at 15:55. branch_2x (control, observe arm, 30 runs) is running, 2 runs with rows. The repeat queue saw the line at 15:56, its launcher for branch_2y waits on the host lock. branch_2s and branch_2z follow.
+- cetus branch_3a: 40 of 210 run logs, 39 with rows, no failed run.
+- A10 branch_2r: 165 of 180 run logs mirrored. branch_2t follows. The VM is running, the detached watcher on atlas deallocates it when both blocks end or at 17:36 EST Dec 22.
+
+**Files.** Data `docs/kb/data/khonsu_resub_2026_12/junction_atlas_gate_{2u,2v,2w}_{runs,leads,source_track,source_track_leads,forecast_speed,collisions}.csv`, `junction_atlas_gate_2w_kin.csv`. Run logs in `idfix_wt/evaluation_outputs/branch_{2u,2v,2w}_{k2,k3,k4}/`. No code change. No paper edit.
