@@ -66,8 +66,13 @@ def approach_rsu(sites, site):
     raise KeyError(site)
 
 
+TRUTH_HOLD = 5   # NPCROW is written every 5 ticks and stops when the run hands the actor off
+
+
 def truth_at(npc, tick):
-    """Linear interpolation of the logged true position."""
+    """Linear interpolation of the logged true position. Up to TRUTH_HOLD ticks
+    after the last row the last step is extrapolated; later ticks have no true
+    position (None), because the runner stops the rows at the handoff."""
     if not npc:
         return None
     if tick <= npc[0][0]:
@@ -76,6 +81,12 @@ def truth_at(npc, tick):
         if t0 <= tick <= t1:
             f = (tick - t0) / float(t1 - t0) if t1 > t0 else 0.0
             return (x0 + f * (x1 - x0), y0 + f * (y1 - y0))
+    if tick - npc[-1][0] > TRUTH_HOLD:
+        return None
+    if len(npc) >= 2 and npc[-1][0] > npc[-2][0]:
+        (t0, x0, y0), (t1, x1, y1) = npc[-2], npc[-1]
+        f = (tick - t1) / float(t1 - t0)
+        return (x1 + f * (x1 - x0), y1 + f * (y1 - y0))
     return npc[-1][1:3]
 
 
@@ -145,6 +156,8 @@ def land(path, sites):
     at_trig = None
     for (t, tid, tsu, x, y) in rows:
         g = truth_at(npc, t)
+        if g is None:
+            continue
         d = math.hypot(x - g[0], y - g[1])
         if tsu <= LIVE_TSU and d <= LIVE_M and t <= cross:
             last_live = max(last_live, t)
@@ -169,6 +182,8 @@ def land(path, sites):
         # every mature track; within 6 m or the actor had no predictor input in that pass)
         last = [x for x in c if x[0] == c[-1][0]]
         g = truth_at(npc, c[-1][0])
+        if g is None:
+            continue
         mt, speed, pts = min(last, key=lambda x: math.hypot(x[2][-1][0] - g[0], x[2][-1][1] - g[1]))
         err = math.hypot(pts[-1][0] - g[0], pts[-1][1] - g[1])
         dst = track_cv_branch(pts, speed, polys) if err <= 6.0 else None

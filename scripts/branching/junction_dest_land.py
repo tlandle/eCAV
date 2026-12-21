@@ -9,8 +9,10 @@ probability per candidate locale, its argmax, and the constant-velocity pick.
 From [READYROW], [FIREROW], [FALLBACKROW], [RUNROW]: what the arm did.
 
 Outputs <out>_runs.csv (one row per run) and <out>_leads.csv (one row per run and
-lead time), and prints per-site summaries. A lead row takes the last CONFROW at
-or before crossing_tick - lead / dt.
+lead time), and prints per-site summaries. A lead row takes the CONFROW at
+crossing_tick - lead / dt (at most 2 ticks older). The runner stops writing
+CONFROW once the run has handed the road user off, so a run has no lead row at
+leads shorter than its own handoff lead.
 Usage: junction_dest_land.py --out PREFIX [--dt 0.05] [--theta 0.5] DIR [DIR ...]
 """
 import argparse, csv, glob, os, re, sys
@@ -62,7 +64,9 @@ def main():
                 t = ct - int(round(L / a.dt)); c = [x for x in r["conf"] if x[0] <= t]
                 if not c: continue
                 tick, n, am, pam, top, cv, p, _ = c[-1]
-                if t - tick > int(round(0.5 / a.dt)): continue          # no row near that lead
+                # CONFROW is written every tick until the run hands the road user off; an older
+                # row means the run had handed off before this lead (no row at that lead)
+                if t - tick > 2: continue
                 over = [k for k, v in p.items() if v > a.theta]
                 leads.append({"site": site, "arm": arm, "seed": seed, "lead_s": L, "tick": tick, "n_modes": n, "taken": taken,
                               "mtr_argmax": am if n else None, "mtr_argmax_correct": int(n > 0 and am == taken and pam > 0), "p_taken": p.get(taken, 0.0) if n else None,

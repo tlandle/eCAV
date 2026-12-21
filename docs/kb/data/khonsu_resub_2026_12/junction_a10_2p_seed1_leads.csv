@@ -1,5 +1,4 @@
 site,arm,seed,lead_s,tick,n_modes,taken,mtr_argmax,mtr_argmax_correct,p_taken,mtr_theta_dst,mtr_theta_correct,mtr_theta_wrong,top_mode_correct,cv_branch,cv_correct
-k2,cv,1,0.25,328,0,locale_branch_5,,0,,,0,0,0,locale_branch_5,1
 k2,cv,1,0.5,328,0,locale_branch_5,,0,,,0,0,0,locale_branch_5,1
 k2,cv,1,0.75,324,0,locale_branch_5,,0,,,0,0,0,locale_branch_5,1
 k2,cv,1,1.0,319,0,locale_branch_5,,0,,,0,0,0,locale_branch_5,1
@@ -9,7 +8,6 @@ k2,cv,1,2.0,299,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,cv,1,2.5,289,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,cv,1,3.0,279,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,cv,1,4.0,259,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
-k2,edgewarp,1,0.25,327,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,edgewarp,1,0.5,327,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,edgewarp,1,0.75,324,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,edgewarp,1,1.0,319,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
@@ -29,7 +27,6 @@ k2,khonsu,1,2.0,299,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch
 k2,khonsu,1,2.5,289,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,khonsu,1,3.0,279,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,khonsu,1,4.0,259,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
-k2,oracle,1,0.25,328,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,oracle,1,0.5,328,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,oracle,1,0.75,324,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,oracle,1,1.0,319,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
@@ -39,7 +36,6 @@ k2,oracle,1,2.0,299,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch
 k2,oracle,1,2.5,289,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,oracle,1,3.0,279,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,oracle,1,4.0,259,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
-k2,replicate,1,0.25,328,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,replicate,1,0.5,328,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,replicate,1,0.75,324,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,replicate,1,1.0,319,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
@@ -49,7 +45,6 @@ k2,replicate,1,2.0,299,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_bra
 k2,replicate,1,2.5,289,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,replicate,1,3.0,279,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,replicate,1,4.0,259,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
-k2,top1,1,0.25,331,6,locale_branch_5,locale_branch_5,1,1.0,locale_branch_5,1,0,1,locale_branch_5,1
 k2,top1,1,0.5,329,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,top1,1,0.75,324,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,top1,1,1.0,319,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
@@ -59,7 +54,6 @@ k2,top1,1,2.0,299,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5
 k2,top1,1,2.5,289,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,top1,1,3.0,279,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,top1,1,4.0,259,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
-k3,cv,1,0.25,330,6,locale_branch_9,locale_branch_9,0,0.0,,0,0,0,locale_branch_9,1
 k3,cv,1,0.5,330,6,locale_branch_9,locale_branch_9,0,0.0,,0,0,0,locale_branch_9,1
 k3,cv,1,0.75,326,6,locale_branch_9,locale_branch_9,0,0.0,,0,0,0,locale_branch_9,1
 k3,cv,1,1.0,321,6,locale_branch_9,locale_branch_9,0,0.0,,0,0,0,locale_branch_9,1
@@ -69,7 +63,6 @@ k3,cv,1,2.0,301,6,locale_branch_9,locale_branch_9,0,0.0,,0,0,0,locale_branch_9,1
 k3,cv,1,2.5,291,6,locale_branch_9,locale_branch_9,0,0.0,,0,0,0,locale_branch_17,0
 k3,cv,1,3.0,281,6,locale_branch_9,locale_branch_9,0,0.0,,0,0,0,locale_branch_17,0
 k3,cv,1,4.0,261,6,locale_branch_9,locale_branch_9,0,0.0,,0,0,0,locale_branch_17,0
-k3,edgewarp,1,0.25,329,6,locale_branch_9,locale_branch_9,1,1.0,locale_branch_9,1,0,1,locale_branch_9,1
 k3,edgewarp,1,0.5,329,6,locale_branch_9,locale_branch_9,1,1.0,locale_branch_9,1,0,1,locale_branch_9,1
 k3,edgewarp,1,0.75,326,6,locale_branch_9,locale_branch_17,0,0.0,locale_branch_17,0,1,0,locale_branch_9,1
 k3,edgewarp,1,1.0,321,6,locale_branch_9,locale_branch_9,0,0.0,,0,0,0,locale_branch_9,1
@@ -89,7 +82,6 @@ k3,khonsu,1,2.0,301,6,locale_branch_9,locale_branch_9,0,0.0,,0,0,0,locale_branch
 k3,khonsu,1,2.5,291,6,locale_branch_9,locale_branch_9,0,0.0,,0,0,0,locale_branch_17,0
 k3,khonsu,1,3.0,281,6,locale_branch_9,locale_branch_9,0,0.0,,0,0,0,locale_branch_17,0
 k3,khonsu,1,4.0,261,6,locale_branch_9,locale_branch_9,0,0.0,,0,0,0,locale_branch_17,0
-k3,oracle,1,0.25,330,6,locale_branch_9,locale_branch_9,1,1.0,locale_branch_9,1,0,1,locale_branch_9,1
 k3,oracle,1,0.5,330,6,locale_branch_9,locale_branch_9,1,1.0,locale_branch_9,1,0,1,locale_branch_9,1
 k3,oracle,1,0.75,326,6,locale_branch_9,locale_branch_17,0,0.0,locale_branch_17,0,1,0,locale_branch_9,1
 k3,oracle,1,1.0,321,6,locale_branch_9,locale_branch_9,0,0.0,,0,0,0,locale_branch_9,1
@@ -99,7 +91,6 @@ k3,oracle,1,2.0,301,6,locale_branch_9,locale_branch_9,0,0.0,,0,0,0,locale_branch
 k3,oracle,1,2.5,291,6,locale_branch_9,locale_branch_9,0,0.0,,0,0,0,locale_branch_17,0
 k3,oracle,1,3.0,281,6,locale_branch_9,locale_branch_9,0,0.0,,0,0,0,locale_branch_17,0
 k3,oracle,1,4.0,261,6,locale_branch_9,locale_branch_10,0,0.0,locale_branch_10,0,1,0,locale_branch_17,0
-k3,replicate,1,0.25,357,0,locale_branch_9,,0,,,0,0,0,locale_branch_9,1
 k3,replicate,1,0.5,357,0,locale_branch_9,,0,,,0,0,0,locale_branch_9,1
 k3,replicate,1,0.75,353,0,locale_branch_9,,0,,,0,0,0,locale_branch_9,1
 k3,replicate,1,1.0,348,0,locale_branch_9,,0,,,0,0,0,locale_branch_9,1
@@ -119,7 +110,6 @@ k3,top1,1,2.0,301,6,locale_branch_9,locale_branch_9,0,0.0,,0,0,0,locale_branch_9
 k3,top1,1,2.5,291,6,locale_branch_9,locale_branch_9,0,0.0,,0,0,0,locale_branch_17,0
 k3,top1,1,3.0,281,6,locale_branch_9,locale_branch_9,0,0.0,,0,0,0,locale_branch_17,0
 k3,top1,1,4.0,261,6,locale_branch_9,locale_branch_9,0,0.0,,0,0,0,locale_branch_17,0
-k4,cv,1,0.25,383,6,locale_branch_3,locale_branch_3,0,0.0,,0,0,0,locale_branch_3,1
 k4,cv,1,0.5,383,6,locale_branch_3,locale_branch_3,0,0.0,,0,0,0,locale_branch_3,1
 k4,cv,1,0.75,378,6,locale_branch_3,locale_branch_3,0,0.0,,0,0,0,locale_branch_3,1
 k4,cv,1,1.0,373,6,locale_branch_3,locale_branch_3,0,0.0,,0,0,0,locale_branch_3,1
@@ -129,7 +119,6 @@ k4,cv,1,2.0,353,6,locale_branch_3,locale_branch_61,0,0.0,,0,0,0,locale_branch_3,
 k4,cv,1,2.5,343,6,locale_branch_3,locale_branch_61,0,0.0,,0,0,0,locale_branch_61,0
 k4,cv,1,3.0,333,0,locale_branch_3,,0,,,0,0,0,locale_branch_61,0
 k4,cv,1,4.0,313,0,locale_branch_3,,0,,,0,0,0,locale_branch_61,0
-k4,edgewarp,1,0.25,382,6,locale_branch_3,locale_branch_3,0,0.0,,0,0,0,locale_branch_3,1
 k4,edgewarp,1,0.5,382,6,locale_branch_3,locale_branch_3,0,0.0,,0,0,0,locale_branch_3,1
 k4,edgewarp,1,0.75,378,6,locale_branch_3,locale_branch_3,0,0.0,,0,0,0,locale_branch_3,1
 k4,edgewarp,1,1.0,373,6,locale_branch_3,locale_branch_3,0,0.0,,0,0,0,locale_branch_3,1
@@ -139,7 +128,6 @@ k4,edgewarp,1,2.0,353,6,locale_branch_3,locale_branch_61,0,0.0,,0,0,0,locale_bra
 k4,edgewarp,1,2.5,343,6,locale_branch_3,locale_branch_61,0,0.0,,0,0,0,locale_branch_61,0
 k4,edgewarp,1,3.0,333,0,locale_branch_3,,0,,,0,0,0,locale_branch_61,0
 k4,edgewarp,1,4.0,313,0,locale_branch_3,,0,,,0,0,0,locale_branch_61,0
-k4,khonsu,1,0.25,383,6,locale_branch_3,locale_branch_3,1,0.881,locale_branch_3,1,0,1,locale_branch_3,1
 k4,khonsu,1,0.5,383,6,locale_branch_3,locale_branch_3,1,0.881,locale_branch_3,1,0,1,locale_branch_3,1
 k4,khonsu,1,0.75,378,6,locale_branch_3,locale_branch_3,0,0.0,,0,0,0,locale_branch_3,1
 k4,khonsu,1,1.0,373,6,locale_branch_3,locale_branch_3,0,0.0,,0,0,0,locale_branch_3,1
@@ -149,7 +137,6 @@ k4,khonsu,1,2.0,353,6,locale_branch_3,locale_branch_61,0,0.0,locale_branch_61,0,
 k4,khonsu,1,2.5,343,6,locale_branch_3,locale_branch_3,0,0.0,,0,0,0,locale_branch_61,0
 k4,khonsu,1,3.0,333,6,locale_branch_3,locale_branch_3,0,0.0,,0,0,0,locale_branch_61,0
 k4,khonsu,1,4.0,313,6,locale_branch_3,locale_branch_3,0,0.0,,0,0,0,locale_branch_61,0
-k4,oracle,1,0.25,383,6,locale_branch_3,locale_branch_3,0,0.0,,0,0,0,locale_branch_3,1
 k4,oracle,1,0.5,383,6,locale_branch_3,locale_branch_3,0,0.0,,0,0,0,locale_branch_3,1
 k4,oracle,1,0.75,378,6,locale_branch_3,locale_branch_3,0,0.0,,0,0,0,locale_branch_3,1
 k4,oracle,1,1.0,373,6,locale_branch_3,locale_branch_3,0,0.0,,0,0,0,locale_branch_3,1
@@ -159,7 +146,6 @@ k4,oracle,1,2.0,353,6,locale_branch_3,locale_branch_3,0,0.0,,0,0,0,locale_branch
 k4,oracle,1,2.5,343,6,locale_branch_3,locale_branch_3,0,0.0,,0,0,0,locale_branch_61,0
 k4,oracle,1,3.0,333,6,locale_branch_3,locale_branch_3,0,0.0,,0,0,0,locale_branch_61,0
 k4,oracle,1,4.0,313,6,locale_branch_3,locale_branch_3,0,0.0,,0,0,0,locale_branch_61,0
-k4,replicate,1,0.25,383,6,locale_branch_3,locale_branch_3,1,0.881,locale_branch_3,1,0,1,locale_branch_3,1
 k4,replicate,1,0.5,383,6,locale_branch_3,locale_branch_3,1,0.881,locale_branch_3,1,0,1,locale_branch_3,1
 k4,replicate,1,0.75,378,6,locale_branch_3,locale_branch_3,0,0.0,,0,0,0,locale_branch_3,1
 k4,replicate,1,1.0,373,6,locale_branch_3,locale_branch_3,0,0.0,,0,0,0,locale_branch_3,1

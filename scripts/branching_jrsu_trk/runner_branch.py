@@ -550,6 +550,13 @@ def run_scenario(opt, scenario_params):
                 nxy = (nloc.x, nloc.y)
 
                 if nid in npc_handoff_done:
+                    # true position after the handoff as well, so that landers have
+                    # it up to the crossing (the rows below stop at the handoff)
+                    if step % 5 == 0:
+                        _nv_h = actor.get_velocity()
+                        logger.info("[NPCROW] tick=%d npc=%d x=%.2f y=%.2f v=%.2f src=%s",
+                                    step, nid, nxy[0], nxy[1],
+                                    (_nv_h.x ** 2 + _nv_h.y ** 2) ** 0.5, 'handed_off')
                     # advance-warning bookkeeping vs the destination RSU
                     if nid not in npc_rsu_detect_tick:
                         htick, _src_h, _dsts_h = npc_handoff_done[nid]

@@ -1,5 +1,4 @@
 site,arm,seed,lead_s,tick,n_modes,taken,mtr_argmax,mtr_argmax_correct,p_taken,mtr_theta_dst,mtr_theta_correct,mtr_theta_wrong,top_mode_correct,cv_branch,cv_correct
-k2,cv,1,0.25,214,6,locale_branch_5,locale_branch_5,1,0.143,,0,0,0,locale_branch_5,1
 k2,cv,1,0.5,214,6,locale_branch_5,locale_branch_5,1,0.143,,0,0,0,locale_branch_5,1
 k2,cv,1,0.75,210,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,cv,1,1.0,205,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
@@ -9,7 +8,6 @@ k2,cv,1,2.0,185,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,cv,1,2.5,175,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
 k2,cv,1,3.0,165,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
 k2,cv,1,4.0,145,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
-k2,cv,10,0.25,248,6,locale_branch_6,locale_branch_6,1,0.857,locale_branch_6,1,0,1,locale_branch_6,1
 k2,cv,10,0.5,246,6,locale_branch_6,locale_branch_6,1,0.857,locale_branch_6,1,0,1,locale_branch_6,1
 k2,cv,10,0.75,241,6,locale_branch_6,locale_branch_6,1,0.662,locale_branch_6,1,0,1,locale_branch_6,1
 k2,cv,10,1.0,236,6,locale_branch_6,locale_branch_6,1,0.66,locale_branch_6,1,0,1,locale_branch_6,1
@@ -29,7 +27,6 @@ k2,cv,2,2.0,217,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,cv,2,2.5,207,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,cv,2,3.0,197,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,cv,2,4.0,177,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
-k2,cv,3,0.25,216,6,locale_branch_5,locale_branch_5,1,0.143,,0,0,0,locale_branch_5,1
 k2,cv,3,0.5,216,6,locale_branch_5,locale_branch_5,1,0.143,,0,0,0,locale_branch_5,1
 k2,cv,3,0.75,211,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,cv,3,1.0,206,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
@@ -49,7 +46,6 @@ k2,cv,4,2.0,202,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,cv,4,2.5,192,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,cv,4,3.0,182,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,cv,4,4.0,162,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
-k2,cv,5,0.25,224,6,locale_branch_5,locale_branch_5,1,0.144,,0,0,0,locale_branch_5,1
 k2,cv,5,0.5,224,6,locale_branch_5,locale_branch_5,1,0.144,,0,0,0,locale_branch_5,1
 k2,cv,5,0.75,220,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,cv,5,1.0,215,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
@@ -69,7 +65,6 @@ k2,cv,6,2.0,257,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,cv,6,2.5,247,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,cv,6,3.0,237,6,locale_branch_6,locale_branch_6,1,0.118,,0,0,0,locale_branch_6,1
 k2,cv,6,4.0,217,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
-k2,cv,7,0.25,218,6,locale_branch_5,locale_branch_5,1,0.142,,0,0,0,locale_branch_5,1
 k2,cv,7,0.5,218,6,locale_branch_5,locale_branch_5,1,0.142,,0,0,0,locale_branch_5,1
 k2,cv,7,0.75,213,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,cv,7,1.0,208,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
@@ -89,7 +84,6 @@ k2,cv,8,2.0,202,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,cv,8,2.5,192,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,cv,8,3.0,182,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,cv,8,4.0,162,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
-k2,cv,9,0.25,220,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,cv,9,0.5,220,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,cv,9,0.75,216,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,cv,9,1.0,211,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
@@ -99,7 +93,6 @@ k2,cv,9,2.0,191,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,cv,9,2.5,181,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
 k2,cv,9,3.0,171,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
 k2,cv,9,4.0,151,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
-k2,edgewarp,1,0.25,213,6,locale_branch_5,locale_branch_5,1,0.143,,0,0,0,locale_branch_5,1
 k2,edgewarp,1,0.5,213,6,locale_branch_5,locale_branch_5,1,0.143,,0,0,0,locale_branch_5,1
 k2,edgewarp,1,0.75,210,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,edgewarp,1,1.0,205,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
@@ -109,15 +102,11 @@ k2,edgewarp,1,2.0,185,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_bran
 k2,edgewarp,1,2.5,175,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
 k2,edgewarp,1,3.0,165,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
 k2,edgewarp,1,4.0,145,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
-k2,edgewarp,10,1.0,227,6,locale_branch_6,locale_branch_6,1,0.115,,0,0,0,locale_branch_6,1
-k2,edgewarp,10,1.25,227,6,locale_branch_6,locale_branch_6,1,0.115,,0,0,0,locale_branch_6,1
 k2,edgewarp,10,1.5,226,6,locale_branch_6,locale_branch_6,1,0.112,,0,0,0,locale_branch_6,1
 k2,edgewarp,10,2.0,216,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,edgewarp,10,2.5,206,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,edgewarp,10,3.0,196,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,edgewarp,10,4.0,176,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
-k2,edgewarp,2,0.5,238,6,locale_branch_6,locale_branch_6,1,0.11,,0,0,0,locale_branch_6,1
-k2,edgewarp,2,0.75,238,6,locale_branch_6,locale_branch_6,1,0.11,,0,0,0,locale_branch_6,1
 k2,edgewarp,2,1.0,237,6,locale_branch_6,locale_branch_6,1,0.11,,0,0,0,locale_branch_6,1
 k2,edgewarp,2,1.25,232,6,locale_branch_6,locale_branch_6,1,0.116,,0,0,0,locale_branch_6,1
 k2,edgewarp,2,1.5,227,6,locale_branch_6,locale_branch_6,1,0.112,,0,0,0,locale_branch_6,1
@@ -125,7 +114,6 @@ k2,edgewarp,2,2.0,217,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_bran
 k2,edgewarp,2,2.5,207,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,edgewarp,2,3.0,197,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,edgewarp,2,4.0,177,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
-k2,edgewarp,3,0.25,216,6,locale_branch_5,locale_branch_5,1,0.143,,0,0,0,locale_branch_5,1
 k2,edgewarp,3,0.5,216,6,locale_branch_5,locale_branch_5,1,0.143,,0,0,0,locale_branch_5,1
 k2,edgewarp,3,0.75,211,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,edgewarp,3,1.0,206,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
@@ -135,7 +123,6 @@ k2,edgewarp,3,2.0,186,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_bran
 k2,edgewarp,3,2.5,176,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
 k2,edgewarp,3,3.0,166,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
 k2,edgewarp,3,4.0,146,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
-k2,edgewarp,4,0.5,225,6,locale_branch_6,locale_branch_6,1,0.118,,0,0,0,locale_branch_6,1
 k2,edgewarp,4,0.75,225,6,locale_branch_6,locale_branch_6,1,0.118,,0,0,0,locale_branch_6,1
 k2,edgewarp,4,1.0,222,6,locale_branch_6,locale_branch_6,1,0.112,,0,0,0,locale_branch_6,1
 k2,edgewarp,4,1.25,217,6,locale_branch_6,locale_branch_6,1,0.115,,0,0,0,locale_branch_6,1
@@ -144,7 +131,6 @@ k2,edgewarp,4,2.0,202,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_bran
 k2,edgewarp,4,2.5,192,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,edgewarp,4,3.0,182,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,edgewarp,4,4.0,162,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
-k2,edgewarp,5,0.25,224,6,locale_branch_5,locale_branch_5,1,0.144,,0,0,0,locale_branch_5,1
 k2,edgewarp,5,0.5,224,6,locale_branch_5,locale_branch_5,1,0.144,,0,0,0,locale_branch_5,1
 k2,edgewarp,5,0.75,220,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,edgewarp,5,1.0,215,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
@@ -154,10 +140,8 @@ k2,edgewarp,5,2.0,195,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_bran
 k2,edgewarp,5,2.5,185,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
 k2,edgewarp,5,3.0,175,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
 k2,edgewarp,5,4.0,155,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
-k2,edgewarp,6,2.5,237,6,locale_branch_6,locale_branch_6,1,0.118,,0,0,0,locale_branch_6,1
 k2,edgewarp,6,3.0,237,6,locale_branch_6,locale_branch_6,1,0.118,,0,0,0,locale_branch_6,1
 k2,edgewarp,6,4.0,217,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
-k2,edgewarp,7,0.25,217,6,locale_branch_5,locale_branch_5,1,0.143,,0,0,0,locale_branch_5,1
 k2,edgewarp,7,0.5,217,6,locale_branch_5,locale_branch_5,1,0.143,,0,0,0,locale_branch_5,1
 k2,edgewarp,7,0.75,213,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,edgewarp,7,1.0,208,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
@@ -167,8 +151,6 @@ k2,edgewarp,7,2.0,188,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_bran
 k2,edgewarp,7,2.5,178,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
 k2,edgewarp,7,3.0,168,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
 k2,edgewarp,7,4.0,148,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
-k2,edgewarp,8,0.5,224,6,locale_branch_6,locale_branch_6,1,0.113,,0,0,0,locale_branch_6,1
-k2,edgewarp,8,0.75,224,6,locale_branch_6,locale_branch_6,1,0.113,,0,0,0,locale_branch_6,1
 k2,edgewarp,8,1.0,222,6,locale_branch_6,locale_branch_6,1,0.113,,0,0,0,locale_branch_6,1
 k2,edgewarp,8,1.25,217,6,locale_branch_6,locale_branch_6,1,0.119,,0,0,0,locale_branch_6,1
 k2,edgewarp,8,1.5,212,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
@@ -176,7 +158,6 @@ k2,edgewarp,8,2.0,202,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_bran
 k2,edgewarp,8,2.5,192,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,edgewarp,8,3.0,182,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,edgewarp,8,4.0,162,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
-k2,edgewarp,9,0.25,220,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,edgewarp,9,0.5,220,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,edgewarp,9,0.75,216,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,edgewarp,9,1.0,211,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
@@ -196,7 +177,6 @@ k2,khonsu,1,2.0,185,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch
 k2,khonsu,1,2.5,175,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
 k2,khonsu,1,3.0,165,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
 k2,khonsu,1,4.0,145,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
-k2,khonsu,10,0.25,248,6,locale_branch_6,locale_branch_6,1,0.857,locale_branch_6,1,0,1,locale_branch_6,1
 k2,khonsu,10,0.5,246,6,locale_branch_6,locale_branch_6,1,0.857,locale_branch_6,1,0,1,locale_branch_6,1
 k2,khonsu,10,0.75,241,6,locale_branch_6,locale_branch_6,1,0.662,locale_branch_6,1,0,1,locale_branch_6,1
 k2,khonsu,10,1.0,236,6,locale_branch_6,locale_branch_6,1,0.66,locale_branch_6,1,0,1,locale_branch_6,1
@@ -286,7 +266,6 @@ k2,khonsu,9,2.0,191,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch
 k2,khonsu,9,2.5,181,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
 k2,khonsu,9,3.0,171,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
 k2,khonsu,9,4.0,151,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
-k2,oracle,1,0.25,214,6,locale_branch_5,locale_branch_5,1,0.144,,0,0,0,locale_branch_5,1
 k2,oracle,1,0.5,214,6,locale_branch_5,locale_branch_5,1,0.144,,0,0,0,locale_branch_5,1
 k2,oracle,1,0.75,210,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,oracle,1,1.0,205,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
@@ -296,7 +275,6 @@ k2,oracle,1,2.0,185,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch
 k2,oracle,1,2.5,175,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
 k2,oracle,1,3.0,165,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
 k2,oracle,1,4.0,145,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
-k2,oracle,10,0.25,248,6,locale_branch_6,locale_branch_6,1,0.857,locale_branch_6,1,0,1,locale_branch_6,1
 k2,oracle,10,0.5,246,6,locale_branch_6,locale_branch_6,1,0.857,locale_branch_6,1,0,1,locale_branch_6,1
 k2,oracle,10,0.75,241,6,locale_branch_6,locale_branch_6,1,0.662,locale_branch_6,1,0,1,locale_branch_6,1
 k2,oracle,10,1.0,236,6,locale_branch_6,locale_branch_6,1,0.66,locale_branch_6,1,0,1,locale_branch_6,1
@@ -316,7 +294,6 @@ k2,oracle,2,2.0,217,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch
 k2,oracle,2,2.5,207,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,oracle,2,3.0,197,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,oracle,2,4.0,177,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
-k2,oracle,3,0.25,216,6,locale_branch_5,locale_branch_5,1,0.143,,0,0,0,locale_branch_5,1
 k2,oracle,3,0.5,216,6,locale_branch_5,locale_branch_5,1,0.143,,0,0,0,locale_branch_5,1
 k2,oracle,3,0.75,211,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,oracle,3,1.0,206,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
@@ -336,7 +313,6 @@ k2,oracle,4,2.0,202,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch
 k2,oracle,4,2.5,192,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,oracle,4,3.0,182,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,oracle,4,4.0,162,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
-k2,oracle,5,0.25,224,6,locale_branch_5,locale_branch_5,1,0.144,,0,0,0,locale_branch_5,1
 k2,oracle,5,0.5,224,6,locale_branch_5,locale_branch_5,1,0.144,,0,0,0,locale_branch_5,1
 k2,oracle,5,0.75,220,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,oracle,5,1.0,215,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
@@ -356,7 +332,6 @@ k2,oracle,6,2.0,257,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch
 k2,oracle,6,2.5,247,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,oracle,6,3.0,237,6,locale_branch_6,locale_branch_6,1,0.118,,0,0,0,locale_branch_6,1
 k2,oracle,6,4.0,217,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
-k2,oracle,7,0.25,218,6,locale_branch_5,locale_branch_5,1,0.142,,0,0,0,locale_branch_5,1
 k2,oracle,7,0.5,218,6,locale_branch_5,locale_branch_5,1,0.142,,0,0,0,locale_branch_5,1
 k2,oracle,7,0.75,213,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,oracle,7,1.0,208,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
@@ -376,7 +351,6 @@ k2,oracle,8,2.0,202,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch
 k2,oracle,8,2.5,192,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,oracle,8,3.0,182,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,oracle,8,4.0,162,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
-k2,oracle,9,0.25,220,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,oracle,9,0.5,220,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,oracle,9,0.75,216,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,oracle,9,1.0,211,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
@@ -386,7 +360,6 @@ k2,oracle,9,2.0,191,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch
 k2,oracle,9,2.5,181,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
 k2,oracle,9,3.0,171,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
 k2,oracle,9,4.0,151,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
-k2,replicate,1,0.25,214,6,locale_branch_5,locale_branch_5,1,0.143,,0,0,0,locale_branch_5,1
 k2,replicate,1,0.5,214,6,locale_branch_5,locale_branch_5,1,0.143,,0,0,0,locale_branch_5,1
 k2,replicate,1,0.75,210,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,replicate,1,1.0,205,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
@@ -396,7 +369,6 @@ k2,replicate,1,2.0,185,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_bra
 k2,replicate,1,2.5,175,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
 k2,replicate,1,3.0,165,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
 k2,replicate,1,4.0,145,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
-k2,replicate,10,0.25,248,6,locale_branch_6,locale_branch_6,1,0.857,locale_branch_6,1,0,1,locale_branch_6,1
 k2,replicate,10,0.5,246,6,locale_branch_6,locale_branch_6,1,0.857,locale_branch_6,1,0,1,locale_branch_6,1
 k2,replicate,10,0.75,241,6,locale_branch_6,locale_branch_6,1,0.662,locale_branch_6,1,0,1,locale_branch_6,1
 k2,replicate,10,1.0,236,6,locale_branch_6,locale_branch_6,1,0.66,locale_branch_6,1,0,1,locale_branch_6,1
@@ -416,7 +388,6 @@ k2,replicate,2,2.0,217,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_bra
 k2,replicate,2,2.5,207,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,replicate,2,3.0,197,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,replicate,2,4.0,177,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
-k2,replicate,3,0.25,216,6,locale_branch_5,locale_branch_5,1,0.143,,0,0,0,locale_branch_5,1
 k2,replicate,3,0.5,216,6,locale_branch_5,locale_branch_5,1,0.143,,0,0,0,locale_branch_5,1
 k2,replicate,3,0.75,211,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,replicate,3,1.0,206,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
@@ -436,7 +407,6 @@ k2,replicate,4,2.0,202,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_bra
 k2,replicate,4,2.5,192,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,replicate,4,3.0,182,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,replicate,4,4.0,162,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
-k2,replicate,5,0.25,224,6,locale_branch_5,locale_branch_5,1,0.144,,0,0,0,locale_branch_5,1
 k2,replicate,5,0.5,224,6,locale_branch_5,locale_branch_5,1,0.144,,0,0,0,locale_branch_5,1
 k2,replicate,5,0.75,220,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,replicate,5,1.0,215,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
@@ -456,7 +426,6 @@ k2,replicate,6,2.0,257,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_bra
 k2,replicate,6,2.5,247,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,replicate,6,3.0,237,6,locale_branch_6,locale_branch_6,1,0.118,,0,0,0,locale_branch_6,1
 k2,replicate,6,4.0,217,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
-k2,replicate,7,0.25,218,6,locale_branch_5,locale_branch_5,1,0.142,,0,0,0,locale_branch_5,1
 k2,replicate,7,0.5,218,6,locale_branch_5,locale_branch_5,1,0.142,,0,0,0,locale_branch_5,1
 k2,replicate,7,0.75,213,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,replicate,7,1.0,208,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
@@ -476,7 +445,6 @@ k2,replicate,8,2.0,202,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_bra
 k2,replicate,8,2.5,192,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,replicate,8,3.0,182,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
 k2,replicate,8,4.0,162,6,locale_branch_6,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,1
-k2,replicate,9,0.25,220,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,replicate,9,0.5,220,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,replicate,9,0.75,216,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
 k2,replicate,9,1.0,211,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5,1
@@ -496,7 +464,6 @@ k2,top1,1,2.0,185,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_5
 k2,top1,1,2.5,175,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
 k2,top1,1,3.0,165,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
 k2,top1,1,4.0,145,6,locale_branch_5,locale_branch_5,0,0.0,,0,0,0,locale_branch_6,0
-k2,top1,10,0.25,248,6,locale_branch_6,locale_branch_6,1,0.859,locale_branch_6,1,0,1,locale_branch_6,1
 k2,top1,10,0.5,246,6,locale_branch_6,locale_branch_6,1,0.859,locale_branch_6,1,0,1,locale_branch_6,1
 k2,top1,10,0.75,241,6,locale_branch_6,locale_branch_6,1,0.666,locale_branch_6,1,0,1,locale_branch_6,1
 k2,top1,10,1.0,236,6,locale_branch_6,locale_branch_6,1,0.667,locale_branch_6,1,0,1,locale_branch_6,1
