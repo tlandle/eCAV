@@ -14005,3 +14005,45 @@ From 1.00 s the threshold-rule row agrees with the control block 2q within one s
 **Runner.** `MIRROR_PERIOD_S` resends the record only until the crossing, and after the final update at the crossing no arm sends the source's observations to the destination. The lightweight alternative of the assessments in which the source keeps serving or replicating the track while it still observes the actor (source retention, incremental replication) has no arm in the junction runner. The reach measured above, 2.5 to 3.4 s past the mouth at this exit, is the sensing-reach assumption of that alternative.
 
 **Files.** `scripts/branching/junction_dst_detections.py`; data `docs/kb/data/khonsu_resub_2026_12/junction_{a10_2r,cetus_2m,atlas_2q,atlas_2u}_dst_detections.csv`. No existing code file changed. No paper edit.
+
+### Block 157, Khonsu (2026-12-21 22:55): two control repeats at k3 branch_9 landed (48 runs); over three control blocks no arm effect on the collision outcome at that exit; source-retention variant written
+
+**Blocks landed.** atlas, own-locale control (variant `branching_jgtloc`, overlays as branch_2q), site k3, seeds 1 4 7 10 (exit locale_branch_9), six arms, 5 m/s with the re-timed start and the entry gate. branch_2y ran 19:03 to 20:54 EST, branch_2z 20:54 to 22:48 EST. 24 of 24 runs with rows in each, no failed run. With the 24 runs of the same cell in branch_2q this exit has three control runs per arm and seed (72 runs).
+
+- Readiness: 24 of 24 ready in each repeat, lead 0.90 s (edgewarp 0.95 s). First destination track 17 to 18 ticks before the crossing, first use 3 to 5 ticks after the crossing (median 5 in 2y, 4 in 2z), as in 2q.
+- Destination by lead, 4 samples per lead in each repeat: threshold rule correct 4, 4, 0, 0, 0, 0, 0 at 1.00, 1.25, 1.50, 2.00, 2.50, 3.00, 4.00 s and never wrong; highest summed probability correct 4, 4, 4, 4, 0, 0, 0; constant velocity 4, 4, 4, 4, 0, 0, 0. Equal in both repeats.
+- Acceleration fit at import: 56 imports per repeat, beyond the 1.0 m/s2 floor in 5 (2y) and 4 (2z), all negative; at the crossing tick 1 of 24 and 0 of 24.
+
+**Collision outcome at k3 branch_9 over the three control blocks (72 runs).**
+
+| arm | 2q (of 4) | 2y (of 4) | 2z (of 4) | total (of 12) |
+|---|---|---|---|---|
+| khonsu | 4 | 0 | 2 | 6 |
+| oracle | 1 | 0 | 2 | 3 |
+| cv | 2 | 1 | 1 | 4 |
+| top1 | 3 | 1 | 1 | 5 |
+| edgewarp | 2 | 0 | 2 | 4 |
+| replicate | 0 | 2 | 4 | 6 |
+| all | 12 | 4 | 12 | 28 of 72 |
+
+- Per arm and seed cell (24 cells, 3 repeats each): 1 cell collides in none of its repeats, 18 in one, 5 in two, none in all three. No cell has a repeatable outcome in the colliding direction.
+- Arm effect: permutation of the arm labels within block and seed, 20,000 draws: range of the arm totals 3, p = 0.89; chi-square 2.57, p = 0.80. Block effect (12, 4, 12), permutation of the block labels within arm and seed: p = 0.13.
+- By seed: 6, 5, 8, 9 of 18 for seeds 1, 4, 7, 10.
+
+**What separates colliding runs.** Same reading as block 155 for the 28 runs then available, now on 72.
+
+- Lateral offset of the CAV after its overtake commit: 1.7 m or more in 27 of the 28 colliding runs and in none of the 37 committing runs without a collision (those: 0.2 to 1.6 m). The exception collides with 1.5 m (oracle, seed 7, 2z, tick 363). 7 runs never commit and none of them collides.
+- The CAV commits 20 to 68 ticks after the crossing (median 53, 65 runs) and 15 or more ticks after its first use of the destination's forecast in every run. The first trajectory-conflict warning comes 24 to 88 ticks after the crossing (median 78, 72 runs), before the commit in 2 runs. The collision is 141 to 163 ticks after the crossing (median 152.5): the CAV has braked partly in the actor's lane (speed at its last sample before the collision 0.0 m/s in 16 of the 28 colliding runs, at most 4.1 m/s, x = 145.7 to 150.6) and the actor, which does not react, reaches it.
+- Median commit tick relative to the crossing: 53, 54 and 51.5 in 2q, 2y and 2z. Runs that never commit: 1, 4, 2.
+
+**Where the repeats of one cell diverge.** Scratch script over the `[EGO-DBG]` rows (every 5 ticks) of the three repeats of each cell: the first sampled tick at which the CAV's x differs by more than 0.05 m or its speed by more than 0.05 m/s is tick 15 in 20 cells, tick 20 in 3 and tick 25 in 1. Tick 15 is the first sample in which the CAV moves. The CAV then creeps behind its blocker at 0 to 2.8 m/s with a different speed trace in every repeat. The crossing is at tick 192 or 200 and the first record is sent at tick 173 or later, so the variation between repeats starts 8.5 s before the crossing and before any handoff. Its source in the CAV's control loop was not examined.
+
+**Reading.** At this exit, in the control configuration, every arm has the forecast in use 0.15 to 0.25 s after the crossing and the CAV commits its overtake 1.0 to 3.4 s after the crossing. The outcome is decided by how far the CAV has moved into the actor's lane when it brakes. That offset follows the CAV's own run-to-run variation. The exit therefore cannot separate the arms by collision outcome with the present timing of the encounter. Whether the sites are re-timed so that the commit falls in the first second after the crossing stays Tyler's decision (open item b).
+
+**First cold run (control gate branch_3b, started 22:49 EST, 12 runs).** k2 seed 1: `[FIREROW]` at tick 175 with `prepared=none`, crossing tick 193, first destination track tick 197 (the destination's own detection), first use tick 209. That is 16 ticks after the crossing against a median of 4 with a record (block 155). One run only; the gate is still running.
+
+**Source-retention variant (written, not yet run).** New directory `scripts/branching_jrsu_ret`, a copy of `scripts/branching_jrsu_trk` whose `runner_branch.py` has one more option. With `RETAIN_PERIOD_S` > 0, every P seconds after the update at the crossing the source sends its current record of the actor to the destination the actor entered, provided the source's own track (the one nearest the actor within 15 m, the rule of the existing export) was updated by a detection within `RETAIN_MAX_TSU` tracker passes (default 0: in the last pass). The destination's import replaces its track of the same id, so the resend overwrites the coasting import. Each check logs `[RETAINROW] tick= npc= sent= tsu= src_err_m= ...`. With the variable unset the runner behaves as jrsu_trk (default `KIN_SOURCE=gt`, as jrsu). The other ten files of the directory are byte-identical to jrsu_trk. A two-run smoke (k3 seed 10, arms observe and khonsu, `RETAIN_PERIOD_S=0.2`, tag branch_3hs) waits on the atlas lock behind the cold gate. This is the source-retention and incremental-replication alternative of the assessments. It rests on the source's sensor reaching past the crossing (2.5 to 3.4 s at k3 branch_9, block 156); whether that assumption is admissible in the paper is Tyler's decision.
+
+**State at 22:55 EST.** atlas: cold gate branch_3b running (second run), then the retention smoke, the observe repeats branch_3c and 3d, and the 8 m/s control branch_2s. cetus branch_3a 70 of 210 run logs at 22:48. A10 branch_2t running, branch_3g waiting, VM edge-server running, watcher pid 3572309 with hard limit 17:36 EST Dec 22.
+
+**Files.** New: `scripts/branching_jrsu_ret/` (not committed until the smoke has passed). Data: `docs/kb/data/khonsu_resub_2026_12/junction_atlas_{2y,2z}_{runs,leads,collisions,accel_fit,source_track,source_track_leads}.csv`; 48 rows appended to `junction_k3_branch9_overtake.csv` (now 100 runs) and to `junction_first_use_by_class.csv` (now 654 runs). No existing code file changed. No paper edit.
