@@ -1,0 +1,13 @@
+dir,site,arm,seed,taken,ready,lead_s,crossing_tick,last_tick,collision_warnings,warnings_before_crossing,first_collision_tick,first_minus_crossing_ticks,partner_carla_id,partner_model,partner_speed,partner_is_actor,cav_locale,cav_in_taken_branch,actor_collision_tick,attributed_by,class
+branch_3m_k2,k2,observe,1,locale_branch_5,no,0.000,193,360,0,0,,,,,,,,,,,none
+branch_3m_k2,k2,observe,2,locale_branch_6,no,0.000,226,1099,1394,0,300,74,-1,,8.9,0,locale_branch_6,1,,planner_conflict_line,other_after_crossing
+branch_3m_k2,k2,observe,3,locale_branch_5,no,0.000,193,362,0,0,,,,,,,,,,,none
+branch_3m_k2,k2,observe,4,locale_branch_6,no,0.000,210,1099,814,0,282,72,199,model3,nan,1,locale_branch_6,1,282,close_obstacle_line,road_user_first
+branch_3m_k3,k3,observe,1,locale_branch_9,no,0.000,192,360,0,0,,,,,,,,,,,none
+branch_3m_k3,k3,observe,2,locale_branch_10,no,0.000,191,312,0,0,,,,,,,,,,,none
+branch_3m_k3,k3,observe,3,locale_branch_17,no,0.000,195,527,262,0,302,107,,,,,,,,,unattributed
+branch_3m_k3,k3,observe,4,locale_branch_9,no,0.000,192,360,0,0,,,,,,,,,,,none
+branch_3m_k4,k4,observe,1,locale_branch_3,no,0.000,229,396,151,0,232,3,,,,,,,318,,other_first_then_road_user
+branch_3m_k4,k4,observe,2,locale_branch_4,no,0.000,264,431,243,19,232,-32,,,,,,,,,unattributed
+branch_3m_k4,k4,observe,3,locale_branch_44,no,0.000,226,1099,2605,17,203,-23,,,,,,,,,unattributed
+branch_3m_k4,k4,observe,4,locale_branch_61,no,0.000,259,312,90,37,218,-41,,,,,,,,,unattributed

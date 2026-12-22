@@ -5,9 +5,12 @@ While an imported track has no observation of the destination's own, the trackle
 record's velocity (and acceleration, when one is applied) and logs one [COASTROW] per tracker frame
 (steps=N counts the frames since the record's last observed frame; proj is the projection). The first
 observation that the destination's tracker associates with the track ends the coast (the tracklet
-drops the imported velocity), so the coast rows stop. They also stop when the tracker removes the
-track unobserved. The two cases are told apart with the run's track table: after the coast, the
-destination edge still holds a track with the imported track id (updated) or it does not (dropped).
+drops the imported velocity). A coast row carries no edge id, and copies of the record at other exits
+coast under the same track id, so the coast of the destination's copy is read from the run's track
+table: on the destination edge the position of the imported id equals the projection of a coast row
+while the copy coasts. The first position that no coast row gives is an observation (updated). The id
+leaving the destination before that is a drop (dropped; dst_other_id_after=1 when the destination then
+follows the actor under another id). The table ending first is run_end.
 
 Sources, written by every junction run:
   run log   [READYROW], "Registered locale X (edge_host=E)", [CAMIGRATED] + [OBSTACLE_HANDOFF] of the
@@ -17,10 +20,11 @@ Sources, written by every junction run:
   frames    migration_<stamp>/migration_frames_<mode>.csv (tick, edge_id, track_present, track_id,
             gt_x, gt_y: the actor's true position at every tick)
 
-Per run: last import (tick, fit, applied acceleration), coast rows and last steps value of the coast
-that follows it, tick and elapsed time at the end of the coast, distance between the last projection
-and the actor there, outcome (updated / dropped / run_end / no_coast / no_track_id), and the largest distance
-between projection and actor during the coast. Also the velocity the coast starts from (rec_vx, rec_vy:
+Per run: last import (tick, fit, applied acceleration), table ticks on which the destination's copy
+coasts and the steps value of the last matched coast row, tick at the end of the coast and time from
+the last import to it, distance between the last coasting position and the actor, outcome (updated /
+dropped / run_end / no_coast / no_track_id / no_table), and the largest distance between coasting
+position and actor. Also the velocity the coast starts from (rec_vx, rec_vy:
 first coast row after the last import) and the actor's velocity over the 0.5 s centred on that import
 (true_vx, true_vy), their vector difference (vel_err_mps) and the angle between them.
 The imported copy keeps the source's track id: it is taken from [CAMIGRATED] track=, and without that
@@ -110,6 +114,13 @@ for d in args:
         frows = [r for r in csv.DictReader(open(fr[0])) if r['carla_id'] == str(actor)] if fr else []
         gt = {int(r['tick']): (float(r['gt_x']), float(r['gt_y'])) for r in frows if r.get('gt_x') not in (None, '')}
         gtt = sorted(gt)
+        # the true position is zeroed once the actor is destroyed at its route end: the truth ends at the
+        # first step of more than 2 m between two ticks
+        for _i in range(1, len(gtt)):
+            if math.hypot(gt[gtt[_i]][0] - gt[gtt[_i - 1]][0], gt[gtt[_i]][1] - gt[gtt[_i - 1]][1]) > 2.0 * (gtt[_i] - gtt[_i - 1]):
+                for _t in gtt[_i:]: del gt[_t]
+                gtt = gtt[:_i]
+                break
         if frows and dst_e:
             # the destination tracked the actor from its own detections in the 10 ticks before the first import
             t0i = mine[0]['tick']
@@ -129,13 +140,8 @@ for d in args:
             row['outcome'] = 'no_track_id'; rows.append(row); continue
         if li['fit']:
             row.update(est_a=li['fit'][1], n_fit=li['fit'][2], applied_a=li['fit'][3])
-        seq = [c for c in seq if c[1] == tid]
-        # one coast: steps rise by one per row; a restart of the counter belongs to another holder of the id
-        run = []
-        for c in seq:
-            if run and c[3] != run[-1][3] + 1:
-                break
-            run.append(c)
+        seq_all = [c for c in coast[mine[0]['n_coast_before']:] if c[1] == tid]   # every coast row of the id since the first import
+        seq = [c for c in seq if c[1] == tid]                                     # those after the last import
         ticks = [t for t, c, _, _ in npc if c == actor]
         pos = {t: (x, y) for t, c, x, y in npc if c == actor}
 
@@ -153,45 +159,83 @@ for d in args:
             w = (t - t0) / float(t1 - t0)
             return (pos[t0][0] + w * (pos[t1][0] - pos[t0][0]), pos[t0][1] + w * (pos[t1][1] - pos[t0][1]))
 
-        if not run:
-            row['outcome'] = 'no_coast'; rows.append(row); continue
-        # velocity the coast starts from (first row after the last import) against the actor's velocity over
-        # the 10 ticks (0.5 s) centred on the import tick
+        # Destination-specific coast, from the track table. A coast row carries no edge id, and the copies of the
+        # record at other exits (replicate arm, a copy prepared at a wrong exit) coast under the same track id.
+        # On the destination edge the table position of the imported id is: the source's position of the same
+        # tick right after an import (initial), the projection of a coast row while the copy coasts, and any
+        # other position once the destination's tracker has updated the track with a detection of its own.
+        def near(x, y):
+            for c in seq_all:
+                if abs(c[4] - x) <= 0.011 and abs(c[5] - y) <= 0.011:
+                    return c
+            return None
+        srcpos = {int(r['tick']): (float(r['track_x']), float(r['track_y'])) for r in frows
+                  if r['edge_id'] == li['src'] and r['track_present'] == '1' and r['track_x'] not in ('', None)}
+        dtab = sorted((int(r['tick']), r) for r in frows if r['edge_id'] == dst_e and int(r['tick']) >= li['tick'])
+        if not dtab or not seq_all:
+            # no table for the run, or no coast row at all (a one-frame record carries no velocity)
+            row['outcome'] = 'no_table' if not dtab else 'no_coast'; rows.append(row); continue
+        # The table lists, per edge, the track that carries the actor's id if the tracker's active pool holds one,
+        # otherwise the nearest active track within 6 m of the actor (runner, _npc_track_on_edge). So a row of the
+        # destination with another id means: the imported copy is not in the active pool and a track of the
+        # destination's own is near the actor. A copy that left the pool can be re-activated by a later detection,
+        # so the whole table is scanned for the first observed position of the imported id.
+        phase = 'initial'; coasted = []; t_end = None; outcome = None; other = False; first_c = None
+        last_held = None; after_leave = None; init_pos = None
+        for t, r in dtab:
+            if r['track_present'] != '1' or r.get('track_id') != str(tid):
+                if last_held is not None and after_leave is None:
+                    after_leave = 'other' if r['track_present'] == '1' else 'absent'
+                continue
+            x, y = float(r['track_x']), float(r['track_y'])
+            sp_ = srcpos.get(t)
+            c = near(x, y)
+            if c is not None:
+                phase = 'coast'; coasted.append((t, x, y, c)); last_held = t; after_leave = None
+                if first_c is None: first_c = c
+                continue
+            if phase == 'initial':
+                # state right after the import, before the tracker's first frame on the copy: the source's
+                # position of the import tick, unchanged on the destination until that frame (the frame can
+                # come several ticks later)
+                if init_pos is None and ((sp_ is not None and abs(sp_[0] - x) <= 1e-3 and abs(sp_[1] - y) <= 1e-3)
+                                         or t == li['tick']):
+                    init_pos = (x, y)
+                if init_pos is not None and abs(init_pos[0] - x) <= 1e-3 and abs(init_pos[1] - y) <= 1e-3:
+                    last_held = t
+                    continue
+            t_end = t; outcome = 'updated'
+            break
+        if outcome is None:
+            if last_held is None:
+                last_held = li['tick']
+            t_end = last_held
+            if dtab[-1][0] - last_held < 12:
+                outcome = 'run_end'       # the table ends while the copy is still held
+            else:
+                outcome = 'dropped'; other = (after_leave == 'other')
+        # velocity of the record: the coast row matched first on the destination, otherwise (taken over in the
+        # tracker's first frame) the row with the lowest step count among the first rows after the last import
+        vrow = first_c if first_c is not None else (min(seq[:6], key=lambda c: c[3]) if seq else None)
         pa, pb = true_pos(li['tick'] - 5), true_pos(li['tick'] + 5)
-        if pa and pb:
+        if pa and pb and vrow is not None:
             tvx, tvy = (pb[0] - pa[0]) / 0.5, (pb[1] - pa[1]) / 0.5
-            rvx, rvy = run[0][7], run[0][8]
+            rvx, rvy = vrow[7], vrow[8]
             dh = math.degrees(math.atan2(rvy, rvx) - math.atan2(tvy, tvx))
             row.update(rec_vx=rvx, rec_vy=rvy, true_vx=round(tvx, 2), true_vy=round(tvy, 2),
                        vel_err_mps=round(math.hypot(rvx - tvx, rvy - tvy), 2),
                        heading_err_deg=round(abs((dh + 180) % 360 - 180), 1) if math.hypot(rvx, rvy) > 0.1 and math.hypot(tvx, tvy) > 0.1 else '')
         errs = []
-        for c in run:
-            tp = true_pos(c[0])
-            errs.append(None if tp is None else ((c[4] - tp[0]) ** 2 + (c[5] - tp[1]) ** 2) ** 0.5)
-        end = run[-1]; known = [e for e in errs if e is not None]
-        row.update(coast_rows=len(run), coast_last_steps=end[3], coast_end_tick=end[0], coast_end_after_crossing=end[0] - cr,
-                   coast_elapsed_s=round(end[2] * end[3], 2), proj_err_at_end_m='' if errs[-1] is None else round(errs[-1], 2),
-                   proj_err_max_m=round(max(known), 2) if known else '')
-        # outcome from the track table: does the destination still hold the imported id after the coast
-        held = None
-        if fr and dst_e and tid is not None:
-            held = False; other = False
-            for r in frows:
-                if r['edge_id'] != dst_e: continue
-                t = int(r['tick'])
-                if end[0] + 4 <= t <= end[0] + 12 and r['track_present'] == '1':
-                    if r.get('track_id') == str(tid):
-                        held = True; break
-                    other = True
-            # the destination follows the actor under another track id (its own track) after the imported copy's coast
-            row['dst_other_id_after'] = int(other and not held)
-        if last_tick - end[0] < 12:
-            row['outcome'] = 'run_end'
-        elif held is None:
-            row['outcome'] = 'no_table'
-        else:
-            row['outcome'] = 'updated' if held else 'dropped'
+        for t, x, y, c in coasted:
+            tp = true_pos(t)
+            if tp is not None: errs.append(math.hypot(x - tp[0], y - tp[1]))
+        # coast_rows: table ticks on which the destination's copy coasts (the table has one row per tick, the
+        # tracker one frame per two ticks or more). coast_elapsed_s: from the last import to the first
+        # observation, to the tick the id leaves the destination, or to the end of the table.
+        row.update(coast_rows=len(coasted), coast_last_steps=coasted[-1][3][3] if coasted else '', coast_end_tick=t_end,
+                   coast_end_after_crossing=t_end - cr, coast_elapsed_s=round((t_end - li['tick']) * 0.05, 2),
+                   proj_err_at_end_m=round(errs[-1], 2) if errs else '', proj_err_max_m=round(max(errs), 2) if errs else '',
+                   outcome=outcome, dst_other_id_after=int(other))
         rows.append(row)
 if not rows:
     sys.exit('no runs')
@@ -211,10 +255,10 @@ def line(name, s):
     # within T seconds (taken over), lasts longer than T (not taken over by T), or the run ends first.
     # not classified: an import without coast rows (a one-frame record carries no velocity), and an import whose
     # track id is unknown (no [CAMIGRATED] row and no track table)
-    c = [r for r in s if r['outcome'] not in ('no_coast', 'no_track_id')]
+    c = [r for r in s if r['outcome'] not in ('no_coast', 'no_track_id', 'no_table')]
     def within(T):
         took = sum(1 for r in c if r['outcome'] == 'updated' and r['coast_elapsed_s'] <= T)
-        cens = sum(1 for r in c if r['outcome'] in ('run_end', 'no_table') and r['coast_elapsed_s'] < T)
+        cens = sum(1 for r in c if r['outcome'] == 'run_end' and r['coast_elapsed_s'] < T)
         return took, len(c) - took - cens, cens
     a1, a2 = within(1.0), within(2.0)
     up = [r for r in s if r['outcome'] == 'updated']; late = [r for r in c if r['coast_elapsed_s'] >= 2.0]

@@ -18,6 +18,11 @@ The script asserts that the yaml files differ from the base in those values only
 grows from 3.6 m to Z / tan(40 degrees) (5.1 m at 4.3 m).
 
 Run from the repo root: python scripts/branching/make_jrsu_z_variant.py 4.3 [branching_jrsu_ret]
+
+Optional third argument ONLY: change only the sensors whose name contains it, for example
+`make_jrsu_z_variant.py 4.3 branching_jrsu_los4 approach` raises the three approach sensors
+(rsu_locale_approach) and leaves the branch sensors at their height. Output then
+scripts/<base>_z<ONLY><Z without the dot>, here scripts/branching_jrsu_los4_zapproach43.
 """
 import os
 import shutil
@@ -29,7 +34,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 Z = float(sys.argv[1])
 BASE_NAME = sys.argv[2] if len(sys.argv) > 2 else 'branching_jrsu_ret'
 BASE = os.path.join(os.path.dirname(HERE), BASE_NAME)
-OUT = os.path.join(os.path.dirname(HERE), '%s_z%s' % (BASE_NAME, ('%g' % Z).replace('.', '')))
+ONLY = sys.argv[3] if len(sys.argv) > 3 else ''
+OUT = os.path.join(os.path.dirname(HERE), '%s_z%s%s' % (BASE_NAME, ONLY, ('%g' % Z).replace('.', '')))
 
 
 def main():
@@ -42,7 +48,7 @@ def main():
         a = yaml.safe_load(open(src))
         n = 0
         for i, s in enumerate(lines):
-            if not s.strip().startswith('name: rsu_'):
+            if not s.strip().startswith('name: rsu_') or ONLY not in s:
                 continue
             i_spawn = next(j for j in range(i, i + 4) if lines[j].strip() == 'spawn_position:')
             z = lines[i_spawn + 3]
@@ -55,9 +61,11 @@ def main():
         open(dst, 'w').writelines(lines)
         b = yaml.safe_load(open(dst))
         ea, eb = a['scenario']['edge_list'], b['scenario']['edge_list']
-        assert n == sum(len(e['rsus']) for e in ea), f'{key}: {n} sensors changed'
+        assert n == sum(1 for e in ea for r in e['rsus'] if ONLY in r['name']), f'{key}: {n} sensors changed'
         for x, y in zip(ea, eb):
             for ra, rb in zip(x['rsus'], y['rsus']):
+                if ONLY not in rb['name']:
+                    continue
                 assert rb['spawn_position'][2] == Z, (key, rb['name'])
                 rb['spawn_position'][2] = ra['spawn_position'][2]
         assert a == b, f'{key}: variant differs beyond the sensor heights'

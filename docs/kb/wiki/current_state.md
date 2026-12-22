@@ -14181,15 +14181,15 @@ Takeover of the actor's imported track by a destination observation, runs with a
 
 | block | runs | within 1 s | within 2 s | coast of 2 s or more without one | median largest projection error in those coasts |
 |---|---|---|---|---|---|
-| atlas 2w observe, 10 m placement | 12 | 2 | 2 | 10 | 35.8 m |
-| atlas 3j observe, 4 m placement | 12 | 5 | 5 | 7 | 32.2 m |
-| atlas 2w, three arms | 32 | 4 | 4 | 28 | 36.7 m |
-| A10 2r, 5 m/s, six arms | 164 | 30 | 49 | 115 | 43.2 m |
-| cetus 2m, 8 m/s, six arms | 157 | 34 | 47 | 110 | 39.9 m |
+| atlas 2w observe, 10 m placement | 12 | 2 | 2 | 10 | 22.2 m |
+| atlas 3j observe, 4 m placement | 12 | 5 | 5 | 7 | 21.5 m |
+| atlas 2w, three arms | 32 | 4 | 4 | 28 | 20.7 m |
+| A10 2r, 5 m/s, six arms | 164 | 26 | 28 | 136 | 31.2 m |
+| cetus 2m, 8 m/s, six arms | 157 | 19 | 25 | 129 | 40.4 m |
 
-No run in these blocks ends before 2 s of coasting, so the last two columns are complete. On both 180-run blocks 30 percent of the imported tracks are confirmed by a destination observation within 2 s. Projection error at the takeover: median 1.3 to 1.5 m on atlas, 2.6 m on the A10, 3.6 m on cetus (A10 and cetus figures of this paragraph and of the two table rows corrected in Block 162: the lander had used a frozen true position for these two blocks).
+Corrected in Block 164: the lander of this block followed coast rows, which carry no edge id, and read copies of the record at other exits as the destination's (replicate arm, copies prepared at another exit). The table above and the paragraph below now hold the figures of the destination-specific lander. The per-run table further down keeps the row-based coast lengths and outcomes, and the corrected per-run values are in Block 164. On the two 180-run blocks 17 and 16 percent of the imported tracks are confirmed by a destination observation within 2 s (cetus: in 3 further runs the table ends first). Distance between the copy and the actor at the confirmation: median 1.6 to 2.0 m on atlas, 3.4 m on the A10, 5.1 m on cetus.
 
-By the acceleration applied at the last import (takeover within 2 s over runs with a coast): A10 2r none applied 37 of 93, positive 11 of 57, negative 1 of 14. cetus 2m none 33 of 98, positive 5 of 25, negative 9 of 34. atlas 3j none 3 of 4, positive 2 of 6, negative 0 of 2. By exit on the A10: k4 branch_3 13 of 15, k4 branch_61 8 of 12, k4 branch_4 10 of 18, k2 branch_6 5 of 26, k2 branch_5 5 of 30, k3 branch_9 4 of 23, k3 branch_17 3 of 16, k3 branch_10 1 of 12, k4 branch_44 0 of 12.
+By the acceleration applied at the last import (confirmed within 2 s over runs with a coast): A10 2r none applied 28 of 93, positive 0 of 57, negative 0 of 14. cetus 2m none 24 of 98, positive 0 of 25, negative 1 of 34. atlas 3j none 3 of 4, positive 2 of 6, negative 0 of 2. By exit on the A10: k4 branch_3 13 of 15, k4 branch_61 8 of 12, k4 branch_4 7 of 18, and none at the six other exits (0 of 119).
 
 **Per run, branch_3j (last import; coast rows; outcome).**
 
@@ -14267,7 +14267,7 @@ By the acceleration applied at the last import (takeover within 2 s over runs wi
 - khonsu classes are the same in both blocks: 17 ready, 7 at the crossing, 6 wrong exit. top1: 16 / 11 / 3 against 19 / 7 / 4.
 - Paired by site and seed, 9 of 30 khonsu runs and 12 of 30 top1 runs change class between the blocks, in both directions.
 - Lead of the ready runs: khonsu median 0.55 s (2r 0.65), top1 0.75 s (2r 0.50).
-- Takeover of the imported track: 8 of 50 within 1 s, 13 of 50 within 2 s. All 13 are among the 31 imports without an acceleration applied. With a positive term 0 of 13, with a negative term 0 of 6.
+- Takeover of the imported track (corrected in Block 164): 12 of 50 within 1 s, 13 of 50 within 2 s. All 13 are among the 31 imports without an acceleration applied. With a positive term 0 of 13, with a negative term 0 of 6.
 - The risk budget does not account for the readiness gap of khonsu under real perception.
 
 **Gate without the acceleration term, branch_3l** (atlas, variant `branching_jrsu_los4`, `MIGRATION_ACCEL=0`, observe, seeds 1 to 4, sites k2 k3 k4, lock 03:22:24, end 04:39:09 EST). 12 of 12 runs with `[RUNROW]` and `[READYROW]`, launcher exit 0, no traceback, no `_failed.txt`, no `[CAMIGRATED]` row in any of the 12 logs. Placement, height and seeds are those of branch_3j, so the two gates differ in the term only.
@@ -14275,16 +14275,16 @@ By the acceleration applied at the last import (takeover within 2 s over runs wi
 | observe, 12 runs, 4 m placement, 3.0 m | 3j: term on | 3l: term off |
 |---|---|---|
 | imports taken over within 1 s | 5 | 5 |
-| imports taken over within 2.5 s | 5 | 7 |
+| imports taken over within 3 s (corrected in Block 164, times from the last import) | 5 | 7 |
 | imported id not held after the coast | 6 | 4 |
-| of these, the destination follows the actor under another id | 4 | 2 |
-| median largest projection error in coasts of 2 s or more (m) | 32.2 | 13.2 |
+| of these, the destination follows the actor under another id | 4 | 3 |
+| median largest projection error in coasts of 2 s or more (m) | 21.5 | 11.3 |
 | destination error at +20 / +40 / +60 / +80, median (m) | 4.34 / 10.14 / 3.01 / 3.47 | 1.36 / 2.29 / 1.89 / 2.56 |
 | runs with the destination error within 3 m at +20 / +40 / +60 / +80 | 4 / 5 / 5 / 4 | 8 / 7 / 9 / 5 |
 | first use after the crossing (ticks) | 3 to 9, 9 runs | 3 to 7, 8 runs |
 | collision class: none / unattributed / other after the crossing | 5 / 5 / 2 | 5 / 6 / 1 |
 
-Per run, last import and the coast that follows it:
+Per run, last import and the coast that follows it (row-based coast lengths, corrected per-run table in Block 164):
 
 | site, seed, exit | 3j applied (m/s²) | 3j coast (s), error at its end (m), outcome | 3l coast (s), error at its end (m), outcome | destination error at +20 / +40 / +60 / +80: 3j, then 3l (m) |
 |---|---|---|---|---|
@@ -14316,9 +14316,9 @@ Per run, last import and the coast that follows it:
 | block | runs with an import and a track table | destination holds its own track before the first import | taken over within 2 s: with own track | without |
 |---|---|---|---|---|
 | control atlas 2q | 180 | 0 | none | 180 of 180 |
-| A10 2r | 171 | 74 | 33 of 72 | 16 of 92 |
+| A10 2r | 171 | 74 | 27 of 72 | 1 of 92 |
 | A10 2t (khonsu, top1) | 50 | 24 | 13 of 24 | 0 of 26 |
-| cetus 2m | 170 | 74 | 30 of 63 | 17 of 94 |
+| cetus 2m | 170 | 74 | 25 of 63 | 0 of 94 |
 | atlas 2w | 32 | 12 | 3 of 12 | 1 of 20 |
 | atlas 3k (10 m, 4.3 m) | 12 | 5 | 2 of 5 | 1 of 7 |
 | atlas 3j (4 m) | 12 | 10 | 5 of 10 | 0 of 2 |
@@ -14327,7 +14327,7 @@ Per run, last import and the coast that follows it:
 - At the 10 m placement the destination tracks the actor before the import at k3 branch_17 and at the four exits of k4 (A10: 16 of 16, 16 of 17, 18 of 18, 12 of 12, 12 of 12) and at no run of k2 or of k3 branch_9 and branch_10 (0 of 96). The split is the same on cetus and atlas. At the 4 m placement only k3 branch_9 has none.
 - In the control the destination holds no track of the actor before the first import in any run, so the control measures the record alone.
 - Under real perception the import adds a track with the actor's id beside the destination's own track at these exits. At k4 seed 1 of 3l the track table lists the own track (id 3) before the import, the copy (id 5) for five ticks, and id 3 again.
-- An import without an own track at the destination is taken over within 2 s in 16 of 92 runs of A10 2r, 0 of 26 of A10 2t and 17 of 94 on cetus.
+- An import without an own track at the destination is taken over within 2 s in 1 of 92 runs of A10 2r, 0 of 26 of A10 2t and 0 of 94 on cetus (A10 2r and cetus rows of this table and this bullet corrected in Block 164).
 
 **Velocity of the imported record.** The lander reports the velocity the coast starts from (first `[COASTROW]` after the last import) against the actor's velocity over the 0.5 s centred on that import (track table).
 
@@ -14381,7 +14381,7 @@ Per run, last import and the coast that follows it:
 - With the simulator's kinematics cv, edgewarp and replicate were ready in 30 of 30 runs on the A10 (block 2r). With the source's track as input cv is ready in 8 of 17 and names a wrong exit in 5. khonsu is ready in 10 of 17 and names no wrong exit.
 - The seeds of this block cover 12 distinct starts (see above).
 
-**A10 branch_3g, partial (15 of 24 runs mirrored at 04:52 EST; `MIGRATION_ACCEL=0`, variant `branching_jrsu`, k3, seeds 1 4 7 10, six arms).** All four seeds take branch_9 ((s - 1) mod 3 = 0) and give two starts (seeds 1 4, seeds 7 10). At this exit the destination sensor at the 10 m placement has no detection of the actor after the crossing. Imports taken over within 2 s: 2 of 15, both in the replicate arm (2r, same runs, term on: 2 of 14, the same arm). Projection error at the end of the coast for cv and oracle, seeds 1 and 4: 6.2 to 21.4 m against 117 to 140 m in 2r with +1.96 m/s² applied. The records of the same start are identical across arms in most runs (cv seed 1, cv seed 4, oracle seed 1, oracle seed 4: (-1.83, 1.03) m/s for an actor at (-4.90, -0.52)).
+**A10 branch_3g, partial (15 of 24 runs mirrored at 04:52 EST; `MIGRATION_ACCEL=0`, variant `branching_jrsu`, k3, seeds 1 4 7 10, six arms).** All four seeds take branch_9 ((s - 1) mod 3 = 0) and give two starts (seeds 1 4, seeds 7 10). At this exit the destination sensor at the 10 m placement has no detection of the actor after the crossing. Imports confirmed within 2 s: none (corrected in Block 164: the two that the row-based lander showed in the replicate arm were copies at other exits). Projection error at the end of the coast for cv and oracle, seeds 1 and 4: 6.2 to 21.4 m against 117 to 140 m in 2r with +1.96 m/s² applied. The records of the same start are identical across arms in most runs (cv seed 1, cv seed 4, oracle seed 1, oracle seed 4: (-1.83, 1.03) m/s for an actor at (-4.90, -0.52)).
 
 **Record log, first run of branch_3m** (k2 seed 1, `[RECORDROW]`). Two rows (the two transfers at ticks 193 and 194), ten frames each, frames two ticks apart, last frame three ticks before the transfer. The frames scatter by about 0.5 m around the path (x of the ten frames at tick 193: 83.10, 83.50, 81.99, 82.29, 81.71, 81.88, 81.38, 80.39, 79.76, 79.83). The three-frame rule gives (-2.27, 2.44) m/s from the last record, which is the velocity in the first `[COASTROW]`, against a true (-4.86, 0.78). `scripts/branching/junction_record_estimators.py` reproduces that value as its estimator d3. The comparison of estimators waits for the 24 records of the gate.
 
@@ -14398,3 +14398,131 @@ Per run, last import and the coast that follows it:
 **Open for Tyler.** Whether the 5 m/s blocks landed so far (19 starts) are reported by start or replaced by the reference blocks. Whether a proximity arm that sends to every exit counts as a baseline of its own beside replicate.
 
 **Files.** New: `scripts/branch_any8.sh`. Untracked for now: the reference variant, the overlay with the estimator switch, the chain and launch scripts under `tmp/`. No file that a run executes was left changed. No paper edit.
+
+### Block 164, Khonsu (2026-12-22 06:05): takeover lander made specific to the destination edge (the row-based counts of Blocks 161 to 163 read copies at other exits as the destination's); under real perception an import is confirmed almost only where the destination already tracks the actor itself; gate branch_3m and A10 branch_3g landed; estimator comparison on the record log; reference variant under gate on atlas and the A10
+
+**What was wrong in the takeover lander.** `[COASTROW]` carries the track id and no edge id. The imported copy keeps the source's track id, so the copies of one record at several exits coast under one id: every exit in the replicate arm, and the exit prepared first when the actor then enters another. `scripts/branching/junction_import_pickup.py` followed the coast rows of the id after the last import and read the first break in their step counter as the end of the coast. With two or three interleaved copies that break comes at the second row, and the run counted as taken over when the destination still listed the id a few ticks later. On the A10 block 2r this gave 24 one-row coasts in the replicate arm.
+
+**The measure now** (same file). The track table lists, per edge and tick, the track that carries the actor's id if the tracker's active pool holds one, otherwise the nearest active track within 6 m of the actor (`_npc_track_on_edge` in the runner). On the destination edge the position of the imported id is the source's position of the import tick until the tracker's first frame on the copy, then the projection of a coast row for as long as the copy coasts, and any other position once a detection of the destination's own has updated it. The lander matches the table position against the coast projections of the id (1 cm) and reports: confirmed (first position that no coast row gives; column value `updated`), id leaves the destination (`dropped`, with `dst_other_id_after` when the table then shows another id, which is a track of the destination's own within 6 m of the actor), or table ends first (`run_end`). Times now count from the last import. The true position ends at the first step of more than 2 m per tick (the simulator zeroes it when the actor is destroyed at its route end).
+- Check against a direct log: the reference variant's runner logs `[TRKROW]` per tick with edge, tracker pool, track id and passes since the track's last own observation. First run of gate branch_3n (k2 seed 1): the copy on branch_5 coasts in the active pool to step 40 (tick 278), is in the lost pool to step 60 (tick 318) and is then removed. The lander gives 80 coasting ticks, last step 40, end at tick 278, id leaves the destination. The two agree.
+- A first version of this rule treated only the tick after the import as the unprocessed state. On the A10 the tracker's first frame on the copy can come three ticks after the import, which made 16 of 24 runs of block 3g count as confirmed. The rule now is "position unchanged since the import tick".
+
+**Corrected figures (all blocks landed again).** Blocks 161 and 162 are corrected in place where they state counts.
+
+| block | imports with a coast | confirmed within 1 s | within 2 s | by acceleration applied, within 2 s: none / positive / negative | destination holds its own track before the import: confirmed within 2 s | no own track before | median distance at the confirmation (m) | median largest distance in coasts of 2 s or more (m) |
+|---|---|---|---|---|---|---|---|---|
+| control atlas 2q (exact detections) | 180 | 180 | 180 | 160 of 160 / 9 of 9 / 11 of 11 | none | 180 of 180 | 0.5 | none |
+| A10 2r, six arms | 164 | 26 | 28 | 28 of 93 / 0 of 57 / 0 of 14 | 27 of 72 | 1 of 92 | 3.4 | 31.2 |
+| A10 2t, khonsu and top1 | 50 | 12 | 13 | 13 of 31 / 0 of 13 / 0 of 6 | 13 of 24 | 0 of 26 | 3.7 | 25.5 |
+| A10 3g, k3 branch_9, term off | 24 | 0 | 0 | 0 of 24 / none / none | none | 0 of 24 | none | 17.3 |
+| cetus 2m, 8 m/s, six arms | 157 | 19 | 25 | 24 of 98 / 0 of 25 / 1 of 34 | 25 of 63 | 0 of 94 | 5.1 | 40.4 |
+| atlas 2w, three arms, 10 m placement | 32 | 4 | 4 | 1 of 9 / 2 of 17 / 1 of 6 | 3 of 12 | 1 of 20 | 2.0 | 20.7 |
+| atlas 3k, 10 m, 4.3 m | 12 | 3 | 3 | 1 of 2 / 1 of 6 / 1 of 4 | 2 of 5 | 1 of 7 | 1.7 | 18.1 |
+| atlas 3j, 4 m placement | 12 | 5 | 5 | 3 of 4 / 2 of 6 / 0 of 2 | 5 of 10 | 0 of 2 | 1.6 | 21.5 |
+| atlas 3l, 4 m, term off | 12 | 5 | 5 | 5 of 12 / none / none | 5 of 10 | 0 of 2 | 1.8 | 11.3 |
+| atlas 3m, 6 m, 4.3 m, term off | 12 | 6 | 6 | 6 of 12 / none / none | 4 of 9 | 2 of 3 | 1.9 | 13.4 |
+
+By arm, confirmed within 2 s of imports with a coast:
+- A10 2r, six arms: cv 6 of 29, edgewarp 5 of 29, khonsu 4 of 23, oracle 4 of 29, replicate 5 of 30, top1 4 of 24.
+- A10 2t, khonsu and top1: khonsu 7 of 24, top1 6 of 26.
+- A10 3g, k3 branch_9, term off: cv 0 of 4, edgewarp 0 of 4, khonsu 0 of 4, oracle 0 of 4, replicate 0 of 4, top1 0 of 4.
+- cetus 2m, 8 m/s, six arms: cv 5 of 28, edgewarp 4 of 29, khonsu 4 of 23, oracle 4 of 26, replicate 3 of 28, top1 5 of 23.
+- atlas 2w, three arms, 10 m placement: cv 1 of 10, khonsu 1 of 10, observe 2 of 12.
+
+By exit, confirmed within 2 s of imports with a coast:
+- A10 2r: k2 branch_5 0 of 30, k2 branch_6 0 of 26, k3 branch_10 0 of 12, k3 branch_17 0 of 16, k3 branch_9 0 of 23, k4 branch_3 13 of 15, k4 branch_4 7 of 18, k4 branch_44 0 of 12, k4 branch_61 8 of 12.
+- cetus 2m: k2 branch_5 0 of 30, k2 branch_6 0 of 28, k3 branch_10 0 of 12, k3 branch_17 0 of 18, k3 branch_9 0 of 24, k4 branch_3 3 of 14, k4 branch_4 13 of 18, k4 branch_44 0 of 1, k4 branch_61 9 of 12.
+- A10 2t: k2 branch_5 0 of 10, k2 branch_6 0 of 10, k3 branch_17 0 of 4, k3 branch_9 0 of 6, k4 branch_3 6 of 6, k4 branch_4 4 of 6, k4 branch_44 0 of 4, k4 branch_61 3 of 4.
+
+| block | not confirmed within 2 s | of these: confirmed later | id leaves the destination | of those, the destination then follows the actor under another id | table ends first |
+|---|---|---|---|---|---|
+| A10 2r, six arms | 136 | 4 | 83 | 5 | 49 |
+| A10 2t, khonsu and top1 | 37 | 1 | 19 | 1 | 17 |
+| A10 3g, k3 branch_9, term off | 24 | 0 | 10 | 0 | 14 |
+| cetus 2m, 8 m/s, six arms | 132 | 0 | 49 | 0 | 83 |
+| atlas 2w, three arms, 10 m placement | 28 | 0 | 27 | 3 | 1 |
+| atlas 3k, 10 m, 4.3 m | 9 | 0 | 8 | 2 | 1 |
+| atlas 3j, 4 m placement | 7 | 0 | 6 | 4 | 1 |
+| atlas 3l, 4 m, term off | 7 | 2 | 4 | 3 | 1 |
+| atlas 3m, 6 m, 4.3 m, term off | 6 | 0 | 5 | 4 | 1 |
+
+- Under real perception at the 10 m placement an import is confirmed within 2 s in 28 of 164 runs on the A10 and 25 of 157 on cetus (17 and 16 percent). The row-based lander had 49 and 47.
+- Confirmation happens where the destination tracks the actor from its own detections before the import: 27 of 72 against 1 of 92 on A10 2r, 13 of 24 against 0 of 26 on 2t, 25 of 63 against 0 of 94 on cetus, 0 of 24 on 3g. Without an own track before the import: 1 of 236 over the four blocks. These are the three k4 exits branch_3, branch_4 and branch_61. At k2, k3 and k4 branch_44 no import is confirmed within 2 s in any of the four blocks.
+- No import with an acceleration term applied is confirmed on the A10 (0 of 57 and 0 of 14 in 2r, 0 of 13 and 0 of 6 in 2t). cetus: 0 of 25 with a positive term, 1 of 34 with a negative one.
+- The arms do not differ (A10 2r: 4 to 6 per arm). The replicate arm's 26 of 30 in the row-based count were copies at other exits.
+- At the 4 m placement the id that leaves the destination is followed by a track of the destination's own in 3 of 4 (3l) and 4 of 6 (3j) runs, at the 10 m placement in 5 of 83 (A10 2r). So at the 4 m placement an unconfirmed copy is mostly displaced by the destination's own track, and at the 10 m placement the destination mostly has no track of the actor when the copy goes.
+- In the control every import is confirmed within 1 s without an own track before it (180 of 180), median distance 0.5 m.
+
+Velocity of the record at the last import (from the coast row the destination's copy matches first):
+
+| block | records | error p50 / p90 / max (m/s) | below 1 m/s | heading error, median (deg) | confirmed within 2 s, median error | others, median error |
+|---|---|---|---|---|---|---|
+| control atlas 2q (exact detections) | 180 | 0.14 / 0.22 / 2.49 | 172 | 1.4 | 0.1 (180) | none |
+| A10 2r, six arms | 164 | 2.54 / 5.40 / 9.98 | 26 | 18.6 | 2.3 (28) | 2.6 (136) |
+| A10 2t, khonsu and top1 | 50 | 2.05 / 4.80 / 5.22 | 11 | 16.2 | 1.0 (13) | 2.2 (37) |
+| A10 3g, k3 branch_9, term off | 24 | 2.43 / 4.43 / 4.43 | 2 | 18.6 | none | 2.4 (24) |
+| cetus 2m, 8 m/s, six arms | 157 | 4.70 / 7.72 / 12.51 | 10 | 21.3 | 1.2 (25) | 5.2 (132) |
+| atlas 2w, three arms, 10 m placement | 32 | 3.35 / 5.37 / 8.51 | 5 | 20.5 | 2.5 (4) | 3.1 (28) |
+| atlas 3k, 10 m, 4.3 m | 12 | 3.18 / 5.35 / 5.77 | 3 | 18.0 | 2.4 (3) | 3.2 (9) |
+| atlas 3j, 4 m placement | 12 | 3.10 / 3.58 / 4.95 | 2 | 20.5 | 1.0 (5) | 3.4 (7) |
+| atlas 3l, 4 m, term off | 12 | 1.88 / 4.93 / 5.45 | 1 | 14.3 | 1.3 (5) | 2.0 (7) |
+| atlas 3m, 6 m, 4.3 m, term off | 12 | 2.89 / 3.99 / 5.47 | 1 | 24.0 | 2.5 (6) | 3.3 (6) |
+
+**Gate branch_3m landed** (atlas, variant `branching_jrsu_los6_z43_rec`: branch sensors 6 m beside the conflict point, every roadside sensor at 4.3 m, record log, `MIGRATION_ACCEL=0`, observe, seeds 1 to 4, lock 04:39:10, end 05:51:59 EST). 12 of 12 runs with `[RUNROW]` and `[READYROW]`, launcher exit 0, no traceback, `[RECORDROW]` in all 12 logs and none failed, no `[CAMIGRATED]` row.
+
+| site, seed, exit | 3j: applied (m/s²) | 3j: time from the import, distance at the end, outcome | 3l (term off) | 3m (6 m, 4.3 m, term off) | destination error at +20 / +40 / +60 / +80 (m): 3j | 3l | 3m |
+|---|---|---|---|---|---|---|---|
+| k2 1 branch_5 | 4.42 | 4.00 s, 46.1 m, displaced | 0.15 s, 1.0 m, confirmed | 0.35 s, none m, confirmed | 5.4 / 14.6 / 28.3 / 46.2 | 1.1 / 2.6 / 2.0 / 1.5 | 3.0 / 5.8 / none / none |
+| k2 2 branch_6 | 0.00 | 1.00 s, 3.2 m, confirmed | 0.20 s, none m, confirmed | 4.55 s, 20.9 m, displaced | 3.2 / 1.5 / 0.6 / 0.7 | 1.9 / 1.6 / 1.9 / 0.5 | 5.0 / 9.2 / 19.9 / 17.9 |
+| k2 3 branch_5 | 0.00 | 0.15 s, 1.2 m, confirmed | 0.15 s, 1.1 m, confirmed | 0.35 s, none m, confirmed | 1.1 / 2.6 / 2.0 / 1.5 | 1.2 / 0.6 / 1.1 / 0.5 | 2.3 / 4.6 / none / none |
+| k2 4 branch_6 | 3.06 | 0.50 s, 2.0 m, confirmed | 0.50 s, 1.8 m, confirmed | 4.65 s, 12.8 m, displaced | 0.5 / 1.3 / 2.0 / 1.2 | 0.5 / 1.3 / 2.0 / 1.7 | 2.2 / 4.2 / 7.7 / 16.1 |
+| k3 1 branch_9 | -2.80 | 4.05 s, 19.8 m, displaced | 2.60 s, 7.3 m, confirmed | 0.40 s, 1.5 m, confirmed | 4.8 / 9.4 / 14.3 / 19.3 | 3.8 / 6.0 / 0.6 / 3.1 | 1.7 / 3.1 / 4.6 / none |
+| k3 2 branch_10 | 0.00 | 2.30 s, 18.3 m, displaced | 2.40 s, 21.4 m, displaced | 0.15 s, 1.9 m, confirmed | 10.9 / 16.5 / 1.9 / 3.5 | 13.1 / 18.8 / 1.9 / 3.5 | 0.9 / 1.1 / 1.8 / 1.7 |
+| k3 3 branch_17 | 7.31 | 0.15 s, 1.2 m, confirmed | 0.75 s, 1.8 m, confirmed | 4.00 s, 14.5 m, dropped | 0.6 / 2.8 / 3.0 / none | 0.7 / 1.0 / 1.9 / none | 3.6 / 7.2 / 10.9 / 14.6 |
+| k3 4 branch_9 | -4.20 | 4.05 s, 21.5 m, displaced | 2.60 s, 3.0 m, confirmed | 0.40 s, 2.6 m, confirmed | 6.2 / 11.1 / 16.0 / 21.0 | 0.7 / 2.0 / 0.6 / 3.1 | 1.4 / 3.9 / none / none |
+| k4 1 branch_3 | 0.00 | 0.35 s, none m, confirmed | 0.15 s, 1.3 m, displaced | 7.60 s, 7.7 m, displaced | 1.6 / 1.3 / 0.3 / 1.8 | 1.1 / 1.1 / 0.6 / 2.6 | 3.8 / 4.2 / 4.6 / 5.2 |
+| k4 2 branch_4 | 2.80 | 4.10 s, 32.8 m, dropped | 4.00 s, 11.2 m, displaced | 0.80 s, none m, confirmed | 4.3 / 10.8 / 20.5 / 33.2 | 3.9 / 6.5 / 8.8 / 11.0 | 0.5 / 1.9 / 2.2 / 1.2 |
+| k4 3 branch_44 | 205.40 | 3.60 s, 1670.7 m, dropped | 3.65 s, 13.7 m, dropped | 2.55 s, 3.9 m, displaced | 208.2 / 606.4 / 1210.0 / none | 1.5 / 5.6 / 10.3 / none | 0.7 / 2.8 / 5.5 / none |
+| k4 4 branch_61 | 6.99 | 2.60 s, 20.2 m, run ends | 2.60 s, 11.3 m, run ends | 2.65 s, 12.1 m, run ends | 4.4 / 12.0 / none / none | 4.5 / 8.8 / none / none | 5.6 / 9.6 / none / none |
+
+- 3j. +20: median 4.34 m, within 3 m in 4 of 12 runs (12 with a track); +40: median 10.14 m, within 3 m in 5 of 12 runs (12 with a track); +60: median 3.01 m, within 3 m in 5 of 12 runs (11 with a track); +80: median 3.47 m, within 3 m in 4 of 12 runs (9 with a track).
+- 3l. +20: median 1.36 m, within 3 m in 8 of 12 runs (12 with a track); +40: median 2.29 m, within 3 m in 7 of 12 runs (12 with a track); +60: median 1.89 m, within 3 m in 9 of 12 runs (11 with a track); +80: median 2.56 m, within 3 m in 5 of 12 runs (9 with a track).
+- 3m. +20: median 2.29 m, within 3 m in 8 of 12 runs (12 with a track); +40: median 4.21 m, within 3 m in 3 of 12 runs (12 with a track); +60: median 5.03 m, within 3 m in 2 of 12 runs (8 with a track); +80: median 9.87 m, within 3 m in 2 of 12 runs (6 with a track).
+
+
+- Against 3l (4 m, 3.0 m, same seeds, term off) the 6 m placement at 4.3 m is better at k3 branch_10 and k4 branch_4 and worse at k2 branch_5, k2 branch_6, k3 branch_17, k3 branch_9 and k4 branch_3. The destination's track is within 3 m at +40 ticks in 3 of 12 runs against 7 of 12, at +60 in 2 against 9.
+- The two exits that improve are those where the record was wrong when it left the source. With the approach sensor at 4.3 m the source's track is not coasting at the trigger in any run (3l: 2 of 12, 2w: 3 of 12), the approach sensor's highest score has median 0.56 against 0.44, and the k3 branch_10 import is confirmed after 0.15 s at 1.9 m. In 3l and 3j the source's track there is 8.6 and 11 m from the actor at the export.
+- The exits that get worse lose the actor at the branch sensor: detections in 36 to 38 passes against 50 to 78 at k2 branch_5, in 1 pass against 72 at k3 branch_9, in none against 22 at k3 branch_17.
+- Reading: the approach sensor gains from 4.3 m, the branch sensors do better 4 m beside the conflict point at 3.0 m. The combination is under gate (branch_3n, below).
+
+**Estimator comparison on the record log of branch_3m** (`scripts/branching/junction_record_estimators.py`, 24 records, 12 last records, frames two ticks apart, ten frames in 22 records). Last record of each run, against the actor's velocity and its position 0.5, 1 and 2 s after the record's last frame:
+
+| estimator | velocity error p50 / p90 (m/s) | position error at 1 s p50 / p90 (m) | at 2 s p50 / p90 (m) | within 3 m at 1 s | within 3 m at 2 s |
+|---|---|---|---|---|---|
+| d3: difference over the last three frames (the export's rule) | 2.98 / 3.98 | 3.33 / 5.06 | 6.45 / 9.03 | 5 of 12 | 2 of 12 |
+| d3 with the import's acceleration fit above 1.0 m/s² | 2.98 / 3.98 | 3.75 / 4.53 | 7.55 / 10.80 | 4 of 12 | 1 of 12 |
+| end: first to last frame | 0.96 / 1.93 | 1.39 / 2.44 | 3.08 / 5.45 | 12 of 12 | 6 of 12 |
+| ls5: least-squares line over the last five frames | 1.51 / 2.69 | 1.90 / 2.99 | 4.16 / 5.44 | 11 of 12 | 4 of 12 |
+| ls: least-squares line over every frame | 1.05 / 1.88 | 1.51 / 2.54 | 2.97 / 5.37 | 12 of 12 | 7 of 12 |
+| quad: quadratic fit, velocity at the last frame | 2.78 / 4.25 | 3.35 / 4.29 | 5.50 / 8.53 | 4 of 12 | 2 of 12 |
+| quad with its acceleration | 2.78 / 4.25 | 6.17 / 7.53 | 17.14 / 22.55 | 1 of 12 | 0 of 12 |
+
+- The frames scatter by about 0.5 m, two ticks apart. A difference over 0.2 s turns that into about 3 m/s. A line over the record's 0.9 s gives a third of the error, and the position 1 s ahead is within 3 m for every record.
+- Every estimator with a second-order term is worse than its first-order form.
+- The record's last frame lies 1.0 m from the actor at the frame's tick (p50 1.02, p90 1.13 m) and is three ticks old at the transfer.
+- All 24 records give the same order (ls: 1.10 / 1.88 m/s, 24 of 24 within 3 m at 1 s; d3: 2.73 / 5.58 m/s, 10 of 24).
+- The comment at the export (`pluggable_base_wired.py`) gives the reason for three frames: the whole-window mean lagged about 30 percent at constant speed when the span was taken from a nominal cadence. With the per-frame ticks the line does not lag at constant speed.
+
+**A10 branch_3g landed** (`MIGRATION_ACCEL=0`, variant `branching_jrsu`, k3, seeds 1 4 7 10, six arms, ended 10:34 UTC). 24 of 24 runs with both rows, launcher exit 0, no traceback, no `[CAMIGRATED]` row. All four seeds take branch_9 and give two starts. Ready in 24 of 24 (2r, same runs: 23 and one wrong exit). No import is confirmed (0 of 24), as in 2r at this exit (0 of 23). Destination error at +20 / +40 / +60 / +80: median 2.35 / 3.54 / 5.49 / 7.53 m against 2.84 / 5.69 / 8.80 / 12.57 m in the same runs of 2r. Within 3 m at +20 in 14 of 24 and at +40 in none.
+
+**A10 branch_3h stopped** (retention, old configuration). It started on its own after 3g at 10:35 UTC. First run clean (`[RETAINCFG] period_s=0.20`, 41 retention rows, 18 records sent, ready). Stopped by process id at 10:58 UTC after four complete runs (wrapper, launcher, run), because the reference block replaces it. The launcher's exit handler restored the worktree. The logs are in the mirror.
+
+**Reference variant and the two gates running.**
+- `scripts/branching_jrsu_los4_zapproach43_ref/`: `branching_jrsu_los4` (branch sensors 4 m beside the conflict point at 3.0 m) with the three approach sensors at 4.3 m (`make_jrsu_z_variant.py 4.3 branching_jrsu_los4 approach`, new optional third argument), the record log, the exact re-timed start, the proximity distance from the kinematic source, and `[TRKROW]`. The 6 m directory prepared in Block 163 is removed.
+- atlas, gate branch_3n (lock 05:54:59, `tmp/atlas_queue_dec22k.sh`, launcher `branch_any8.sh`): that variant, observe, seeds 1 to 4, `MIGRATION_ACCEL=0`, `KIN_SOURCE=track`. First run: `[SPAWNADV] exact=1` (start 1.06 m before the route point the earlier variants used), 2 record rows, 121 track rows, 34 `[KINROW]`, no failure.
+- A10, gate branch_3p (lock 10:59:07 UTC, `tmp/a10_khonsu/launch_3p.sh`): the same variant and settings with `EXPORT_VEL_EST=ls` through `code_overlay/pluggable_base_wired_vest.py`. First run in progress logs `[EXPVELROW]`.
+- A10 watcher replaced: `tmp/a10_watch_4b_dec22.sh`, pid 3670143, hard limit 22:00 EST Dec 23, deallocates on the end marker of branch_4b, after three checks without a launcher, or at the limit. The earlier watcher (pid 3617587) was stopped by its pid.
+
+**Open for Tyler.** Whether the exported velocity stays the three-frame difference or becomes a line over the record. Whether a copy that the destination does not confirm should stay published for the full coast (4 s active, 6 s until removal) or be bounded.
+
+**Files.** Changed: `scripts/branching/junction_import_pickup.py` (destination-specific coast from the track table, outcome and timing columns as above), `scripts/branching/make_jrsu_z_variant.py` (optional third argument). New: `scripts/branching_jrsu_los4_zapproach43/`, `scripts/branching_jrsu_los4_zapproach43_ref/`, `code_overlay/pluggable_base_wired_vest.py`, `tmp/atlas_queue_dec22k.sh`, `tmp/a10_khonsu/launch_3p.sh` (tmp files untracked). Data: `docs/kb/data/khonsu_resub_2026_12/junction_atlas_3m_*.csv`, `junction_a10_3g_*.csv`, and every `*_import_pickup.csv` written again. No paper edit.
