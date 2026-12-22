@@ -14633,3 +14633,49 @@ Velocity of the record at the last import (from the coast row the destination's 
 - Unchanged from Block 164 and earlier: heading used by the predictor and the risk budget; re-timing of the junction sites for the collision outcome; start of the distributed policy matrix on carla-ndm (about 1,200 USD); 5 m/s with the re-timed start as the main configuration; lane-graph destination selection in the design or as a baseline; the acceleration term for imported records; admissibility of the source-retention arm; sensor placement and height for the paper's sites; a proximity arm to every exit as a baseline of its own.
 
 **Files.** Changed: `code_overlay/pluggable_base_wired_vest.py` (`lst<T>`, `span_s` in `[EXPVELROW]`). New: `scripts/branching/junction_trk_rows.py`. Not in the repository index (under `tmp/`): `atlas_queue_dec22m.sh`, `atlas_queue_dec22n.sh`, `cetus_launch_dec22.sh`, `cetus_blocks_dec22.txt`, `cetus_blocks_dec22_gate.txt`, `a10_khonsu/launch_3r.sh`, `a10_khonsu/launch_4b.sh` (13 arms, estimator argument), `a10_watch_4b_dec22b.sh`. Data in `docs/kb/data/khonsu_resub_2026_12/`: `junction_atlas_3n_*`, `junction_atlas_3q_*`, `junction_a10_3p_*`, `junction_a10_3r_*`, `junction_cetus_3s_*`, `junction_cetus_3a_*` (final partial).
+
+### Block 166, Khonsu (2026-12-22 09:43): reference blocks pass the every-arm check on three hosts; two landers that do not depend on the id stamp (cost of copies per run, destination forecasts by ground truth with FDE); the runner's first-use row and the yaw of the imported track under real perception
+
+**Every arm once per host (first seed at k2, exit branch_5).** Each run has `[RUNROW]` and `[READYROW]`, `exact=1`, `[KINSRC] source=track`, no failed row, no traceback, no `[CAMIGRATED]`.
+
+| host, block, seed | checked at | arms | lead of the ready arms (s) |
+|---|---|---|---|
+| atlas 4a, seed 1 | 09:01 | 8 of 8 | khonsu 1.10, top1 1.10, cv 1.00, replicate 1.00, edgewarp 0.90, oracle 0.85 |
+| cetus 4c, seed 11 | 09:16 | 8 of 8 | oracle 0.90, top1 0.65, khonsu 0.55, edgewarp 0.55, replicate 0.55, cv 0.45 |
+| A10 4b, seed 1 | 09:42 | 13 of 13 | prox40 8.35, prox20 5.90, proxall20 5.70, prox10 2.50, proxall10 2.50, oracle 0.85, prox5 0.80, khonsu 0.40, cv 0.40, replicate 0.40, retain 0.40 |
+
+- observe and obsretain hand off at the crossing and cold sends no record, as the arms are defined. No run of the three cells has a contact except proxall20 on the A10 (30 contact ticks; both exits prepared at tick 83, 5.7 s before the crossing). One run, not a rate.
+- Pace at 09:42: atlas 17 runs started in 70 min, cetus 13 in 69 min, A10 14 in 62 min. Ready runs end early, so the blocks take about half the time estimated in Block 165: atlas 4a and its anchor about 04:00 Dec 23, cetus about 05:00 Dec 23, A10 about 11:00 Dec 23 (about 90 USD). The A10 watcher's hard limit (06:00 EST Dec 24) stays.
+
+**`[READYROW] first_use_tick` and `first_dst_track_tick` depend on the id stamp.** The runner finds the actor's track at the destination, and the forecast the recipient vehicle consumes, by the id that the export and the import set on the track (`runner_branch.py`, `t19_first_use`: a prediction whose obstacle carries the actor's id). The tracker wrapper replaces that id when a detection within 2 m updates the track (Block 165). In the reference variant the destination observes the actor near the crossing, so `first_use_tick` is -1 in 6 of 6 ready runs of the atlas cell, 4 of 6 on cetus and 5 of 11 on the A10. The "runs without a first use" of Block 155 under real perception (A10 2r 13 of 153 ready, cetus 2m 21 of 134) have the same possible cause; that block states the counts without a cause. `ready`, `lead_s` and the exits prepared do not use the stamp.
+
+**Lander 1, `scripts/branching/junction_copy_cost.py` (new).** Per run from `[OBSTACLE_HANDOFF]`, the locale names (`Registered locale <name> (edge_host=<id>)`) and `[TRKROW]`: exits that received the record before the crossing, seconds from the first transfer to the taken exit until the crossing, seconds the unconfirmed copy is in the active pool of the taken exit before the crossing (track rows), seconds a copy is in the active and in the lost pool of an exit the actor does not take, transfers and bytes of the actor's record. First values, A10 cell, one run per arm:
+
+| arm | exits sent | held ahead at the taken exit (s) | of that unconfirmed in the track rows (s) | copy at the other exit, active pool (s) | record bytes |
+|---|---|---|---|---|---|
+| observe | 0 | 0 | 0 | 0 | 1,632 |
+| khonsu, cv | 1 | 0.40 | 0.40 | 0 | 1,632 |
+| prox5 | 1 | 0.80 | 0.35 | 0 | 1,632 |
+| oracle | 1 | 0.85 | 0.20 | 0 | 1,632 |
+| prox10 | 1 | 2.50 | 1.45 | 0 | 1,632 |
+| prox20 | 1 | 5.90 | 5.15 | 0 | 1,632 |
+| prox40 | 1 | 8.35 | 5.00 | 0 | 1,152 |
+| replicate | 2 | 0.40 | 0.40 | 7.25 | 2,448 |
+| proxall10 | 2 | 2.50 | 1.45 | 7.85 | 2,448 |
+| proxall20 | 2 | 5.70 | 4.25 | 7.85 | 2,448 |
+| retain | 1 | 0.40 | 0.40 | 0 | 16,320 (20 transfers) |
+| obsretain | 0 | 0 | 0 | 0 | 14,688 (18 transfers) |
+
+**Lander 2, `scripts/branching/junction_dst_forecast.py` (new).** The edge manager prints every forecast with the nearest simulator vehicle, the track's position and heading error against it (`[EVAL]` block) and, for forecasts with modes, `[MODESROW] locale= tick= tid= cid=` with six endpoints at 3 s and 5 s. The lander takes the taken exit's blocks, keeps forecasts whose track is within 6 m of the actor (the match itself has no distance limit: in the first run read, a track 41 m from the actor carried the actor's id in these rows), and gives per run: first forecast of the actor and first with distinct modes relative to the crossing, and per window after the crossing the ticks with a forecast, the best FDE at 3 s (smaller endpoint distance of the two highest-scoring modes against the actor's position 60 ticks later, from the track table), ticks with two tracks of the actor, and forecasts from a track whose heading is more than 90 degrees off. The same for the source edge in the three seconds before the crossing as the reference. It measures forecasts the destination computes. It does not show which one the vehicle consumed.
+
+First readings, one run per arm and host (k2, branch_5). They are stated to fix what the lander reports, not as results:
+- Source edge before the crossing: FDE at 3 s 6.7 to 14.9 m in the windows 3 to 1 s before the crossing on the three hosts.
+- cetus cold: first forecast with distinct modes 42 ticks after the crossing. cetus arms with a record: between 8 ticks before and 2 ticks after.
+- atlas cold: the destination forecasts the actor from its own detections 17 ticks before the crossing.
+- Destination, first second after the crossing, best FDE at 3 s: A10 2.0 to 4.3 m in seven arms, cetus 1.7 to 9.2 m, atlas 7.6 to 17.6 m.
+
+**Yaw of the imported track at the destination (atlas cell, khonsu run, read row by row).** At the source the tracker holds the detector's yaw for the actor (-21.7 degrees) and the edge manager turns it by 180 degrees from the direction of motion on every pass (`_correct_yaw_from_velocity`; 158.3 degrees printed at tick 178 with the actor at 140.9). At the destination the imported track is printed with -24.7 to +1.4 degrees over the 50 ticks read, while the actor turns from 141 to 178 degrees and the track follows it within 1.1 m: the correction is not applied to it. The destination's own tracks are corrected (cold arm: 0 to 2 forecasts per window off by more than 90 degrees, of 7 to 17). In the six record arms of the cell every forecast of the actor from 20 ticks after the crossing on is off by more than 90 degrees (5 to 10 per window), and the imported track is then the only track of the actor. The predictor takes the heading of each history step from the direction of motion when the step is longer than 0.1 m (Block 145), so the forecast may not depend on the box yaw. Cause not traced. The lander counts these forecasts per window.
+
+**Files.** New and committed (`753db510`): `scripts/branching/junction_copy_cost.py`, `scripts/branching/junction_dst_forecast.py`. Scratch outputs of the partial blocks are not in the data directory yet.
+
+**Next.** Land the blocks by seed as they complete: readiness, wrong exit, binary contact, copy cost, first forecast with modes and FDE by arm and host. The comparison of the proximity and retention arms with khonsu comes from the A10 block alone.
