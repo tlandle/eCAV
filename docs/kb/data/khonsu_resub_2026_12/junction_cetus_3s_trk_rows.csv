@@ -1,0 +1,7 @@
+block,dir,site,arm,seed,taken,crossing_tick,trk_rows,trk_failed,last_transfer_tick,first_copy_tick,track_id,outcome,event_tick,event_after_transfer_s,max_passes,lost_pool_ticks
+cetus_3s,branch_3s_k2,k2,observe,1,locale_branch_5,197,168,0,198,199,4,run_end,365,8.35,42,5
+cetus_3s,branch_3s_k2,k2,observe,2,locale_branch_6,229,315,0,230,231,4,removed,544,15.7,60,110
+cetus_3s,branch_3s_k3,k3,observe,1,locale_branch_9,200,167,0,201,202,4,confirmed,253,2.6,12,0
+cetus_3s,branch_3s_k3,k3,observe,2,locale_branch_10,196,4,0,197,198,4,stamp_gone,200,0.15,0,0
+cetus_3s,branch_3s_k4,k4,observe,1,locale_branch_3,235,2,0,236,237,7,stamp_gone,237,0.05,0,0
+cetus_3s,branch_3s_k4,k4,observe,2,locale_branch_4,270,2,0,271,272,7,stamp_gone,272,0.05,0,0

@@ -14526,3 +14526,110 @@ Velocity of the record at the last import (from the coast row the destination's 
 **Open for Tyler.** Whether the exported velocity stays the three-frame difference or becomes a line over the record. Whether a copy that the destination does not confirm should stay published for the full coast (4 s active, 6 s until removal) or be bounded.
 
 **Files.** Changed: `scripts/branching/junction_import_pickup.py` (destination-specific coast from the track table, outcome and timing columns as above), `scripts/branching/make_jrsu_z_variant.py` (optional third argument). New: `scripts/branching_jrsu_los4_zapproach43/`, `scripts/branching_jrsu_los4_zapproach43_ref/`, `code_overlay/pluggable_base_wired_vest.py`, `tmp/atlas_queue_dec22k.sh`, `tmp/a10_khonsu/launch_3p.sh` (tmp files untracked). Data: `docs/kb/data/khonsu_resub_2026_12/junction_atlas_3m_*.csv`, `junction_a10_3g_*.csv`, and every `*_import_pickup.csv` written again. No paper edit.
+
+### Block 165, Khonsu (2026-12-22 08:43): gate branch_3n landed and the sensor choice fixed; the two takeover landers cross-checked on 12 runs; the exported velocity as a line over the last second (the record's ten frames span 0.9 s on atlas and 2.2 s on the A10 and cetus); gates of it on three hosts; cetus branch_3a stopped and landed; reference blocks started on atlas, cetus and the A10
+
+**Gate branch_3n (atlas; reference variant `branching_jrsu_los4_zapproach43_ref`: branch sensors 4 m beside the conflict point at 3.0 m, approach sensors at 4.3 m, exact seeded start, record log, per-edge track rows; observe, seeds 1 to 4, `MIGRATION_ACCEL=0 KIN_SOURCE=track`, three-frame export velocity; lock 05:54:59, end 07:08:49).** 12 of 12 runs with `[RUNROW]` and `[READYROW]`, launcher exit 0, `exact=1` in 12 logs, `[RECORDROW]` and `[TRKROW]` in 12 logs, no failed rows, no `[CAMIGRATED]`. All 12 hand off at the crossing, as the arm is defined.
+
+| gate (atlas, observe, seeds 1 to 4, term off) | destination's track of the actor within 3 m at +20 / +40 / +60 / +80 ticks | median error (m) at the same ticks | confirmed within 1 s / at any time, of 12 | record velocity error p50 (m/s) | source coasting at the trigger | largest source error at the trigger (m) |
+|---|---|---|---|---|---|---|
+| 3l: all sensors 4 m beside the conflict point, 3.0 m | 8 of 12 / 7 of 12 / 9 of 11 / 5 of 9 | 1.36 / 2.29 / 1.89 / 2.56 | 5 / 7 | 1.88 | 2 of 12 | 8.58 |
+| 3m: 6 m beside, all at 4.3 m | 8 of 12 / 3 of 12 / 2 of 8 / 2 of 6 | 2.29 / 4.21 / 5.03 / 9.87 | 6 / 6 | 2.89 | 0 of 12 | 1.30 |
+| 3n: branch sensors as 3l, approach sensors at 4.3 m | 6 of 12 / 5 of 12 / 5 of 10 / 4 of 10 | 3.46 / 6.25 / 2.94 / 4.29 | 3 / 5 | 3.33 | 0 of 12 | 1.40 |
+
+- Source side: with the approach sensors at 4.3 m the source's track is updated at the trigger in 12 of 12 runs of 3m and of 3n, and its error at the trigger stays below 1.5 m. At 3.0 m (3l) it coasts at the trigger in 2 of 12 runs (k3 branch_10: 8.6 m off, 17 frames without an update).
+- Destination side: detections of the actor after the crossing are as in 3l at the exits that 3m lost (k3 branch_9: 60 and 73 tracker passes with a detection, 3l 73 and 72, 3m 1 and 1; k3 branch_17: 17, 3l 22, 3m 0). k4 branch_44 has no destination detection after the crossing in 3l and 3n (3m: 362 passes).
+- The destination error does not separate 3n from 3l on sensors. It follows the record's velocity error, which under the three-frame rule varies between gates of one sensor configuration (3j and 3l share sensors: p50 3.10 and 1.88 m/s). Over the 36 runs of 3l, 3m and 3n: Spearman correlation between the record's velocity error and the destination error 0.61 at +20 ticks and 0.56 at +40. With a velocity error of at most 2 m/s the destination's track is within 3 m at +20 ticks in 13 of 15 runs and at +40 in 10 of 15. Above 2 m/s: 9 of 21 and 5 of 21.
+- Sensor choice for the reference blocks: the 3n configuration. Reason: it removes the source-side failure of 3l and keeps the destination detections of 3l. Sensor placement for the paper's sites stays Tyler's decision.
+
+**Cross-check of the two takeover landers on the 12 runs of 3n.** `scripts/branching/junction_trk_rows.py` (track rows of the runner) against `scripts/branching/junction_import_pickup.py` (track table and coast rows).
+- The rows decide 6 of 12 runs and agree with the table lander in all 6: confirmed 2 (k3 branch_9, both seeds: track rows 2.9 and 2.5 s after the transfer, table 3.1 and 2.6 s), removed after the full coast 2 (active pool to step 40, lost pool to step 60), still coasting when the log ends 2.
+- In the other 6 the id leaves the rows from the active pool within 0.7 s of the transfer. Cause: a row lists only tracks that carry the actor's id. The export and the import set that id, and the tracker wrapper (`_associate_carla_ids` in `code_overlay/wrapper_wired.py`) overwrites it with the detection's id when a detection within 2 m updates the track. The rows therefore cannot tell an update by a nearby detection from a removal. The lander now reports these runs as `stamp_gone` (earlier version: `removed`, or `no_rows` when the stamp went in the transfer tick).
+- The table decides the 6: the imported id is updated by destination detections in 3 (k2 seed 4, k4 seeds 1 and 2), and in 3 the destination's row of the actor moves to the destination's own earlier track (k2 seeds 2 and 3, k4 seed 3). In all 6 the destination held its own track of the actor before the import.
+- Reading for later blocks: the table lander is the measure. The track rows confirm it where the copy coasts unobserved, which are the cases the earlier lander got wrong.
+
+**Why the line fit did worse on the A10 (gate branch_3p, `EXPORT_VEL_EST=ls`).** The record holds the tracker's last ten frames, whatever time they cover. On atlas the frames are two ticks apart and the record spans 18 ticks (0.9 s). On the A10 the frames are up to four ticks apart with gaps, and the record spans 44 ticks (2.2 s, median). The actor turns through the junction in that time, so a line over every frame gives the mean direction of the last 2.2 s. First run (k2 seed 1): frames from tick 144 to 192, exported velocity (-3.31, 3.54) m/s.
+
+**A10 gate branch_3p landed (same variant and settings as 3n with `EXPORT_VEL_EST=ls`; lock 10:59:07 UTC, end 12:49:20 UTC).** 12 of 12 runs with `[RUNROW]` and `[READYROW]`, launcher exit 0, `[EXPVELROW]`, `[RECORDROW]` and `[TRKROW]` in 12 logs, `exact=1` in 12, no failed rows, no traceback, no `[CAMIGRATED]`.
+- Destination's track of the actor within 3 m at +20 / +40 / +60 / +80 ticks: 6 of 12 / 4 of 12 / 3 of 12 / 1 of 11, median error 3.23 / 5.12 / 8.37 / 12.13 m (atlas 3n with the three-frame rule: 6 / 5 / 5 of 10 / 4 of 10, median 3.46 / 6.25 / 2.94 / 4.29 m). Confirmed within 1 s 4 of 12, at any time 5 of 12.
+- At k2 (4 runs) the imported copy is never confirmed and its error grows to 15.0 to 16.6 m at +80 ticks, although the destination held its own track of the actor before the import in all 4. The exported velocity is 3.0 to 3.8 m/s off there: the record's 2.2 s include the turn.
+- The copy coasts for 8 s on the A10 before it leaves the active pool (atlas: 4 s). The tracker's limit is 40 passes, and a pass takes 0.2 s on the A10 and on cetus (`spf=0.200`) and 0.1 s on atlas. The lifetime of an unconfirmed copy therefore depends on the host's pass time.
+
+**Estimators with a time window, offline on the last record of each run** (velocity error against the actor's velocity over the ten ticks around the last frame; projection from the last frame at constant velocity).
+
+| estimator | atlas 3m and 3n, 24 records (span 0.9 s): velocity error p50 / p90 (m/s) | within 3 m after 1 s / 2 s | A10 3p, 12 records (span 2.2 s): velocity error p50 / p90 (m/s) | within 3 m after 1 s / 2 s |
+|---|---|---|---|---|
+| three-frame difference (the export as it is) | 2.98 / 5.50 | 9 / 3 of 24 | 2.34 / 3.84 | 7 / 1 of 12 |
+| line over every frame (`ls`) | 1.05 / 2.07 | 24 / 12 | 1.58 / 3.37 | 9 / 3 |
+| line over the last five frames (`ls5`) | 1.39 / 2.76 | 21 / 9 | 0.89 / 2.18 | 11 / 6 |
+| line over the last 0.5 s | 1.56 / 2.92 | 20 / 5 | 1.57 / 3.84 | 9 / 1 |
+| line over the last 0.7 s | 1.24 / 2.53 | 21 / 11 | 1.54 / 2.79 | 10 / 4 |
+| line over the last 0.9 s | 1.05 / 2.07 | 24 / 13 | 1.04 / 1.98 | 11 / 5 |
+| line over the last 1.1 s | 1.05 / 2.07 | 24 / 13 | 1.29 / 1.73 | 12 / 4 |
+| line over the last 1.5 s | 1.05 / 2.07 | 24 / 12 | 1.29 / 1.73 | 12 / 2 |
+| quadratic over every frame, tangent at the last frame | 2.77 / 4.31 | 11 / 4 of 23 | 1.24 / 2.04 | 12 / 5 |
+
+- A window of about 1 s is the only choice that is near the best on both hosts. Shorter windows follow the detection noise (frames scatter about 0.5 m). Longer windows average over the turn. The quadratic needs the long record and is the worst but one on atlas.
+- `code_overlay/pluggable_base_wired_vest.py` now accepts `EXPORT_VEL_EST=lst<T>`: least-squares line over the frames of the last T seconds before the last frame, at least 3 frames. `[EXPVELROW]` also logs `span_s`. The default (`d3`) path is unchanged. md5 `15fb7c65…` on atlas, the A10 and cetus.
+
+**Closed-loop gates of the 1 s line fit (`EXPORT_VEL_EST=lst1.0`, reference variant, observe arm, `MIGRATION_ACCEL=0 KIN_SOURCE=track`, 5 m/s with the exact re-timed start, entry gate).**
+- atlas branch_3q, seeds 1 to 4, paired with 3n (lock 07:15:39, end 08:31:48): 12 of 12 runs with `[RUNROW]` and `[READYROW]`, launcher exit 0, `[EXPVELROW]` and `[RECORDROW]` in 12 logs, `exact=1` in 12, no failed rows, no traceback, no `[CAMIGRATED]`. Every `[EXPVELROW]` of the first run has `span_s` at most 1.00.
+- cetus branch_3s, seeds 1 and 2 (lock 07:22:34, end 08:08:38): 6 of 6 with the same checks. First run: six frames in the window, `span_s=1.00`, pass time 0.2 s.
+- A10 branch_3r, seeds 1 and 2 (lock 12:54:31 UTC, end 13:40:09 UTC): 6 of 6 with the same checks. First run: six frames in the window in 143 of 145 export rows, `span_s` at most 1.00.
+
+| gate | record velocity error p50 / max (m/s) | at most 2 m/s | heading error median / max (deg) | destination's track within 3 m at +20 / +40 / +60 / +80 ticks | error above 5 m at the same ticks | largest error at +80 (m) | confirmed within 1 s / at any time |
+|---|---|---|---|---|---|---|---|
+| atlas 3n, three-frame rule | 3.07 / 5.99 | 3 of 12 | 13.5 / 84.7 | 6 of 12 / 5 of 12 / 5 of 10 / 4 of 10 | 4 / 7 / 4 of 10 / 3 of 10 | 25.8 | 3 / 5 of 12 |
+| atlas 3q, 1 s line | 1.09 / 2.54 | 10 of 12 | 11.3 / 30.8 | 10 of 12 / 5 of 12 / 5 of 10 / 4 of 10 | 0 / 2 / 2 of 10 / 3 of 10 | 12.1 | 3 / 6 of 12 |
+| A10 3p, line over every frame (2.2 s) | 1.88 / 3.84 | 7 of 12 | 21.9 / 46.8 | 6 of 12 / 4 of 12 / 3 of 12 / 1 of 11 | 1 / 6 / 7 / 7 of 11 | 16.6 | 4 / 5 of 12 |
+| cetus 3s, 1 s line | 1.32 / 2.50 | 4 of 6 | 14.1 / 30.3 | 4 of 6 / 3 of 6 / 3 of 6 / 1 of 6 | 0 / 1 / 2 / 4 of 6 | 12.9 | 3 / 4 of 6 |
+| A10 3p, seeds 1 and 2 only | 2.21 / 3.84 | 3 of 6 | 26.4 / 46.8 | 2 of 6 / 2 of 6 / 0 of 6 / 0 of 6 | 1 / 4 / 4 / 4 of 6 | 16.6 | 2 / 2 of 6 |
+| A10 3r, 1 s line, seeds 1 and 2 | 1.25 / 1.85 | 6 of 6 | 13.4 / 18.3 | 4 of 6 / 4 of 6 / 4 of 6 / 4 of 6 | 0 / 1 / 1 / 1 of 6 | 10.4 | 4 / 5 of 6 |
+
+- Paired on atlas (same variant, seeds, host): the 1 s line cuts the record's velocity error by a factor of about three and removes the large destination errors in the first second (above 5 m at +20 ticks: 0 against 4 runs; at +40: 2 against 7). The counts within 3 m from +40 ticks on and the confirmations within 1 s do not change. On the records of 3q the three-frame rule would have given a velocity error of 3.96 m/s p50 (offline).
+- Paired on the A10 (seeds 1 and 2, line over every frame against the 1 s line): confirmed at any time 5 of 6 against 2 of 6, within 3 m at +80 ticks 4 of 6 against 0 of 6, heading error 13.4 against 26.4 degrees at the median. On the records of 3r the three-frame rule would have given 1.83 m/s p50 (offline).
+- cetus 3s against the three-frame rule offline on its own records: 1.32 against 2.26 m/s p50.
+- What remains after the fit: the record's speed is within 1 m/s of the actor's in all 12 runs of 3q (median 0.24 m/s low; three-frame rule in 3n: between 3.92 low and 5.19 high). The heading error is 11.3 degrees at the median, which at 5 m/s is 1.0 m/s across the path: the actor is turning when it crosses, and the line gives the mean direction of the last second. The last frame is 0.8 m from the actor at its own tick (p50, all gates) and is not advanced to the import tick.
+- Decision for the reference blocks: `lst1.0` on all three hosts. The three-frame export stays measured by gates 3l to 3n, by the earlier blocks, and by an anchor block on atlas (below). Which rule the design uses is Tyler's decision.
+
+**cetus branch_3a stopped and landed (old configuration: variant `branching_jrsu_trk` with the sensors of `branching_jrsu`, `KIN_SOURCE=track`, acceleration term on, three-frame export, 5 m/s re-timed with the snapped start, entry gate; started 2026-12-21 09:44:49).** Stopped by process id at 07:21 (wrapper 742743, launcher 742745, run 800921), because the host was needed for the reference configuration. No process left, GPU 122 MiB, the worktree's overlay files restored by the launcher's exit trap. 131 complete runs: seeds 1 to 6 on the three sites, and five arms of seed 7 at k2. Mirror in `evaluation_outputs/junction/cetus/`.
+
+| arm | runs | ready | wrong exit | right exit too late | median lead of ready runs (s) |
+|---|---|---|---|---|---|
+| oracle | 18 | 18 | 0 | 0 | 0.90 |
+| replicate | 18 | 15 | 0 | 3 | 1.20 |
+| edgewarp | 19 | 13 | 3 | 3 | 1.20 |
+| khonsu | 19 | 11 | 0 | 8 | 1.00 |
+| cv | 19 | 9 | 6 | 4 | 1.10 |
+| top1 | 19 | 9 | 1 | 9 | 1.00 |
+| observe | 19 | 0 | 0 | 19 | none |
+
+- By site, ready of runs: k2 oracle 6 of 6, replicate 6 of 6, edgewarp 6 of 7, khonsu 5 of 7, cv 3 of 7, top1 3 of 7. k3 oracle 6 of 6, the other five arms 4 of 6 each. k4 oracle 6 of 6, replicate 5 of 6, edgewarp 3 of 6, khonsu 2 of 6, cv 2 of 6, top1 2 of 6.
+- khonsu never prepares a wrong exit. Its 8 late runs fall back at the crossing: no exit reaches theta while the lead gate is open in 6 (k2 branch_5 seeds 1 and 3, k4 branch_3 seeds 1 and 5, k4 branch_44 seed 3, k4 branch_4 seed 6), and the gate never opens in 2 (k3 branch_10, seeds 2 and 5).
+- With perceived kinematics the constant-velocity rule prepares a wrong exit in 6 of 19 runs and edgewarp in 3 of 19.
+- Takeover (table lander): 116 imports with a coast, confirmed within 1 s 16, within 2 s 18. By acceleration applied, within 2 s: none 17 of 68, positive 1 of 41, negative 0 of 7. Record velocity error p50 3.23, p90 5.46 m/s.
+
+**Reference blocks started.** Variant `scripts/branching_jrsu_los4_zapproach43_ref`, `MIGRATION_ACCEL=0 KIN_SOURCE=track ONCOMING_SPEED=5 ONCOMING_SPEED_REF=8 LEAD_GATE=enter RUN_TIMEOUT_S=1800`, `EXPORT_VEL_EST=lst1.0` through `code_overlay/pluggable_base_wired_vest.py` (md5 `15fb7c65…`), launcher `scripts/branch_any8.sh` (md5 `564ca40c…`), edge overlay `edge_manager_merged_1l_epoch_gtloc_ts.py` (md5 `867d6913…`), predictor `mtr_edge_predictor_1s.py` (md5 `02beac8e…`). The same md5 values are in the three launch logs. The launcher runs seed-major, so every seed completes all arms on all sites before the next seed starts.
+
+| host | tag | lock | arms | seeds | runs | started by |
+|---|---|---|---|---|---|---|
+| atlas | branch_4a | 08:32:30 | khonsu oracle cv top1 edgewarp replicate observe cold | 1 to 10 | 240 | `tmp/atlas_queue_dec22n.sh <variant> lst1.0` |
+| atlas | branch_4a_d3 (after 4a) | queued | khonsu observe with the three-frame export (default overlay) | 1 to 10 | 60 | same script |
+| cetus | branch_4c | 08:33:43 | the eight arms of 4a | 11 to 20 | 240 | `~/khonsu_junction_main/cetus_launch_dec22.sh cetus_blocks_dec22.txt lst1.0` |
+| A10 | branch_4b | 13:40:56 UTC | khonsu oracle cv replicate observe prox5 prox10 prox20 prox40 proxall10 proxall20 retain obsretain | 1 to 10 | 390 | `/mnt/khonsu/main/scripts/launch_4b.sh <variant> lst1.0` |
+
+- The A10 block holds every arm of the comparison with the lightweight alternatives (proximity trigger at 5, 10, 20, 40 m to the constant-velocity exit, at 10 and 20 m to every exit, source retention) together with khonsu, oracle, cv, replicate and observe, so that comparison is one run set on one host. Earlier plan: 9 arms, 270 runs.
+- First run on atlas (khonsu, k2 seed 1): `[RUNROW]`, `[READYROW]` ready, prepared at tick 175, crossing at tick 197, lead 1.10 s, 118 `[EXPVELROW]`, no failed row, no traceback, no `[CAMIGRATED]`.
+- Expected pace: atlas about 6.3 min per run (4a ends about 10:00 Dec 23, the anchor about 16:00 Dec 23), cetus about 7.7 (about 15:30 Dec 23), A10 about 8 (about 52 h, about 180 USD at 3.5 USD/h).
+- A10 watcher replaced: `tmp/a10_watch_4b_dec22b.sh`, pid 3693846, mirrors branch_3p, branch_3r and branch_4b every 20 min, deallocates on the end marker of branch_4b, after three checks without a launcher, or at the hard limit 06:00 EST Dec 24. The earlier watcher (pid 3670143) was stopped by its pid. The limit lies before the block's expected end and has to be moved once the pace of the first seed is known.
+- Checks pending: every arm once per host (first seed at k2), reported by background tasks.
+- `any8_run.sh` on cetus prints "all blocks of k2 done" as its last line (its positional parameters are overwritten by the block line). The line to wait for is "branch_4c block exit".
+
+**Not done yet in this block.** A lander for the cost of each arm (copies prepared, time each copy is held at an exit the actor does not take) against readiness, needed for the comparison of the A10 arms. It is written against the first complete seed of branch_4b.
+
+**Open for Tyler.**
+- Export velocity: three-frame difference (the export as it is) or a line over the last second. The gates above measure both on all three hosts. The reference blocks use the line, and atlas adds khonsu and observe under the three-frame rule.
+- Lifetime of an unconfirmed copy: 40 tracker passes, which is 4 s on atlas and 8 s on the A10 and cetus. Whether it should be a time, and how long.
+- Unchanged from Block 164 and earlier: heading used by the predictor and the risk budget; re-timing of the junction sites for the collision outcome; start of the distributed policy matrix on carla-ndm (about 1,200 USD); 5 m/s with the re-timed start as the main configuration; lane-graph destination selection in the design or as a baseline; the acceleration term for imported records; admissibility of the source-retention arm; sensor placement and height for the paper's sites; a proximity arm to every exit as a baseline of its own.
+
+**Files.** Changed: `code_overlay/pluggable_base_wired_vest.py` (`lst<T>`, `span_s` in `[EXPVELROW]`). New: `scripts/branching/junction_trk_rows.py`. Not in the repository index (under `tmp/`): `atlas_queue_dec22m.sh`, `atlas_queue_dec22n.sh`, `cetus_launch_dec22.sh`, `cetus_blocks_dec22.txt`, `cetus_blocks_dec22_gate.txt`, `a10_khonsu/launch_3r.sh`, `a10_khonsu/launch_4b.sh` (13 arms, estimator argument), `a10_watch_4b_dec22b.sh`. Data in `docs/kb/data/khonsu_resub_2026_12/`: `junction_atlas_3n_*`, `junction_atlas_3q_*`, `junction_a10_3p_*`, `junction_a10_3r_*`, `junction_cetus_3s_*`, `junction_cetus_3a_*` (final partial).

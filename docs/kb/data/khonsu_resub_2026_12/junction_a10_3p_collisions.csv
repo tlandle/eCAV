@@ -1,0 +1,13 @@
+dir,site,arm,seed,taken,ready,lead_s,crossing_tick,last_tick,collision_warnings,warnings_before_crossing,first_collision_tick,first_minus_crossing_ticks,partner_carla_id,partner_model,partner_speed,partner_is_actor,cav_locale,cav_in_taken_branch,actor_collision_tick,attributed_by,class
+branch_3p_k2,k2,observe,1,locale_branch_5,no,0.000,197,365,0,0,,,,,,,,,,,none
+branch_3p_k2,k2,observe,2,locale_branch_6,no,0.000,229,1098,887,0,300,71,,,,,,,,,unattributed
+branch_3p_k2,k2,observe,3,locale_branch_5,no,0.000,199,366,0,0,,,,,,,,,,,none
+branch_3p_k2,k2,observe,4,locale_branch_6,no,0.000,214,1099,808,0,286,72,,,,,,,,,unattributed
+branch_3p_k3,k3,observe,1,locale_branch_9,no,0.000,200,366,0,0,,,,,,,,,,,none
+branch_3p_k3,k3,observe,2,locale_branch_10,no,0.000,196,315,0,0,,,,,,,,,,,none
+branch_3p_k3,k3,observe,3,locale_branch_17,no,0.000,205,1098,1039,0,302,97,-1,,10.6,0,locale_branch_17,1,,planner_conflict_line,other_after_crossing
+branch_3p_k3,k3,observe,4,locale_branch_9,no,0.000,200,366,0,0,,,,,,,,,,,none
+branch_3p_k4,k4,observe,1,locale_branch_3,no,0.000,235,402,590,95,171,-64,,,,,,,,,unattributed
+branch_3p_k4,k4,observe,2,locale_branch_4,no,0.000,270,438,703,201,171,-99,,,,,,,,,unattributed
+branch_3p_k4,k4,observe,3,locale_branch_44,no,0.000,233,1099,2572,9,214,-19,,,,,,,,,unattributed
+branch_3p_k4,k4,observe,4,locale_branch_61,no,0.000,258,318,204,83,208,-50,-1,,0.0,0,none,0,,planner_conflict_line,other_before_crossing

@@ -1,0 +1,13 @@
+block,dir,site,arm,seed,taken,crossing_tick,dst_det_rows_after_crossing,dst_passes_with_det,dst_max_score,approach_det_rows_after_crossing,approach_passes_with_det,approach_max_score,coast_rows_after_last_import
+atlas_3q,branch_3q_k2,k2,observe,1,locale_branch_5,197,106,80,0.597,171,63,0.628,61
+atlas_3q,branch_3q_k2,k2,observe,2,locale_branch_6,229,339,339,0.515,1673,500,0.553,7
+atlas_3q,branch_3q_k2,k2,observe,3,locale_branch_5,199,73,64,0.57,240,85,0.652,3
+atlas_3q,branch_3q_k2,k2,observe,4,locale_branch_6,214,27,27,0.485,2299,540,0.638,61
+atlas_3q,branch_3q_k3,k3,observe,1,locale_branch_9,200,132,74,0.374,68,50,0.516,25
+atlas_3q,branch_3q_k3,k3,observe,2,locale_branch_10,196,28,28,0.428,127,56,0.559,1
+atlas_3q,branch_3q_k3,k3,observe,3,locale_branch_17,205,17,17,0.362,262,158,0.436,97
+atlas_3q,branch_3q_k3,k3,observe,4,locale_branch_9,200,114,71,0.371,83,46,0.494,25
+atlas_3q,branch_3q_k4,k4,observe,1,locale_branch_3,235,58,49,0.386,291,74,0.474,1
+atlas_3q,branch_3q_k4,k4,observe,2,locale_branch_4,270,14,14,0.316,271,84,0.574,1
+atlas_3q,branch_3q_k4,k4,observe,3,locale_branch_44,233,0,0,,867,385,0.334,61
+atlas_3q,branch_3q_k4,k4,observe,4,locale_branch_61,258,26,26,0.466,83,26,0.56,26

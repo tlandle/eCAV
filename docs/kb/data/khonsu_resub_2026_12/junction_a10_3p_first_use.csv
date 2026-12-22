@@ -1,0 +1,13 @@
+block,dir,site,arm,seed,taken,cls,prepare_tick,crossing_tick,first_dst_track_tick,first_use_tick,dst_minus_crossing,use_minus_crossing
+a10_3p,branch_3p_k2,k2,observe,1,locale_branch_5,at_crossing,197,197,198,205,1,8
+a10_3p,branch_3p_k2,k2,observe,2,locale_branch_6,at_crossing,229,229,230,237,1,8
+a10_3p,branch_3p_k2,k2,observe,3,locale_branch_5,at_crossing,199,199,200,205,1,6
+a10_3p,branch_3p_k2,k2,observe,4,locale_branch_6,at_crossing,214,214,215,225,1,11
+a10_3p,branch_3p_k3,k3,observe,1,locale_branch_9,at_crossing,200,200,201,209,1,9
+a10_3p,branch_3p_k3,k3,observe,2,locale_branch_10,at_crossing,196,196,198,-1,2,
+a10_3p,branch_3p_k3,k3,observe,3,locale_branch_17,at_crossing,205,205,206,215,1,10
+a10_3p,branch_3p_k3,k3,observe,4,locale_branch_9,at_crossing,200,200,201,209,1,9
+a10_3p,branch_3p_k4,k4,observe,1,locale_branch_3,at_crossing,235,235,236,245,1,10
+a10_3p,branch_3p_k4,k4,observe,2,locale_branch_4,at_crossing,270,270,271,-1,1,
+a10_3p,branch_3p_k4,k4,observe,3,locale_branch_44,at_crossing,233,233,234,239,1,6
+a10_3p,branch_3p_k4,k4,observe,4,locale_branch_61,at_crossing,258,258,259,-1,1,

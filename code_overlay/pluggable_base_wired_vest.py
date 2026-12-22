@@ -261,7 +261,8 @@ class _PluggableEdgeBase(_BaseEdgeManager):
                     # velocity estimator of the exported record. 'd3' (default): the rule
                     # above, unchanged. 'ls': least-squares slope of x(t) and y(t) over every
                     # frame of the record with a valid, strictly increasing source tick.
-                    # 'ls<N>': the same over the last N such frames. 'end': first to last
+                    # 'ls<N>': the same over the last N such frames. 'lst<T>': the same over
+                    # the frames of the last T seconds. 'end': first to last
                     # such frame. With fewer than 3 such frames the rule above stays.
                     # One [EXPVELROW] per export under a non-default estimator.
                     _ve = _os.environ.get('EXPORT_VEL_EST', 'd3').lower()
@@ -276,7 +277,18 @@ class _PluggableEdgeBase(_BaseEdgeManager):
                                 continue
                             _pp = _np.asarray(_mb[len(_mb) - _K + _i][:2], dtype=_np.float64)
                             _dd.append((int(_ti), float(_pp[0]), float(_pp[1])))
-                        if _ve.startswith('ls') and _ve[2:].isdigit():
+                        if _ve.startswith('lst'):
+                            # 'lst<T>': the frames of the last T seconds before the last
+                            # frame (default 1.0), at least 3. A frame-count window spans
+                            # 0.9 s at a 2-tick cadence and over 2 s at a 4-tick cadence.
+                            try:
+                                _tw = float(_ve[3:])
+                            except ValueError:
+                                _tw = 1.0
+                            _k = sum(1 for _d in _dd
+                                     if (_dd[-1][0] - _d[0]) * _sts <= _tw + 1e-9)
+                            _dd = _dd[-max(3, _k):]
+                        elif _ve.startswith('ls') and _ve[2:].isdigit():
                             _dd = _dd[-max(3, int(_ve[2:])):]
                         if len(_dd) >= 3:
                             _tt = _np.asarray([(_d[0] - _dd[0][0]) * _sts for _d in _dd])
@@ -289,9 +301,9 @@ class _PluggableEdgeBase(_BaseEdgeManager):
                                 _va = _np.asarray([_np.polyfit(_tt, _xx, 1)[0],
                                                    _np.polyfit(_tt, _yy, 1)[0]])
                             logger.info(
-                                "[EXPVELROW] cid=%d est=%s n=%d vel=(%.2f,%.2f) d3=(%.2f,%.2f)",
+                                "[EXPVELROW] cid=%d est=%s n=%d vel=(%.2f,%.2f) d3=(%.2f,%.2f) span_s=%.2f",
                                 carla_id, _ve, len(_dd), float(_va[0]), float(_va[1]),
-                                float(_vel[0]), float(_vel[1]))
+                                float(_vel[0]), float(_vel[1]), float(_tt[-1]))
                             _vel = _va
                 # Exp A state-depth factorial (MIGRATION_HIST): keep the warm
                 # timing and the full-span velocity computed above, but truncate

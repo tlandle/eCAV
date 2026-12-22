@@ -1,0 +1,13 @@
+block,dir,site,arm,seed,taken,crossing_tick,trk_rows,trk_failed,last_transfer_tick,first_copy_tick,track_id,outcome,event_tick,event_after_transfer_s,max_passes,lost_pool_ticks
+atlas_3q,branch_3q_k2,k2,observe,1,locale_branch_5,197,121,0,198,199,4,removed,318,6.0,60,40
+atlas_3q,branch_3q_k2,k2,observe,2,locale_branch_6,229,13,0,230,231,4,stamp_gone,242,0.6,6,0
+atlas_3q,branch_3q_k2,k2,observe,3,locale_branch_5,199,5,0,200,201,4,stamp_gone,204,0.2,2,0
+atlas_3q,branch_3q_k2,k2,observe,4,locale_branch_6,214,131,0,215,216,4,removed,346,6.55,60,40
+atlas_3q,branch_3q_k3,k3,observe,1,locale_branch_9,200,52,0,201,202,4,confirmed,251,2.5,24,0
+atlas_3q,branch_3q_k3,k3,observe,2,locale_branch_10,196,2,0,197,198,4,stamp_gone,198,0.05,0,0
+atlas_3q,branch_3q_k3,k3,observe,3,locale_branch_17,205,121,0,206,207,4,removed,326,6.0,60,40
+atlas_3q,branch_3q_k3,k3,observe,4,locale_branch_9,200,54,0,201,202,4,confirmed,251,2.5,24,0
+atlas_3q,branch_3q_k4,k4,observe,1,locale_branch_3,235,1,0,236,236,7,stamp_gone,236,0.0,0,0
+atlas_3q,branch_3q_k4,k4,observe,2,locale_branch_4,270,1,0,271,272,10,stamp_gone,272,0.05,0,0
+atlas_3q,branch_3q_k4,k4,observe,3,locale_branch_44,233,13,0,234,235,16,stamp_gone,246,0.6,6,0
+atlas_3q,branch_3q_k4,k4,observe,4,locale_branch_61,258,53,0,259,260,8,run_end,311,2.6,26,0

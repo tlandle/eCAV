@@ -1,0 +1,13 @@
+dir,site,arm,seed,taken,entered,prepared,n_prepared,ready,wrong_destination,right_destination_too_late,lead_s,t_avail_s,cv_pick,prepare_tick,crossing_tick,first_use_tick,fire_rule,fire_tick,fire_dst,fallback_reason,has_runrow,has_readyrow,episodes,transfers,confrows,confrows_with_modes,max_p_taken,max_p_other
+branch_3p_k2,k2,observe,1,locale_branch_5,locale_branch_5,locale_branch_5,1,no,no,YES,0.000,2.400,locale_branch_5,197,197,205,fallback,197,locale_branch_5,no_candidate_at_theta,1,1,0,3,168,151,0.82,0.0
+branch_3p_k2,k2,observe,2,locale_branch_6,locale_branch_6,locale_branch_6,1,no,no,YES,0.000,2.350,locale_branch_6,229,229,237,fallback,229,locale_branch_6,no_candidate_at_theta,1,1,1,2,200,171,0.716,0.0
+branch_3p_k2,k2,observe,3,locale_branch_5,locale_branch_5,locale_branch_5,1,no,no,YES,0.000,2.400,locale_branch_5,199,199,205,fallback,199,locale_branch_5,no_candidate_at_theta,1,1,0,3,170,157,1.0,0.0
+branch_3p_k2,k2,observe,4,locale_branch_6,locale_branch_6,locale_branch_6,1,no,no,YES,0.000,2.400,locale_branch_6,214,214,225,fallback,214,locale_branch_6,no_candidate_at_theta,1,1,1,2,185,167,1.0,0.493
+branch_3p_k3,k3,observe,1,locale_branch_9,locale_branch_9,locale_branch_9,1,no,no,YES,0.000,2.350,locale_branch_9,200,200,209,fallback,200,locale_branch_9,no_candidate_at_theta,1,1,0,3,176,164,0.99,0.681
+branch_3p_k3,k3,observe,2,locale_branch_10,locale_branch_10,locale_branch_10,1,no,no,YES,0.000,2.350,locale_branch_10,196,196,-1,fallback,196,locale_branch_10,no_candidate_at_theta,1,1,0,2,172,158,1.0,0.809
+branch_3p_k3,k3,observe,3,locale_branch_17,locale_branch_17,locale_branch_17,1,no,no,YES,0.000,2.350,locale_branch_17,205,205,215,fallback,205,locale_branch_17,no_candidate_at_theta,1,1,2,5,181,169,1.0,0.647
+branch_3p_k3,k3,observe,4,locale_branch_9,locale_branch_9,locale_branch_9,1,no,no,YES,0.000,2.400,locale_branch_9,200,200,209,fallback,200,locale_branch_9,no_candidate_at_theta,1,1,0,3,176,164,1.0,0.812
+branch_3p_k4,k4,observe,1,locale_branch_3,locale_branch_3,locale_branch_3,1,no,no,YES,0.000,2.350,locale_branch_3,235,235,245,fallback,235,locale_branch_3,no_candidate_at_theta,1,1,1,2,206,177,0.794,0.0
+branch_3p_k4,k4,observe,2,locale_branch_4,locale_branch_4,locale_branch_4,1,no,no,YES,0.000,2.450,locale_branch_4,270,270,-1,fallback,270,locale_branch_4,no_candidate_at_theta,1,1,1,2,241,192,0.0,0.184
+branch_3p_k4,k4,observe,3,locale_branch_44,locale_branch_44,locale_branch_44,1,no,no,YES,0.000,nan,locale_branch_44,233,233,239,fallback,233,locale_branch_44,no_candidate_at_theta,1,1,1,4,204,106,0.697,0.29
+branch_3p_k4,k4,observe,4,locale_branch_61,locale_branch_61,locale_branch_61,1,no,no,YES,0.000,2.400,locale_branch_61,258,258,-1,fallback,258,locale_branch_61,no_candidate_at_theta,1,1,1,2,229,206,0.575,0.603

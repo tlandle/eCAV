@@ -1,0 +1,13 @@
+dir,site,arm,seed,taken,ready,lead_s,crossing_tick,last_tick,collision_warnings,warnings_before_crossing,first_collision_tick,first_minus_crossing_ticks,partner_carla_id,partner_model,partner_speed,partner_is_actor,cav_locale,cav_in_taken_branch,actor_collision_tick,attributed_by,class
+branch_3n_k2,k2,observe,1,locale_branch_5,no,0.000,197,363,0,0,,,,,,,,,,,none
+branch_3n_k2,k2,observe,2,locale_branch_6,no,0.000,229,1099,800,0,294,65,-1,,8.1,0,locale_branch_6,1,,planner_conflict_line,other_after_crossing
+branch_3n_k2,k2,observe,3,locale_branch_5,no,0.000,199,366,0,0,,,,,,,,,,,none
+branch_3n_k2,k2,observe,4,locale_branch_6,no,0.000,214,1099,814,0,280,66,-1,,2.8,0,locale_branch_6,1,,planner_conflict_line,other_after_crossing
+branch_3n_k3,k3,observe,1,locale_branch_9,no,0.000,200,367,0,0,,,,,,,,,,,none
+branch_3n_k3,k3,observe,2,locale_branch_10,no,0.000,196,315,0,0,,,,,,,,,,,none
+branch_3n_k3,k3,observe,3,locale_branch_17,no,0.000,205,606,417,0,298,93,149,patrol,10.6,0,locale_branch_17,1,,planner_conflict_line,other_after_crossing
+branch_3n_k3,k3,observe,4,locale_branch_9,no,0.000,200,368,0,0,,,,,,,,,,,none
+branch_3n_k4,k4,observe,1,locale_branch_3,no,0.000,235,402,630,127,165,-70,-1,,0.0,0,none,0,,planner_conflict_line,other_before_crossing
+branch_3n_k4,k4,observe,2,locale_branch_4,no,0.000,269,436,515,123,174,-95,-1,,0.0,0,none,0,,planner_conflict_line,other_before_crossing
+branch_3n_k4,k4,observe,3,locale_branch_44,no,0.000,233,1099,2652,68,165,-68,,,,,,,,,unattributed
+branch_3n_k4,k4,observe,4,locale_branch_61,no,0.000,258,310,85,33,214,-44,,,,,,,,,unattributed

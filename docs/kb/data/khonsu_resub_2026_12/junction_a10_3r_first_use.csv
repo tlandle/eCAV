@@ -1,0 +1,7 @@
+block,dir,site,arm,seed,taken,cls,prepare_tick,crossing_tick,first_dst_track_tick,first_use_tick,dst_minus_crossing,use_minus_crossing
+a10_3r,branch_3r_k2,k2,observe,1,locale_branch_5,at_crossing,197,197,198,209,1,12
+a10_3r,branch_3r_k2,k2,observe,2,locale_branch_6,at_crossing,229,229,230,-1,1,
+a10_3r,branch_3r_k3,k3,observe,1,locale_branch_9,at_crossing,200,200,201,209,1,9
+a10_3r,branch_3r_k3,k3,observe,2,locale_branch_10,at_crossing,196,196,198,-1,2,
+a10_3r,branch_3r_k4,k4,observe,1,locale_branch_3,at_crossing,235,235,236,-1,1,
+a10_3r,branch_3r_k4,k4,observe,2,locale_branch_4,at_crossing,270,270,271,-1,1,

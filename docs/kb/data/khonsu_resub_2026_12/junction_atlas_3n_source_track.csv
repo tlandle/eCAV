@@ -1,0 +1,13 @@
+run,site,arm,seed,taken,trigger_tick,crossing_tick,last_live_tick,live_gap_to_trigger_s,live_gap_to_crossing_s,range_at_last_live_m,track_err_at_trigger_m,track_tsu_at_trigger,ready,prepared
+br_k2_observe_s1,k2,observe,1,locale_branch_5,197,197,196,0.05,0.05,11.6,0.73,0,no,locale_branch_5
+br_k2_observe_s2,k2,observe,2,locale_branch_6,229,229,228,0.05,0.05,12.2,0.73,0,no,locale_branch_6
+br_k2_observe_s3,k2,observe,3,locale_branch_5,199,199,198,0.05,0.05,11.5,0.04,0,no,locale_branch_5
+br_k2_observe_s4,k2,observe,4,locale_branch_6,214,214,214,0.0,0.0,12.3,1.21,0,no,locale_branch_6
+br_k3_observe_s1,k3,observe,1,locale_branch_9,200,200,200,0.0,0.0,10.6,0.79,0,no,locale_branch_9
+br_k3_observe_s2,k3,observe,2,locale_branch_10,196,196,196,0.0,0.0,10.4,0.93,0,no,locale_branch_10
+br_k3_observe_s3,k3,observe,3,locale_branch_17,205,205,204,0.05,0.05,9.3,1.4,0,no,locale_branch_17
+br_k3_observe_s4,k3,observe,4,locale_branch_9,200,200,200,0.0,0.0,10.4,0.64,0,no,locale_branch_9
+br_k4_observe_s1,k4,observe,1,locale_branch_3,235,235,234,0.05,0.05,19.8,0.66,0,no,locale_branch_3
+br_k4_observe_s2,k4,observe,2,locale_branch_4,269,269,268,0.05,0.05,20.9,0.5,0,no,locale_branch_4
+br_k4_observe_s3,k4,observe,3,locale_branch_44,233,233,232,0.05,0.05,24.0,0.63,0,no,locale_branch_44
+br_k4_observe_s4,k4,observe,4,locale_branch_61,258,258,258,0.0,0.0,22.1,1.25,0,no,locale_branch_61

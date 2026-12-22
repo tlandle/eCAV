@@ -1,0 +1,7 @@
+block,dir,site,arm,seed,taken,crossing_tick,dst_det_rows_after_crossing,dst_passes_with_det,dst_max_score,approach_det_rows_after_crossing,approach_passes_with_det,approach_max_score,coast_rows_after_last_import
+cetus_3s,branch_3s_k2,k2,observe,1,locale_branch_5,197,49,42,0.552,114,42,0.624,42
+cetus_3s,branch_3s_k2,k2,observe,2,locale_branch_6,229,75,75,0.508,667,212,0.586,61
+cetus_3s,branch_3s_k3,k3,observe,1,locale_branch_9,200,66,37,0.376,44,29,0.481,13
+cetus_3s,branch_3s_k3,k3,observe,2,locale_branch_10,196,16,16,0.428,72,30,0.519,1
+cetus_3s,branch_3s_k4,k4,observe,1,locale_branch_3,235,28,24,0.381,147,42,0.443,1
+cetus_3s,branch_3s_k4,k4,observe,2,locale_branch_4,270,8,8,0.271,112,35,0.523,1

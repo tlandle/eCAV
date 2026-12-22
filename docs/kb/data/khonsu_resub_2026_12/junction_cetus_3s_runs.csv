@@ -1,0 +1,7 @@
+dir,site,arm,seed,taken,entered,prepared,n_prepared,ready,wrong_destination,right_destination_too_late,lead_s,t_avail_s,cv_pick,prepare_tick,crossing_tick,first_use_tick,fire_rule,fire_tick,fire_dst,fallback_reason,has_runrow,has_readyrow,episodes,transfers,confrows,confrows_with_modes,max_p_taken,max_p_other
+branch_3s_k2,k2,observe,1,locale_branch_5,locale_branch_5,locale_branch_5,1,no,no,YES,0.000,2.400,locale_branch_5,197,197,205,fallback,197,locale_branch_5,no_candidate_at_theta,1,1,0,3,168,151,1.0,0.306
+branch_3s_k2,k2,observe,2,locale_branch_6,locale_branch_6,locale_branch_6,1,no,no,YES,0.000,2.350,locale_branch_6,229,229,241,fallback,229,locale_branch_6,no_candidate_at_theta,1,1,2,2,200,162,0.44,0.623
+branch_3s_k3,k3,observe,1,locale_branch_9,locale_branch_9,locale_branch_9,1,no,no,YES,0.000,2.350,locale_branch_9,200,200,209,fallback,200,locale_branch_9,no_candidate_at_theta,1,1,0,3,176,158,0.88,0.727
+branch_3s_k3,k3,observe,2,locale_branch_10,locale_branch_10,locale_branch_10,1,no,no,YES,0.000,2.350,locale_branch_10,196,196,-1,fallback,196,locale_branch_10,no_candidate_at_theta,1,1,0,2,172,156,1.0,0.533
+branch_3s_k4,k4,observe,1,locale_branch_3,locale_branch_3,locale_branch_3,1,no,no,YES,0.000,2.350,locale_branch_3,235,235,-1,fallback,235,locale_branch_3,no_candidate_at_theta,1,1,1,2,206,167,0.0,0.134
+branch_3s_k4,k4,observe,2,locale_branch_4,locale_branch_4,locale_branch_4,1,no,no,YES,0.000,2.450,locale_branch_4,270,270,-1,fallback,270,locale_branch_4,no_candidate_at_theta,1,1,1,2,241,187,0.887,0.145
