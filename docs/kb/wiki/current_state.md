@@ -14794,3 +14794,18 @@ First readings, one run per arm and host (k2, branch_5). They are stated to fix 
 **Files.** New: `scripts/overlays/mtr_edge_predictor_1t.py`, `scripts/branching/junction_policy_table.py`, `scripts/branching/junction_mode_mass.py`, `tmp/atlas_queue_dec22p.sh` (untracked). Changed: `scripts/branching/junction_collision_attrib.py`. Data: `docs/kb/data/khonsu_resub_2026_12/junction_{atlas_2q,a10_2r,cetus_3a,atlas_2e,cetus_2m}_{policy,mode_mass}.csv`. Outputs of the partial blocks stay in the scratchpad. No paper edit.
 
 **Next.** Gate result of `1t`; restart of the three blocks under it with a check of `_gates.txt` in the every-arm check; contact by handoff class per cell with the corrected attribution; collision tables of the earlier real-perception blocks landed again.
+
+**Addendum to block 167 (13:31): contact with the actor by handoff class in the earlier blocks.** The corrected collision lander was run on five earlier blocks (scratch tool `contact_by_class.py`, classes from `junction_dest_land.py`). Contact with the actor at or after the crossing, runs with it of runs:
+
+| block | ready | at the crossing | wrong exit | exits that carry it |
+|---|---|---|---|---|
+| atlas 2q, control, 5 m/s | 59 of 180 | | | k2 branch_6 29 of 30, k3 branch_17 18 of 18, k3 branch_9 12 of 24 |
+| A10 2r, real, 5 m/s | 3 of 153 | 0 of 18 | 0 of 9 | k2 branch_6 2 of 30, k3 branch_9 1 of 24 |
+| cetus 3a, real, 5 m/s | 38 of 75 | 9 of 46 | 1 of 10 | k2 branch_6 21 of 21, k3 branch_17 14 of 14, k3 branch_9 10 of 14, k4 branch_44 3 of 7 |
+| A10 2t, real, 5 m/s | 0 of 36 | 2 of 14 | 0 of 10 | k2 branch_6 2 of 10 |
+| cetus 2m, real, 8 m/s | 15 of 134 | 12 of 36 | 0 of 10 | k2 branch_6 19 of 30, k3 branch_17 8 of 18 |
+
+- In these blocks the contact goes with the exit and the host, and ready runs have it (59 of 180 in the control, where every run is ready). Wrong-exit runs have it in 1 of 39.
+- k3 branch_9 is the exit with mixed outcomes in every block (12 of 24, 1 of 24, 10 of 14, 0 of 8, 0 of 24).
+- The reference-block observation (4 of 7 wrong-exit runs against 0 of 14 others at k3 branch_9, seed 1, two hosts) is one cell at that exit. The statement in the list for Tyler that the contacts follow from the missing record is not established. The reference configuration differs from these blocks in the exact start, the sensors and the estimator, so the full blocks decide whether the class matters there.
+- The standing question on re-timing the sites so that the outcome depends on the handoff is unchanged.
