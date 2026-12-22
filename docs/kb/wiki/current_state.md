@@ -14047,3 +14047,47 @@ From 1.00 s the threshold-rule row agrees with the control block 2q within one s
 **State at 22:55 EST.** atlas: cold gate branch_3b running (second run), then the retention smoke, the observe repeats branch_3c and 3d, and the 8 m/s control branch_2s. cetus branch_3a 70 of 210 run logs at 22:48. A10 branch_2t running, branch_3g waiting, VM edge-server running, watcher pid 3572309 with hard limit 17:36 EST Dec 22.
 
 **Files.** New: `scripts/branching_jrsu_ret/` (not committed until the smoke has passed). Data: `docs/kb/data/khonsu_resub_2026_12/junction_atlas_{2y,2z}_{runs,leads,collisions,accel_fit,source_track,source_track_leads}.csv`; 48 rows appended to `junction_k3_branch9_overtake.csv` (now 100 runs) and to `junction_first_use_by_class.csv` (now 654 runs). No existing code file changed. No paper edit.
+
+### Block 158, Khonsu (2026-12-21 23:03): destination's track of the actor against the true position after the crossing, from the per-run track tables; split by the acceleration fit
+
+**Source of the measure.** Every junction run writes `evaluation_outputs/migration_<stamp>/migration_frames_<mode>.csv` (runner, `metrics_logger.log_frame`): one row per tick, edge and road user with the edge's track of the actor (`track_present`, `track_x`, `track_y`) and the true position. The track is looked up by the actor's id and, without one, by position within 6 m. The tracklet state in the table is the coast projection while the track is not updated; checked against the `[COASTROW]` rows of one run (A10 2r, k3, khonsu, seed 10: table 189.32, -173.15 at tick 210 and 182.53, -174.14 from tick 280, the values of the coast rows). The run log names its table (`MigrationMetricsLogger: wrote ... -> ...`) and the edge of each locale (`Registered locale X (edge_host=E)`). New tool `scripts/branching/junction_dst_track_error.py --label L --out OUT.csv [--frames-root DIR] RUNDIR...` joins the two and reports the destination edge's and the source edge's track error at fixed offsets after the crossing, by exit and readiness class. No new run was needed. The A10 mirror had not copied these tables; all 233 on the VM (blocks 2r and 2t so far) are now under `evaluation_outputs/junction/a10/migration/`, and the 347 of cetus under `evaluation_outputs/junction/cetus/migration/`.
+
+**Destination edge, runs with the record at the exit taken (ready or handed off at the crossing).** Median distance between the destination's track and the actor, with the number of runs that hold a track over the runs still going at that offset. 20 ticks are 1 s.
+
+| block | +5 | +20 | +40 | +60 | +80 | +120 |
+|---|---|---|---|---|---|---|
+| control, atlas 2q (180 runs) | 0.5 | 0.3 | 0.2 | 0.5 | 0.2 | 0.2 |
+| control, handoff at the crossing, atlas 2x (30) | 0.5 | 0.3 | 0.2 | 0.2 | 0.2 | 0.2 |
+| real perception 5 m/s, A10 2r (171) | 3.1 (170/171) | 4.3 (170/171) | 6.9 (170/171) | 12.4 (154/159) | 17.2 (149/159) | 24.4 (129/159) |
+| real perception 5 m/s, atlas 2w (32) | 1.6 (32/32) | 4.2 (32/32) | 10.1 (31/32) | 14.3 (23/29) | 20.1 (19/29) | 2.9 (1/29) |
+| real perception 5 m/s, atlas 2u (11) | 1.9 | 3.9 | 7.9 | 12.6 (9/10) | 16.5 (8/10) | 3.0 (1/10) |
+| real perception 5 m/s, atlas 2v (11) | 1.6 | 4.1 | 9.0 | 13.7 (8/10) | 18.9 (7/10) | 2.6 (1/10) |
+| real perception 8 m/s, cetus 2m (170) | 4.4 (170/170) | 5.7 (167/170) | 9.9 (151/161) | 16.9 (143/158) | 21.8 (129/146) | 21.3 (51/62) |
+
+- Control: every run holds a track within 0.5 m at every offset (180 of 180 and 30 of 30).
+- Real perception: the destination's track is 7 to 10 m from the actor 2 s after the crossing and 12 to 17 m after 3 s, on three hosts. At 5 m/s the actor has moved 10 m in 2 s.
+- By class on the A10: ready (153 runs) 4.3, 7.3, 12.5, 17.3 m at +20, +40, +60, +80; handed off at the crossing (18) 3.2, 4.8, 7.8, 14.0 m. Wrong exit (9): the destination holds a track of its own in 3 of 9 runs at +5 to +40 (median 0.9 to 1.4 m), in 8 of 9 at +60 (4.1 m) and in 3 of 9 at +80.
+
+**By exit, A10 2r, ready runs, median error at +20 / +40 / +60 ticks.** k2 branch_5 (28 runs) 4.2 / 12.7 / 25.9; k2 branch_6 (22) 8.8 / 12.5 / 16.9; k3 branch_10 (12) 29.8 / 39.5 / 50.5; k3 branch_17 (16) 8.8 / 17.2 / 26.2; k3 branch_9 (23) 2.8 / 5.7 / 8.8; k4 branch_3 (16) 1.2 / 0.9 / 1.6; k4 branch_4 (12) 2.9 / 3.4 / 3.4; k4 branch_44 (12) 8.0 / 9.5 / 11.0; k4 branch_61 (12) 2.4 / 2.5 / run over. The two exits whose roadside sensor detects the actor in 13 or more passes (k4 branch_3, k4 branch_61, block 156) stay within 2.5 m. At k3 branch_10 the source's own track is 12 to 35 m from the actor from the crossing on, so the record is wrong when it is exported.
+
+**Source edge after the crossing, same runs.** The source's own track of the actor stays near the actor: A10 2r median 2.4, 2.6, 2.3, 2.3, 2.4, 2.4 m at +5, +20, +40, +60, +80, +120 (171 of 171 runs hold it to +40, 151 of 159 at +120); atlas 2w 1.6 to 2.3 m; cetus 2m 3.6 to 4.2 m to +80. Exceptions on the A10: k3 branch_10 (12.3 to 34.8 m) and k4 branch_44 (4.7 to 14.1 m). The table does not say whether the source's track is updated by a detection or coasts at these offsets; the retention variant logs that (`[RETAINROW] tsu=`).
+
+**Split by the acceleration fit of the last import (the term of block 155).** Runs with the record at the exit taken, joined with `junction_*_accel_fit.csv`; median destination error at +20 / +40 / +60 / +80 ticks.
+
+| block | fit inside the floor, applied 0 | positive fit applied | negative fit applied |
+|---|---|---|---|
+| A10 2r (5 m/s) | 100 runs: 2.9 / 3.7 / 5.5 / 7.5 | 57 runs: 7.0 / 16.8 / 29.5 / 47.3 | 14 runs: 5.6 / 6.5 / 11.2 / 16.2 |
+| cetus 2m (8 m/s) | 111 runs: 5.5 / 7.8 / 12.2 / 18.4 | 25 runs: 6.8 / 16.9 / 33.7 / 55.8 | 34 runs: 10.2 / 17.7 / 20.6 / 8.0 |
+
+- The actor drives at constant speed in both blocks. With a positive fit applied the projection runs ahead of the actor without bound (the time cap of the coast applies to a deceleration only); 47 m after 4 s on the A10.
+- At the four exits without a destination detection on the A10: applied 0 (43 runs) 3.4 / 4.5 / 6.3 m at +20 / +40 / +60; positive fit (48 runs) 5.0 / 16.5 / 28.4 m.
+- This is observational (the fit is not assigned). Block branch_3g on the A10 (`MIGRATION_ACCEL=0`, 24 runs at k3 branch_9) is the same cell with the term off.
+- Without the term the destination's coast still drifts (3.7 m at 2 s, 7.5 m at 4 s on the A10), against 2.3 to 2.4 m for the source's own track.
+
+**Reading.** Under real perception the destination's knowledge of the actor after the crossing exceeds 5 m within 2 s at six of nine exits (ready runs, A10), because nothing or little updates the imported record there (block 156) and the record's velocity and fitted acceleration are projected forward. The source's own track stays within about 2.5 m for 6 s. A handoff that ends the source's contribution at the crossing therefore gives the recipient CAV a worse track than the source still holds. This is the quantity the source-retention variant (block 157) changes, and the quantity on which the arms can be compared without the collision outcome of one exit.
+
+**Runner change before the smoke.** `scripts/branching_jrsu_ret/runner_branch.py`: before a resend, an earlier import of the same actor with another track id is removed from the destination's tracker (the import replaces a track of the same id only, so a track break at the source would leave a second, stale import), and `[RETAINROW]` also logs `src_tid=` and `dropped=`. Made at 23:02 EST while the smoke launcher still waited on the lock; no launcher had copied the file.
+
+**Prepared, not started.** `tmp/atlas_queue_dec21e.sh` (block branch_3i on atlas between the observe repeats and the 8 m/s control: real perception, arms khonsu, observe, cold, no retention, sites k2 k3 k4, seeds 1 to 10); `tmp/a10_khonsu/launch_3h.sh` (block branch_3h on the A10 behind branch_3g: retention with period 0.2 s, arms khonsu and observe, 60 runs); `tmp/a10_watch_3h_dec21.sh` (watcher that also mirrors the track tables). All three wait for the retention smoke.
+
+**Files.** New: `scripts/branching/junction_dst_track_error.py`; data `docs/kb/data/khonsu_resub_2026_12/junction_{a10_2r,cetus_2m,atlas_2q,atlas_2x,atlas_2u,atlas_2v,atlas_2w}_dst_track_error.csv`. No existing code file changed. No paper edit.
