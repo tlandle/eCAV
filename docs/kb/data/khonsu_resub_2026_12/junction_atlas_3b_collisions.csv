@@ -1,0 +1,13 @@
+dir,site,arm,seed,taken,ready,lead_s,crossing_tick,last_tick,collision_warnings,warnings_before_crossing,first_collision_tick,first_minus_crossing_ticks,partner_carla_id,partner_model,partner_speed,partner_is_actor,cav_locale,cav_in_taken_branch,actor_collision_tick,attributed_by,class
+branch_3b_k2,k2,cold,1,locale_branch_5,no,nan,193,360,0,0,,,,,,,,,,,none
+branch_3b_k2,k2,cold,2,locale_branch_6,no,nan,226,1099,1047,0,298,72,199,model3,nan,1,locale_branch_6,1,298,close_obstacle_line,road_user_first
+branch_3b_k2,k2,cold,3,locale_branch_5,no,nan,193,359,0,0,,,,,,,,,,,none
+branch_3b_k2,k2,cold,4,locale_branch_6,no,nan,210,1099,788,0,282,72,199,model3,8.1,1,locale_branch_6,1,282,planner_conflict_line,road_user_first
+branch_3b_k3,k3,cold,1,locale_branch_9,no,nan,192,441,80,0,351,159,150,model3,nan,1,locale_branch_9,1,351,close_obstacle_line,road_user_first
+branch_3b_k3,k3,cold,2,locale_branch_10,no,nan,191,311,0,0,,,,,,,,,,,none
+branch_3b_k3,k3,cold,3,locale_branch_17,no,nan,195,1099,1538,0,298,103,150,model3,8.1,1,locale_branch_17,1,298,planner_conflict_line,road_user_first
+branch_3b_k3,k3,cold,4,locale_branch_9,no,nan,192,358,0,0,,,,,,,,,,,none
+branch_3b_k4,k4,cold,1,locale_branch_3,no,nan,229,396,201,23,199,-30,116,carlacola,0.0,0,locale_branch_4,0,,planner_conflict_line,other_before_crossing
+branch_3b_k4,k4,cold,2,locale_branch_4,no,nan,265,432,276,59,199,-66,116,carlacola,0.0,0,locale_branch_4,1,,planner_conflict_line,other_before_crossing
+branch_3b_k4,k4,cold,3,locale_branch_44,no,nan,227,1099,2680,78,168,-59,,,,,,,,,unattributed
+branch_3b_k4,k4,cold,4,locale_branch_61,no,nan,259,310,104,53,199,-60,116,carlacola,0.0,0,locale_branch_4,0,,planner_conflict_line,other_before_crossing
