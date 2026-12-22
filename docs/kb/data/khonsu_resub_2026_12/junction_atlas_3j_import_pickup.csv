@@ -1,0 +1,13 @@
+block,dir,site,arm,seed,taken,cls,crossing_tick,imports,last_import_tick,track_id,est_a,n_fit,applied_a,coast_rows,coast_last_steps,coast_end_tick,coast_end_after_crossing,coast_elapsed_s,proj_err_at_end_m,proj_err_max_m,outcome
+atlas_3j,branch_3j_k2,k2,observe,1,locale_branch_5,at_crossing,193,2,194,5,4.423,10,4.423,61,61,322,129,7.56,149.45,213.4,dropped
+atlas_3j,branch_3j_k2,k2,observe,2,locale_branch_6,at_crossing,226,2,227,2,0.018,10,0.0,4,4,242,16,0.6,2.26,2.26,updated
+atlas_3j,branch_3j_k2,k2,observe,3,locale_branch_5,at_crossing,193,2,194,2,0.96,10,0.0,1,1,194,1,0.1,0.73,0.73,updated
+atlas_3j,branch_3j_k2,k2,observe,4,locale_branch_6,at_crossing,210,2,211,2,3.062,10,3.062,2,2,214,4,0.2,1.44,1.49,updated
+atlas_3j,branch_3j_k3,k3,observe,1,locale_branch_9,at_crossing,192,2,193,4,-2.803,10,-2.803,61,61,314,122,6.1,29.62,29.62,dropped
+atlas_3j,branch_3j_k3,k3,observe,2,locale_branch_10,at_crossing,191,2,192,4,0.95,10,0.0,48,65,286,95,6.5,32.16,32.16,dropped
+atlas_3j,branch_3j_k3,k3,observe,3,locale_branch_17,at_crossing,195,2,196,5,7.31,10,7.31,1,4,196,1,0.4,0.68,0.68,updated
+atlas_3j,branch_3j_k3,k3,observe,4,locale_branch_9,at_crossing,192,2,193,4,-4.197,10,-4.197,61,61,314,122,6.1,31.33,31.33,dropped
+atlas_3j,branch_3j_k4,k4,observe,1,locale_branch_3,at_crossing,229,2,230,5,0.333,10,0.0,1,1,232,3,0.18,1.27,1.27,updated
+atlas_3j,branch_3j_k4,k4,observe,2,locale_branch_4,at_crossing,265,2,266,5,2.797,10,2.797,61,61,395,130,6.22,71.04,113.03,dropped
+atlas_3j,branch_3j_k4,k4,observe,3,locale_branch_44,at_crossing,227,2,228,11,205.395,3,205.395,61,65,345,118,6.5,4386.11,4386.11,dropped
+atlas_3j,branch_3j_k4,k4,observe,4,locale_branch_61,at_crossing,258,2,259,5,6.993,10,6.993,26,26,310,52,2.6,22.06,22.06,run_end
