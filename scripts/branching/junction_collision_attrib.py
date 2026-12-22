@@ -27,6 +27,8 @@ NPC = re.compile(r"\[NPCROW\] tick=(\d+) npc=(\d+) x=([-\d.]+) y=([-\d.]+)")
 KV = re.compile(r"(\w+)=(\S+)")
 GHOST_M = 8.0  # road user within this distance of the CAV counts as the collision partner
 WINDOW = 20   # ticks between a collision warning and the planner line that names its partner
+GHOST_POS_M = 4.0  # a close-obstacle line without an id is the road user's when its track is this near the road user
+GHOST_AGE = 5      # and the road user's logged position is at most this many ticks old ([NPCROW] every 5 ticks)
 
 
 def inside(poly, x, y):
@@ -76,7 +78,13 @@ def parse(path, site):
         elif "[POTENTIAL GHOST]" in line:
             # the planner's close-obstacle line: road user within reach of the CAV
             m = GHOST.search(line)
-            if m and npc is not None and int(m.group(1)) == npc:
+            # under real perception the track of the road user carries no id (carla_id -1):
+            # such a line counts when its track lies at the road user's last logged position
+            same = m is not None and npc is not None and (
+                int(m.group(1)) == npc or (
+                    int(m.group(1)) == -1 and last_npc is not None and 0 <= tick - last_npc[0] <= GHOST_AGE
+                    and ((float(m.group(3)) - last_npc[1]) ** 2 + (float(m.group(4)) - last_npc[2]) ** 2) ** 0.5 <= GHOST_POS_M))
+            if same:
                 ghosts.append((tick, float(m.group(2)), float(m.group(5)), float(m.group(6))))
         elif "vehicle_manager" in line and line.rstrip().endswith("Collision"):
             cols.append((tick, pred))
