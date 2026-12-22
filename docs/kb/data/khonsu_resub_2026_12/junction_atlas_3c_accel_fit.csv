@@ -1,0 +1,9 @@
+block,dir,site,arm,seed,taken,crossing_tick,import_idx,import_tick,at_crossing,est_a,n_fit,applied_a,actor_v_min_2s_before,actor_v_max_2s_before,actor_v_med_2_to_4s_after
+atlas_3c_control_observe,branch_3c_k3,k3,observe,1,locale_branch_9,192,0,192,1,0.016,10,0.0,4.87,4.99,
+atlas_3c_control_observe,branch_3c_k3,k3,observe,1,locale_branch_9,192,1,193,0,0.081,10,0.0,4.87,4.99,
+atlas_3c_control_observe,branch_3c_k3,k3,observe,10,locale_branch_9,200,0,200,1,0.056,10,0.0,4.89,4.94,
+atlas_3c_control_observe,branch_3c_k3,k3,observe,10,locale_branch_9,200,1,201,0,0.056,10,0.0,4.89,4.94,
+atlas_3c_control_observe,branch_3c_k3,k3,observe,4,locale_branch_9,192,0,192,1,0.016,10,0.0,4.87,4.99,
+atlas_3c_control_observe,branch_3c_k3,k3,observe,4,locale_branch_9,192,1,193,0,0.081,10,0.0,4.87,4.99,
+atlas_3c_control_observe,branch_3c_k3,k3,observe,7,locale_branch_9,200,0,200,1,0.056,10,0.0,4.89,4.94,
+atlas_3c_control_observe,branch_3c_k3,k3,observe,7,locale_branch_9,200,1,201,0,0.056,10,0.0,4.89,4.94,

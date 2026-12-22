@@ -665,3 +665,11 @@ atlas_3b_control_cold,branch_3b_k4,k4,cold,1,locale_branch_3,at_crossing,-1,229,
 atlas_3b_control_cold,branch_3b_k4,k4,cold,2,locale_branch_4,at_crossing,-1,265,269,279,4,14
 atlas_3b_control_cold,branch_3b_k4,k4,cold,3,locale_branch_44,at_crossing,-1,227,231,241,4,14
 atlas_3b_control_cold,branch_3b_k4,k4,cold,4,locale_branch_61,at_crossing,-1,259,263,273,4,14
+atlas_3c_control_observe,branch_3c_k3,k3,observe,1,locale_branch_9,at_crossing,192,192,193,197,1,5
+atlas_3c_control_observe,branch_3c_k3,k3,observe,10,locale_branch_9,at_crossing,200,200,201,205,1,5
+atlas_3c_control_observe,branch_3c_k3,k3,observe,4,locale_branch_9,at_crossing,192,192,193,197,1,5
+atlas_3c_control_observe,branch_3c_k3,k3,observe,7,locale_branch_9,at_crossing,200,200,201,205,1,5
+atlas_3d_control_observe,branch_3d_k3,k3,observe,1,locale_branch_9,at_crossing,192,192,193,197,1,5
+atlas_3d_control_observe,branch_3d_k3,k3,observe,10,locale_branch_9,at_crossing,200,200,201,205,1,5
+atlas_3d_control_observe,branch_3d_k3,k3,observe,4,locale_branch_9,at_crossing,192,192,193,197,1,5
+atlas_3d_control_observe,branch_3d_k3,k3,observe,7,locale_branch_9,at_crossing,200,200,201,205,1,5

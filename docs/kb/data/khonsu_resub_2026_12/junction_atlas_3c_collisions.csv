@@ -1,0 +1,5 @@
+dir,site,arm,seed,taken,ready,lead_s,crossing_tick,last_tick,collision_warnings,warnings_before_crossing,first_collision_tick,first_minus_crossing_ticks,partner_carla_id,partner_model,partner_speed,partner_is_actor,cav_locale,cav_in_taken_branch,actor_collision_tick,attributed_by,class
+branch_3c_k3,k3,observe,1,locale_branch_9,no,0.000,192,450,79,0,352,160,150,model3,7.3,1,locale_branch_9,1,352,planner_conflict_line,road_user_first
+branch_3c_k3,k3,observe,10,locale_branch_9,no,0.000,200,366,0,0,,,,,,,,,,,none
+branch_3c_k3,k3,observe,4,locale_branch_9,no,0.000,192,430,87,0,341,149,150,model3,7.3,1,locale_branch_9,1,341,planner_conflict_line,road_user_first
+branch_3c_k3,k3,observe,7,locale_branch_9,no,0.000,200,431,64,0,343,143,,,,,,,350,,other_first_then_road_user
