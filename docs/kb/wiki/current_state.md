@@ -13979,3 +13979,29 @@ From 1.00 s the threshold-rule row agrees with the control block 2q within one s
 **State at 19:25 EST.** atlas branch_2y 5 of 24 run logs, then branch_2z and the new queue. cetus branch_3a 58 of 210 run logs, no failed run. A10 branch_2t 13 of 60, branch_3g waiting, VM edge-server running. All other VMs of the resource group deallocated at 18:10.
 
 **Open, Tyler's.** The 1.0 m/s2 floor of the acceleration fit is provisional in the code and the measured fit on a constant-speed actor exceeds it in 37 to 42% of imports under real perception. Whether the floor is raised, the fit changed, or the term left off under real perception is a design decision; block branch_3g gives the outcome with the term off.
+
+### Block 156, Khonsu (2026-12-21 19:31): under real perception the destination's roadside sensor logs no detection after the crossing at four of nine exits; the source's junction sensor follows the actor for 2.5 to 3.4 s after the crossing
+
+**Why the destination coasts (block 155).** The edge logs one row per detection with the sensor it came from (`tick=T det[i] rsu-local=(..) world=(..) score=S`; the row holds x and z, and world minus local gives the sensor position). Tool `scripts/branching/junction_dst_detections.py`: per run, rows of the taken destination's roadside sensor and of the approach edge's junction sensor after the crossing tick. The counts are all detections of a sensor (blocker and CAV included), so a zero means the sensor reported nothing above the 0.2 threshold.
+
+| site, exit | A10 2r: runs with no destination detection after the crossing | A10 2r: destination passes with a detection, median (top score) | cetus 2m (8 m/s): runs with none | control 2q: destination passes with a detection, median |
+|---|---|---|---|---|
+| k2 branch_5 | 30 of 30 | 0 | 30 of 30 | 84 |
+| k2 branch_6 | 30 of 30 | 0 | 30 of 30 | 440 |
+| k3 branch_10 | 0 of 18 | 1 (0.20) | 6 of 18 | 60 |
+| k3 branch_17 | 18 of 18 | 0 | 18 of 18 | 448 |
+| k3 branch_9 | 13 of 24 | 0 (0.23) | 24 of 24 | 87 |
+| k4 branch_3 | 0 of 18 | 41 (0.39) | 0 of 18 | 70.5 |
+| k4 branch_4 | 2 of 18 | 2 (0.22) | 0 of 18 | 84 |
+| k4 branch_44 | 0 of 12 | 1 (0.23) | 0 of 12 | 376 |
+| k4 branch_61 | 0 of 12 | 13 (0.45) | 0 of 12 | 26 |
+| all | 93 of 180 | | 108 of 180 | 0 of 180 without |
+
+- The atlas gate 2u (12 runs) has the same pattern: none at k2 (4 runs), k3 branch_17 and k3 branch_9 (3 runs), 1 to 43 passes at the other exits.
+- The exits with a destination detection in a median of 13 or more passes (k4 branch_3, k4 branch_61) are the two whose coast after the last import is short (1 and 5 rows, block 155). At the others the destination's knowledge of the actor after the crossing is the imported record.
+- At k3 branch_9 the roadside sensor stands at (175.4, -183.2), 10 m from the conflict point and 14 m from the stationary blocker. In the two runs read (khonsu and cv, seed 10) it reports neither the blocker nor the actor in the whole run. The cause in the detector (viewpoint, height, score) was not examined; block 132 measured scores of 0.23 to 0.44 for this actor from a roadside-only viewpoint.
+- The approach edge's junction sensor reports a detection after the crossing in every run of 2r (12 or more passes, any object). In four runs read at k3 branch_9 (khonsu 10, cv 10, cv 1, oracle 7) its rows follow the actor from x = 192 to 194 at ticks 186 to 190 to x = 175.6 to 179.2 at ticks 251 to 260, 2.5 to 3.4 s and 12 to 16 m past the mouth, at scores of 0.20 to 0.30 (20 to 24 rows per run; later rows are isolated). Actor speed over that stretch 5.2 m/s (x = 191.8 at tick 201, 180.3 at tick 245).
+
+**Runner.** `MIRROR_PERIOD_S` resends the record only until the crossing, and after the final update at the crossing no arm sends the source's observations to the destination. The lightweight alternative of the assessments in which the source keeps serving or replicating the track while it still observes the actor (source retention, incremental replication) has no arm in the junction runner. The reach measured above, 2.5 to 3.4 s past the mouth at this exit, is the sensing-reach assumption of that alternative.
+
+**Files.** `scripts/branching/junction_dst_detections.py`; data `docs/kb/data/khonsu_resub_2026_12/junction_{a10_2r,cetus_2m,atlas_2q,atlas_2u}_dst_detections.csv`. No existing code file changed. No paper edit.
